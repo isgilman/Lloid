@@ -1,0 +1,94 @@
+/* Tastings and rankings (templates/taste.html, static/tasting.js) */
+#t { max-width: 560px; margin: 0 auto; padding: 0 18px 28px; font-size: 16px; line-height: 1.45; }
+#t button { font: inherit; color: inherit; }
+#t button:where(:not(.btn)) { border: 0; background: none; padding: 0; text-align: left; }
+#t :focus-visible { outline: 3px solid var(--accent-light); outline-offset: 2px; }
+#t h1 { font-size: 28px; line-height: 1.12; overflow-wrap: anywhere; }
+#t h2 { font-size: 19px; margin: 26px 0 10px; }
+#t svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#t-top { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -18px; padding: 12px 18px 10px; }
+#t-foot { position: sticky; bottom: 0; z-index: 20; background: var(--bg); margin: 20px -18px -28px; padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); }
+#t-top:empty, #t-foot:empty { display: none; }
+/* While tasting or ranking, the app's own bars step aside */
+.t-focus .navbar, .t-focus .tabbar { display: none; }
+.t-focus { --tabbar: 0px; }
+.t-focus .site-main { padding-bottom: 0; }
+.t-focus .site-main::after { display: none; }      /* the carpet strip */
+.t-focus #t { min-height: 100dvh; display: flex; flex-direction: column; }
+.t-focus #t-main { flex: 1; }
+@media (min-width: 761px) { body:not(.t-focus) #t-top { top: 56px; } }
+
+#t .btn { min-height: 50px; padding: 0 20px; border-radius: 25px; font-size: 16px; font-weight: 650; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; border: 0; background: var(--surface-raised); color: var(--text); }
+#t .btn-primary { background: var(--accent); color: var(--on-accent); }
+#t .btn:disabled { opacity: .5; }
+.t-full { width: 100%; }
+.t-stack { display: grid; gap: 10px; }
+.t-row { display: flex; align-items: center; gap: 12px; }
+.t-grow { flex: 1; min-width: 0; }
+.t-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.t-dim { color: var(--text-sec); }
+.t-sm { font-size: 14px; }
+#t .t-link { min-height: 44px; color: var(--accent-light); font-weight: 650; padding: 0 4px; }
+#t .t-icon { width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+#t .t-back { margin-left: -12px; }
+#t input[type=text], #t textarea { width: 100%; min-height: 50px; border: 1px solid transparent; border-radius: 16px; background: var(--surface-raised); color: var(--text); padding: 12px 16px; font-size: 16px; }
+#t textarea { min-height: 110px; resize: vertical; display: block; }
+#t ::placeholder { color: var(--text-dim); opacity: 1; }
+#t label.t-field { display: block; margin-top: 14px; font-size: 14px; color: var(--text-sec); }
+.t-guess { color: var(--accent-light); }
+
+.t-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--card); border-radius: 16px; padding: 4px; }
+#t .t-seg button { min-height: 44px; border-radius: 12px; text-align: center; font-weight: 650; font-size: 15px; color: var(--text-sec); }
+#t .t-seg [aria-pressed=true] { background: var(--text); color: var(--bg); }
+#t .t-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border-bottom: 1px solid var(--border); min-height: 64px; }
+.t-item b { display: block; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.t-num { width: 38px; font-size: 20px; font-weight: 700; color: var(--accent-light); flex: none; }
+#t .t-me { background: var(--surface-raised); border-radius: 14px; padding-inline: 12px; border-color: transparent; }
+#t .t-card { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 12px; width: 100%; display: block; }
+#t .t-name { font-family: var(--font-head); font-weight: 560; font-size: 19px; line-height: 1.22; display: block; overflow-wrap: anywhere; }
+.t-note { background: var(--accent-bg); border-radius: 16px; padding: 12px 14px; margin: 10px 0; font-size: 15px; }
+.t-note .t-wrap { margin-top: 8px; }
+
+.t-sl { position: relative; height: 54px; border-radius: 18px; background: var(--card); margin-bottom: 8px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.t-sl i { position: absolute; inset: 0 auto 0 0; background: var(--c); border-radius: 18px; transition: width .14s ease-out; }
+.t-sl span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-weight: 650; pointer-events: none; }
+.t-sl em { font-style: normal; font-size: 14px; font-weight: 500; color: var(--text-sec); }
+.t-sl.on em { color: var(--text); }
+.t-sl u { position: absolute; bottom: 7px; width: 4px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); pointer-events: none; }
+
+#t .t-chip { min-height: 44px; padding: 0 15px; border-radius: 22px; background: var(--surface-raised); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+#t .t-chip[aria-pressed=true] { background: var(--text); color: var(--bg); font-weight: 650; }
+.t-chip b { color: var(--accent-light); }
+.t-scroll { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 3px 18px; }
+.t-scroll > * { flex: none; }
+.t-scroll::-webkit-scrollbar { display: none; }
+.t-tray { min-height: 50px; align-items: center; }
+.t-fam { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+#t .t-fam button { height: 76px; border-radius: 18px; background: var(--card); display: grid; place-items: center; align-content: center; gap: 5px; font-size: 13px; font-weight: 650; text-align: center; position: relative; }
+#t .t-fam svg { color: var(--l); }
+#t .t-fam [aria-expanded=true] { background: var(--c); }
+#t .t-fam [aria-expanded=true] svg { color: #fff; }
+.t-fam sup { position: absolute; top: 6px; right: 8px; min-width: 19px; height: 19px; line-height: 19px; border-radius: 10px; background: var(--text); color: var(--bg); font-size: 13px; }
+.t-sub { background: var(--card); border-radius: 20px; padding: 4px 16px; margin: 0 0 8px; }
+.t-sub > div + div { border-top: 1px solid var(--border); }
+#t .t-sub .t-hd { display: flex; width: 100%; align-items: center; min-height: 52px; font-weight: 650; gap: 8px; }
+.t-hd svg { transition: transform .15s; }
+.t-hd[aria-expanded=true] svg { transform: rotate(180deg); }
+.t-sub .t-wrap { padding: 0 0 16px; }
+.t-verd { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#t .t-verd button { min-height: 66px; border-radius: 20px; background: var(--card); font-size: 18px; font-weight: 650; text-align: center; }
+#t .t-verd [aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+
+.t-duel { display: grid; gap: 12px; margin: 18px 0 14px; }
+#t .t-duel button { min-height: 142px; border-radius: 26px; background: var(--surface-raised); padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 100%; }
+#t .t-duel button:first-child { background: var(--accent); color: var(--on-accent); }
+.t-duel b { font-family: var(--font-head); font-size: 22px; line-height: 1.15; font-weight: 560; overflow-wrap: anywhere; }
+.t-duel button:first-child .t-dim { color: inherit; }
+.t-range { height: 14px; border-radius: 7px; background: var(--surface-raised); position: relative; margin: 10px 0 6px; overflow: hidden; }
+.t-range i { position: absolute; top: 0; bottom: 0; background: var(--accent-light); border-radius: 7px; min-width: 6px; }
+.t-big { font-family: var(--font-head); font-size: 64px; font-weight: 560; line-height: 1; color: var(--accent-light); }
+.t-mini { display: grid; grid-template-columns: 84px 1fr; gap: 6px 12px; align-items: center; font-size: 14px; }
+.t-mini div { height: 10px; border-radius: 5px; background: var(--surface-raised); overflow: hidden; }
+.t-mini i { display: block; height: 100%; border-radius: 5px; background: var(--c); filter: brightness(1.35); }
+.tab-taste:not(.active) { color: var(--accent-light); }
+@media (prefers-reduced-motion: reduce) { #t * { transition: none !important; } }

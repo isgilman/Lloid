@@ -1,0 +1,531 @@
+// Tastings and rankings. One small app: S is the state, V draws a view, A handles taps.
+// Buttons carry data-a (which action) and data-v (its argument); draw() repaints the view.
+{
+const D = TASTE, HOST = D.host;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const STG = ['Nose', 'Palate', 'Finish'], WORD = ['Not rated', 'A hint', 'Light', 'Medium', 'Strong', 'Huge'];
+const VER = [['love', 'Love it'], ['like', 'Like it'], ['okay', 'It’s okay'], ['dislike', 'Not for me']];
+const KINDS = ['Rum', 'Whiskey', 'Agave Spirit', 'Gin', 'Brandy', 'Cognac', 'Amaro / Aperitif', 'Vodka', 'Other Spirit'];
+const F = {Name: 'n', Category: 'c', Style: 's', Country: 'o', Region: 'g', Age: 'a', ABV: 'v', Producer: 'p'};
+
+// Slider → fill color
+const AX = {Sweet: '#a8622a', Fruity: '#b0413f', Funky: '#6f6a1e', Spice: '#a34a22', Vegetal: '#3f7a47', Umami: '#7d4a63', Oak: '#80553a', Smoky: '#5d5f70', Bitter: '#54622e', Salty: '#35707c', Floral: '#91508a', Length: '#8a4b57', Warmth: '#b4482f', Dryness: '#7a6552'};
+// Flavor family → [open color, icon color, icon]. The words are in static/flavor-tree.json.
+const FAM = {
+  Sweet: ['#a8622a', '#f0a860', 'M4 12h16l-2 7H6zM8 12V8h4v4M12 12V5h4v7'],
+  Fruit: ['#b0413f', '#ff8f88', 'M12 8c-5-3-8 1-7 6s5 7 7 5c2 2 6 0 7-5s-2-9-7-6zM12 8c0-3 1-4 3-5'],
+  Tropical: ['#96741a', '#f5d052', 'M12 9c-4 0-5 3-5 6s2 6 5 6 5-3 5-6-1-6-5-6zM12 9V4M12 8 7 4M12 8l5-4M8 13l8 5M16 13l-8 5'],
+  'Dried fruit': ['#754062', '#dc9cc6', 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+  Vegetal: ['#3f7a47', '#8fd49a', 'M12 21v-9M12 12C12 7 8 5 4 5c0 5 3 7 8 7zM12 15c0-4 3-6 8-6 0 4-3 6-8 6z'],
+  Spice: ['#a34a22', '#ffa274', 'M14 4l6 6-9 4-1-1zM5 15v.1M8 19v.1M4 20v.1M10 16v.1'],
+  Funk: ['#6f6a1e', '#d8d066', 'M10 3h4M11 3v6l-6 9c-1 2 0 3 2 3h10c2 0 3-1 2-3l-6-9V3M8 15h8'],
+  Cask: ['#80553a', '#dfae8b', 'M7 3h10c2 6 2 12 0 18H7C5 15 5 9 7 3zM5.600 9h12.800M5.600 15h12.800'],
+  Roasted: ['#6a4a3d', '#d4aa98', 'M5 9h12v6c0 3-2 5-5 5h-2c-3 0-5-2-5-5zM17 11h1.500a2 2 0 0 1 0 5H17M9 3v3M13 3v3'],
+  Savory: ['#35707c', '#8ccddb', 'M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0'],
+  Smoke: ['#5d5f70', '#bcc0d6', 'M12 21c-4 0-6-3-6-6 0-4 4-5 4-11 4 2 8 6 8 11 0 3-2 6-6 6z'],
+  Mouthfeel: ['#8a4b57', '#f0a4b2', 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z']};
+// Starting sliders per spirit: [nose, palate, finish]. Ian's own choice (D.axes) wins.
+const DEF = {
+  Rum: [['Sweet', 'Fruity', 'Funky', 'Spice', 'Vegetal'], ['Sweet', 'Spice', 'Umami', 'Funky', 'Oak'], ['Length', 'Warmth', 'Dryness', 'Sweet', 'Spice']],
+  Whiskey: [['Sweet', 'Fruity', 'Spice', 'Oak', 'Smoky'], ['Sweet', 'Spice', 'Oak', 'Smoky', 'Salty'], ['Length', 'Warmth', 'Dryness', 'Sweet', 'Spice']],
+  other: [['Sweet', 'Fruity', 'Floral', 'Vegetal', 'Spice'], ['Sweet', 'Bitter', 'Spice', 'Vegetal', 'Salty'], ['Length', 'Warmth', 'Dryness', 'Sweet', 'Bitter']]};
+
+const ic = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+const BACK = ic('M15 5l-7 7 7 7'), DOWN = ic('M6 9l6 6 6-6'), UP = ic('M6 15l6-6 6 6'), PLUS = ic('M12 5v14M5 12h14'), CAMERA = ic('M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z');
+const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
+const nice = d => { const [y, m, x] = d.split('-'); return new Date(y, m - 1, x).toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'}); };
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'");
+const newId = () => 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+// ── State ────────────────────────────────────────────────────────────────────
+const B = new Map(D.bottles.map(b => [b.n, b])), R = D.rank, T = D.tastings;
+const S = {v: D.view === 'ranks' ? 'ranks' : 'pick', st: [], cur: null, q: '', cat: '', list: '', busy: false};
+const found = {};                    // lookup results still open to a closer look, by bottle name
+const DRAFT = 'lloid-tasting-draft'; // a tasting survives a locked phone or a lost connection
+try { S.cur = HOST ? JSON.parse(localStorage.getItem(DRAFT)) : null; } catch (e) { /* no storage */ }
+if (S.cur && S.cur.look === 'wait') S.cur.look = '';
+if (S.cur && S.cur.nb && !B.has(S.cur.nb.n)) B.set(S.cur.nb.n, S.cur.nb);
+const keep = () => {
+  if (S.cur) S.cur.nb = S.cur.b && B.get(S.cur.b) && !B.get(S.cur.b).own ? B.get(S.cur.b) : null;
+  try { S.cur ? localStorage.setItem(DRAFT, JSON.stringify(S.cur)) : localStorage.removeItem(DRAFT); } catch (e) { /* no storage */ }
+};
+const topCat = () => Object.keys(R).sort((a, b) => R[b].length - R[a].length)[0] || 'Rum';
+S.cat = topCat();
+
+const bot = n => B.get(n) || {n, c: topCat(), src: {}};
+const meta = b => [b.s || b.c, b.o, b.a && b.a !== 'NAS' ? b.a : '', b.v].filter(Boolean).join(', ');
+const verd = n => (T.find(t => t.b === n && t.v) || {}).v || D.verdicts[n] || '';
+const vname = v => (VER.find(x => x[0] === v) || ['', ''])[1];
+const kind = () => S.cur.b ? bot(S.cur.b).c : S.cur.kind || topCat();
+function sliders(c, i) {
+  const l = (D.axes[c] || DEF[c] || DEF.other)[i], s = S.cur ? S.cur.x[i].s : {};
+  const extra = Object.keys(s).filter(a => !l.includes(a));   // rated before the spirit was known
+  return extra.length ? [...l.filter(a => s[a]), ...extra, ...l.filter(a => !s[a])].slice(0, 5) : l;
+}
+const spots = [];
+for (const [f, g] of Object.entries(D.tree)) for (const l of Object.values(g)) for (const n of l) spots.push([n, f]);
+const famOf = Object.fromEntries(spots);
+const often = STG.map((_, i) => {
+  const n = {};
+  T.forEach(t => (t.x[i]?.f || []).forEach(w => { if (famOf[w]) n[w] = (n[w] || 0) + 1; }));
+  return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 10);
+});
+
+async function api(url, body) {
+  let data;
+  try {
+    const form = body instanceof FormData;
+    const res = await fetch(url, {method: 'POST', body: form ? body : JSON.stringify(body), headers: form ? {} : {'Content-Type': 'application/json'}});
+    data = await res.json();
+  } catch (e) {
+    data = {error: 'Could not reach Lloid. Check your connection and try again.'};
+  }
+  if (!data.success) { showToast(data.error || 'That did not save. Try again.', 'error'); return null; }
+  if (data.lists) D.lists = data.lists;
+  return data;
+}
+
+// ── Pieces ───────────────────────────────────────────────────────────────────
+const back = (t, extra = '') => `<div class="t-row"><button class="t-icon t-back" data-a="back" aria-label="Back">${BACK}</button><div class="t-grow">${t}</div>${extra}</div>`;
+const home = () => HOST ? `<div class="t-seg">${[['pick', 'Taste'], ['log', 'Tastings'], ['ranks', 'Rankings']].map(([v, l]) => `<button data-a="home" data-v="${v}" aria-pressed="${S.v === v}">${l}</button>`).join('')}</div>` : '<h1>Bottle rankings</h1>';
+const chips = (l, on, act = 'flav') => l.map(n => `<button class="t-chip" data-a="${act}" data-v="${esc(n)}" aria-pressed="${!!on(n)}">${esc(cap(n))}</button>`).join('');
+const bitem = (b, act, left = '') => `<button class="t-item" data-a="${act}" data-v="${esc(b.n)}">${left}<span class="t-grow"><b>${esc(b.n)}</b><span class="t-sm t-dim">${esc(meta(b))}</span></span></button>`;
+const verds = v => `<div class="t-verd">${VER.map(([k, l]) => `<button data-a="verd" data-v="${k}" aria-pressed="${k === v}">${l}</button>`).join('')}</div>`;
+const when = t => `${t.old ? 'From your bottle notes, last edited ' : ''}${nice(t.d)}${t.w ? ' at ' + esc(t.w) : ''}`;
+const sl = (a, n) => `<div class="t-sl ${n ? 'on' : ''}" role="slider" tabindex="0" data-k="${a}" aria-label="${a}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${n}" aria-valuetext="${WORD[n]}" style="--c:${AX[a] || '#80553a'}"><i style="width:${n * 20}%"></i>${[1, 2, 3, 4].map(k => `<u style="left:calc(${k * 20}% - 2px)"></u>`).join('')}<span>${a}<em>${WORD[n]}</em></span></div>`;
+function about(b, big) {
+  const guesses = Object.keys(F).filter(f => (b.src || {})[f] === 'inferred' && b[F[f]]).map(f => f.toLowerCase());
+  return (big ? `<h1>${esc(b.n)}</h1>` : `<b class="t-name">${esc(b.n)}</b>`) +
+    `<p class="t-dim" style="margin-top:4px">${esc([meta(b), b.g, b.p].filter(Boolean).join(', '))}</p>` +
+    `<p class="t-sm" style="margin-top:6px">${b.own ? 'On your shelf' : 'Not on your shelf'}${guesses.length ? `. <span class="t-guess">Lloid guessed the ${guesses.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</span>` : ''}</p>`;
+}
+function tcard(t) {
+  const parts = t.x.map((x, i) => {
+    const s = Object.entries(x.s || {});
+    if (!s.length && !x.f.length && !x.r) return '';
+    return `<p style="font-weight:650;margin:8px 0 6px">${STG[i]}</p>` +
+      (s.length ? `<div class="t-mini">${s.map(([a, n]) => `<span>${esc(a)}</span><div role="img" aria-label="${n} of 5"><i style="width:${n * 20}%;--c:${AX[a] || '#80553a'}"></i></div>`).join('')}</div>` : '') +
+      (x.f.length ? `<p class="t-sm" style="margin-top:6px">${esc(cap(x.f.join(', ')))}</p>` : '') + (x.r ? `<p class="t-sm">${esc(x.r)}</p>` : '');
+  }).join('');
+  return `<div class="t-card"><p class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</p>${parts || (t.c ? '' : '<p style="margin-top:6px">No sliders or flavors this time.</p>')}${t.c ? `<p style="margin-top:10px;white-space:pre-line">${esc(t.c)}</p>` : ''}` +
+    (t.old || S.v === 'saved' ? '' : `<div class="t-row" style="margin-top:6px"><button class="t-link" data-a="edit" data-v="${t.id}">Edit</button><button class="t-link" data-a="del" data-v="${t.id}">${S.sure === t.id ? 'Tap again to delete' : 'Delete'}</button></div>`) + '</div>';
+}
+// Where a ranked bottle stands in its spirit and in each named list
+function places(b) {
+  const r = R[b.c] || [], k = r.indexOf(b.n);
+  if (k < 0) return [];
+  return [[b.c, k + 1, r.length], ...D.lists.filter(l => l.members.includes(b.n)).map(l => {
+    const m = r.filter(n => l.members.includes(n));
+    return [l.name, m.indexOf(b.n) + 1, m.length];
+  })];
+}
+const pchips = l => `<div class="t-wrap">${l.map(([n, p, c]) => `<span class="t-chip"><b>#${p}</b> of ${c} ${esc(n)}</span>`).join('')}</div>`;
+
+function results() {
+  const q = norm(S.q.trim());
+  if (!q) {
+    const rec = [...new Set(T.map(t => t.b))].filter(n => B.has(n)).slice(0, 6);
+    return rec.length ? '<h2>Recent</h2>' + rec.map(n => bitem(bot(n), 'start')).join('') : '';
+  }
+  const w = q.split(/\s+/), hit = [...B.values()].filter(b => { const h = norm([b.n, b.o, b.s, b.p].join(' ')); return w.every(x => h.includes(x)); });
+  const known = [...B.keys()].some(n => norm(n) === q);
+  return (known ? '' : `<button class="t-item" data-a="typed"><span class="t-num">${PLUS}</span><span class="t-grow"><b>Taste “${esc(S.q.trim())}”</b><span class="t-sm t-dim">Lloid looks up the details while you taste</span></span></button>`) +
+    (hit.length ? '<h2>In Lloid</h2>' + hit.slice(0, 12).map(b => bitem(b, 'start')).join('') : '');
+}
+function flavors() {
+  const x = S.cur.x[S.cur.p], on = n => x.f.includes(n), q = norm((S.fq || '').trim());
+  if (q) {
+    const h = spots.map(s => s[0]).filter(n => norm(n).includes(q)).slice(0, 14);
+    return `<div class="t-wrap">${chips(h, on)}${h.some(n => norm(n) === q) ? '' : `<button class="t-chip" data-a="addf">${PLUS}Add “${esc(S.fq.trim())}”</button>`}</div>`;
+  }
+  const fams = Object.keys(D.tree), rows = [];
+  for (let i = 0; i < fams.length; i += 4) {
+    const four = fams.slice(i, i + 4);
+    rows.push(`<div class="t-fam">${four.map(f => {
+      const c = x.f.filter(n => famOf[n] === f).length, [open, tint, icon] = FAM[f];
+      return `<button data-a="fam" data-v="${f}" aria-expanded="${S.fam === f}" style="--c:${open};--l:${tint}">${ic(icon)}${f}${c ? `<sup aria-label="${c} picked">${c}</sup>` : ''}</button>`;
+    }).join('')}</div>`);
+    if (four.includes(S.fam)) rows.push(`<div class="t-sub">${Object.entries(D.tree[S.fam]).map(([s, l]) => {
+      const o = S.sub === s, c = l.filter(on).length;
+      return `<div><button class="t-hd" data-a="sub" data-v="${esc(s)}" aria-expanded="${o}"><span class="t-grow">${esc(s)}</span><span class="t-sm t-dim">${c ? c + ' picked' : l.length}</span>${DOWN}</button>${o ? `<div class="t-wrap">${chips(l, on)}</div>` : ''}</div>`;
+    }).join('')}</div>`);
+  }
+  const usual = often[S.cur.p];
+  return (usual.length ? `<p class="t-sm t-dim" style="margin-bottom:8px">You often pick</p><div class="t-scroll" style="margin-bottom:16px">${chips(usual, on)}</div>` : '') + rows.join('');
+}
+// What the lookup has to say, shown above the sliders
+function news() {
+  const c = S.cur, near = (c.near || []).filter(n => n !== c.b);
+  if (c.look === 'wait') return `<p class="t-note" role="status">${c.b ? 'Looking up this bottle.' : 'Reading the label.'} Go ahead and taste.</p>`;
+  return (c.say ? `<div class="t-note" role="status">${esc(c.say)}</div>` : '') +
+    (near.length ? `<div class="t-note">Is it one of these?<div class="t-wrap">${near.map(n => `<button class="t-chip" data-a="is" data-v="${esc(n)}">${esc(n)}</button>`).join('')}<button class="t-chip" data-a="isnt">No</button></div></div>` : '') +
+    (c.askKind ? `<div class="t-note">What kind of spirit is it?<div class="t-wrap">${KINDS.map(k => `<button class="t-chip" data-a="kind" data-v="${k}">${k}</button>`).join('')}</div></div>` : '');
+}
+
+// ── Views: each returns [top, main, foot] ────────────────────────────────────
+const V = {
+  pick: () => [home(), `<h1 style="margin:14px 0 12px">What are you drinking?</h1>
+    ${S.cur ? `<div class="t-card"><p class="t-sm t-dim">Not saved yet</p><b class="t-name">${esc(S.cur.b || 'Unnamed bottle')}</b><div class="t-row" style="margin-top:12px"><button class="btn btn-primary t-grow" data-a="resume">Continue</button><button class="btn" data-a="discard">${S.sure === 'draft' ? 'Tap again to discard' : 'Discard'}</button></div></div>` : ''}
+    <input type="text" id="q" placeholder="Bottle name" autocomplete="off" aria-label="Bottle name" value="${esc(S.q)}">
+    <button class="btn t-full" style="margin-top:10px" data-a="photo">${CAMERA}Photograph the label or barcode</button>
+    <div id="res">${results()}</div>`, ''],
+  taste() {
+    const t = S.cur, b = t.b ? bot(t.b) : null, i = t.p;
+    const top = back(`<button data-a="rename" class="t-full" aria-label="Change the bottle"><b style="display:block;line-height:1.2">${b ? esc(b.n) : t.look === 'wait' ? 'Reading the label…' : 'Name this bottle'}</b><span class="t-sm t-dim">${b && meta(b) !== b.c ? esc(meta(b)) : 'Tap to change'}</span></button>`,
+      `<button class="btn btn-primary" style="min-height:44px" data-a="save" ${S.busy ? 'disabled' : ''}>Save</button>`) +
+      `<div class="t-seg" style="margin-top:8px">${[...STG, 'Wrap up'].map((s, k) => `<button data-a="step" data-v="${k}" aria-pressed="${k === i}">${s}</button>`).join('')}</div>`;
+    if (i === 3) return [top, `<div id="news">${news()}</div><h2>How was it?</h2>${verds(t.v)}<h2>Your notes</h2><textarea id="cm" placeholder="Anything you want to remember" aria-label="Your notes">${esc(t.c)}</textarea><h2>Where</h2><input type="text" id="wh" placeholder="Bar, friend’s house" aria-label="Where" value="${esc(t.w)}">`,
+      `<button class="btn btn-primary t-full" data-a="save" ${S.busy ? 'disabled' : ''}>Save tasting</button>`];
+    const x = t.x[i];
+    return [top, `<div id="news">${news()}</div><div class="t-row"><p class="t-grow t-dim t-sm">Tap or slide. Skip any you like.</p><button class="t-link" data-a="axes">Change sliders</button></div>` +
+      sliders(kind(), i).map(a => sl(a, x.s[a] || 0)).join('') +
+      `<h2 style="margin-bottom:4px">Flavors</h2><div class="t-scroll t-tray" aria-label="Picked flavors">${x.f.length ? x.f.map(n => `<button class="t-chip" aria-pressed="true" data-a="flav" data-v="${esc(n)}" aria-label="Remove ${esc(n)}">${esc(cap(n))} <span aria-hidden="true">×</span></button>`).join('') : '<span class="t-dim t-sm">Nothing picked yet</span>'}</div>
+      <input type="text" id="fq" placeholder="Search or add a flavor" aria-label="Search or add a flavor" autocomplete="off" style="margin:6px 0 10px" value="${esc(S.fq)}"><div id="fres">${flavors()}</div>`,
+      `<button class="btn t-full" data-a="step" data-v="${i + 1}">${i < 2 ? 'Next: ' + STG[i + 1].toLowerCase() : 'Wrap up'}</button>`];
+  },
+  axes() {
+    const i = S.cur.p, l = sliders(kind(), i);
+    return [back(`<h1>${STG[i]} sliders</h1>`), `<p class="t-dim" style="margin:6px 0 16px">Pick up to five for ${esc(kind().toLowerCase())}. Lloid remembers them for next time.</p><div class="t-wrap">${chips(Object.keys(AX), n => l.includes(n), 'axis')}</div><p class="t-sm" style="margin-top:16px">${l.length} of 5 chosen${S.full ? '. Take one off to add another.' : ''}</p>`,
+      '<button class="btn btn-primary t-full" data-a="back">Done</button>'];
+  },
+  rename: () => [back('<h1>Which bottle is it?</h1>'), `${S.cur.look === 'wait' ? `<div class="t-note" role="status">Lloid is still ${S.cur.b ? 'looking it up' : 'reading the label'}. You can wait or type the name.</div>` : S.cur.say ? `<div class="t-note">${esc(S.cur.say)}</div>` : ''}
+    <input type="text" id="nm" placeholder="Bottle name" aria-label="Bottle name" autocomplete="off" value="${esc(S.nm)}"><div id="nres">${named()}</div>`,
+    `<button class="btn btn-primary t-full" data-a="named">${S.saveNext ? 'Save tasting' : 'Done'}</button>`],
+  saved() {
+    const t = T.find(x => x.id === S.sid), b = bot(t.b), v = verd(b.n), r = R[b.c] || [];
+    return ['<h1>Saved</h1>', `<div class="t-card">${about(b)}</div>${tcard(t)}${v ? '' : `<h2>How was it?</h2>${verds()}`}
+      <div class="t-stack" style="margin-top:16px">${v ? `<button class="btn btn-primary" data-a="rank" data-v="${esc(b.n)}">${r.includes(b.n) ? 'Rank it again' : 'Rank it'}${r.length > 2 ? `, about ${Math.ceil(Math.log2(r.length + 1))} taps` : ''}</button>` : ''}
+      ${b.own ? '' : `<button class="btn" data-a="own" data-v="${esc(b.n)}">Add to my shelf</button><button class="btn" data-a="details" data-v="${esc(b.n)}">Check the details</button>`}<button class="btn" data-a="home" data-v="log">Done</button></div>`, ''];
+  },
+  bottle() {
+    const b = bot(S.b), pl = places(b), ts = T.filter(t => t.b === b.n), mine = D.lists.filter(l => !l.auto);
+    return [back(''), about(b, 1) + (HOST ? `<div class="t-stack" style="margin:16px 0"><div class="t-row"><button class="btn btn-primary t-grow" data-a="start" data-v="${esc(b.n)}">${ts.length ? 'Taste again' : 'Taste'}</button><button class="btn t-grow" data-a="rank" data-v="${esc(b.n)}">${pl.length ? 'Rank again' : 'Rank it'}</button></div>
+      ${b.own ? `<a class="btn" href="/inventory?open=${encodeURIComponent(b.n)}">Open on the shelf</a>` : `<div class="t-row"><button class="btn t-grow" data-a="own" data-v="${esc(b.n)}">Add to my shelf</button><button class="btn t-grow" data-a="details" data-v="${esc(b.n)}">Edit details</button></div>`}</div>` : '') +
+      (pl.length ? `<h2>Where it ranks</h2>${pchips(pl)}` : '') +
+      (HOST && pl.length ? `${mine.length ? `<h2>Your lists</h2><div class="t-wrap">${mine.map(l => `<button class="t-chip" data-a="member" data-v="${esc(l.id)}" aria-pressed="${l.members.includes(b.n)}">${esc(l.name)}</button>`).join('')}</div>` : ''}<button class="t-link" style="margin-top:8px" data-a="unrank">${S.sure === 'unrank' ? 'Tap again to take it out of the rankings' : 'Take out of the rankings'}</button>` : '') +
+      (HOST ? `<h2>Tastings</h2>${ts.map(tcard).join('') || '<p class="t-dim">No tastings yet.</p>'}` : ''), ''];
+  },
+  details() {
+    const b = bot(S.b), src = b.src || {};
+    return [back('<h1>Bottle details</h1>'), Object.keys(F).map(f => `<label class="t-field">${f}${src[f] === 'inferred' && b[F[f]] ? ' <span class="t-guess">(a guess, please check)</span>' : ''}<input type="text" id="f-${f}" autocomplete="off" value="${esc(b[F[f]])}" ${f === 'Category' ? 'list="t-kinds"' : ''}></label>`).join('') +
+      `<datalist id="t-kinds">${[...new Set([...KINDS, ...[...B.values()].map(x => x.c)])].map(k => `<option value="${esc(k)}">`).join('')}</datalist>` +
+      `<button class="btn t-full" style="margin-top:18px" data-a="more" ${S.busy ? 'disabled' : ''}>${S.busy ? 'Searching the web…' : 'Search the web for what’s missing'}</button>`,
+      `<button class="btn btn-primary t-full" data-a="fix" ${S.busy ? 'disabled' : ''}>Save details</button>`];
+  },
+  log: () => [home(), T.length ? '<div style="height:10px"></div>' + T.map(t => `<button class="t-card" data-a="bottle" data-v="${esc(t.b)}"><b class="t-name">${esc(t.b)}</b><span class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</span><span class="t-sm" style="display:block;margin-top:8px">${esc(cap([...new Set(t.x.flatMap(x => x.f))].slice(0, 7).join(', ')) || (t.c || t.x.map(x => x.r).find(Boolean) || '').replace(/^(.{110}\S*).+$/s, '$1…') || 'No flavors picked')}</span></button>`).join('') : '<p class="t-dim" style="margin-top:20px">Nothing tasted yet. What’ll it be?</p>', ''],
+  ranks() {
+    const cats = Object.keys(R).filter(c => R[c].length).sort((a, b) => R[b].length - R[a].length), r = R[S.cat] || [];
+    const lists = D.lists.filter(l => r.some(n => l.members.includes(n)) || (HOST && !l.members.length)), f = lists.find(l => l.id === S.list), l = f ? r.filter(n => f.members.includes(n)) : r;
+    return [home() + `<div class="t-scroll" style="margin-top:10px">${chips(cats, n => n === S.cat, 'cat')}</div>`,
+      `<div class="t-scroll" style="margin-bottom:8px"><button class="t-chip" data-a="list" data-v="" aria-pressed="${!f}">All</button>${lists.map(x => `<button class="t-chip" data-a="list" data-v="${esc(x.id)}" aria-pressed="${x === f}">${esc(x.name)}</button>`).join('')}${HOST ? `<button class="t-chip" data-a="newlist">${PLUS}New list</button>` : ''}</div>
+      <p class="t-sm t-dim">${l.length} ${l.length === 1 ? 'bottle' : 'bottles'}${f ? `, in the same order as ${HOST ? 'your' : 'the'} full ${esc(S.cat.toLowerCase())} ranking${f.auto ? '. Lloid fills this list.' : HOST ? '. Open a bottle to add it to this list.' : ''}` : ''}</p>` +
+      l.map((n, i) => bitem(bot(n), 'bottle', `<span class="t-num">${i + 1}</span>`)).join('') +
+      (HOST && f ? `<button class="t-link" style="margin-top:14px" data-a="droplist">${S.sure === 'list' ? 'Tap again to delete. The bottles keep their ranks.' : 'Delete this list'}</button>` : ''), ''];
+  },
+  newlist: () => [back('<h1>New list</h1>'), '<input type="text" id="ln" maxlength="60" placeholder="Rums for a Daiquiri" aria-label="List name" autocomplete="off" style="margin-top:12px"><p class="t-sm t-dim" style="margin-top:10px">Then open any ranked bottle to add it.</p>', '<button class="btn btn-primary t-full" data-a="makelist">Create list</button>'],
+  duel() {
+    const d = S.du, r = d.r, b = bot(d.b), o = bot(r[d.m]), n = r.length + 1;
+    return [back('<b style="font-size:17px">Which do you prefer?</b>', d.h.length ? '<button class="t-link" data-a="undo">Undo</button>' : ''),
+      `<div class="t-range" aria-hidden="true"><i style="left:${d.lo / n * 100}%;width:${(d.hi - d.lo + 1) / n * 100}%"></i></div><p class="t-sm t-dim">Somewhere from #${d.lo + 1} to #${d.hi + 1} of ${n}</p>
+      <div class="t-duel"><button data-a="win" data-v="1"><b>${esc(b.n)}</b><span class="t-sm t-dim">${esc(meta(b))}</span></button><button data-a="win" data-v="0"><b>${esc(o.n)}</b><span class="t-sm t-dim">${esc(meta(o))}</span></button></div>
+      <div class="t-stack"><button class="btn" data-a="same">About the same</button><button class="btn" data-a="skip">I don’t remember that one</button></div>`, ''];
+  },
+  ranked() {
+    const b = bot(S.b), r = R[b.c], k = r.indexOf(b.n), a = Math.max(0, k - 2), more = places(b).slice(1);
+    return [`<h1>${esc(b.n)}</h1>`, `<div class="t-row" style="align-items:baseline;margin:10px 0"><span class="t-big">#${k + 1}</span><span class="t-dim">of ${r.length} in ${esc(b.c.toLowerCase())}</span></div>${more.length ? pchips(more) : ''}
+      <h2>Its neighbors</h2>${r.slice(a, k + 3).map((n, i) => `<div class="t-item ${n === b.n ? 't-me' : ''}"><span class="t-num">${a + i + 1}</span><b class="t-grow">${esc(n)}</b>${n === b.n ? `<button class="t-icon" data-a="nudge" data-v="-1" aria-label="Move up">${UP}</button><button class="t-icon" data-a="nudge" data-v="1" aria-label="Move down">${DOWN}</button>` : ''}</div>`).join('')}
+      <div class="t-stack" style="margin-top:18px">${b.own ? '' : `<button class="btn" data-a="own" data-v="${esc(b.n)}">Add to my shelf</button>`}<button class="btn btn-primary" data-a="home" data-v="ranks">Done</button></div>`, ''];
+  }
+};
+function named() {
+  const q = norm((S.nm || '').trim());
+  const hit = q.length > 1 ? [...B.values()].filter(b => q.split(/\s+/).every(x => norm(b.n).includes(x))).slice(0, 6) : (S.cur.near || []).map(bot);
+  return hit.length ? '<h2>In Lloid</h2>' + hit.map(b => bitem(b, 'pickname')).join('') : '';
+}
+
+// ── Drawing and history ──────────────────────────────────────────────────────
+const HOMES = {pick: 1, log: 1, ranks: 1};
+let last = '', lastV = '';
+function draw(fromPop) {
+  const [t, m, f] = V[S.v](), id = [S.v, S.cur?.p, S.v === 'duel' ? '' : S.b, S.cat, S.list].join('|'), y = scrollY;
+  const sx = [...document.querySelectorAll('#t .t-scroll')].map(e => e.scrollLeft);
+  const a = document.activeElement, sel = !a ? '' : a.id ? '#' + CSS.escape(a.id) : a.dataset.a ? `#t [data-a="${a.dataset.a}"]${a.dataset.v != null ? `[data-v="${CSS.escape(a.dataset.v)}"]` : ''}` : '';
+  $('#t-top').innerHTML = t; $('#t-main').innerHTML = m; $('#t-foot').innerHTML = f;
+  document.body.classList.toggle('t-focus', !HOMES[S.v]);
+  if (id === last) {
+    document.querySelectorAll('#t .t-scroll').forEach((e, i) => { e.scrollLeft = sx[i] || 0; });
+    scrollTo({top: y, behavior: 'instant'});
+    if (sel) $(sel)?.focus({preventScroll: true});
+  } else {
+    scrollTo({top: 0, behavior: 'instant'});
+    document.querySelectorAll('#t .t-scroll:not(.t-tray) [aria-pressed=true]').forEach(e => { e.parentNode.scrollLeft = e.offsetLeft - e.parentNode.offsetLeft - 60; });
+  }
+  if (lastV && lastV !== S.v && !fromPop) history.pushState({}, '');
+  last = id; lastV = S.v; keep();
+}
+function goBack() {
+  S.v = S.st.pop() || (HOST ? 'pick' : 'ranks');
+  S.full = false; S.sure = ''; S.saveNext = false;
+  if (S.v === 'taste' && !S.cur) S.v = 'log';
+}
+addEventListener('popstate', () => { goBack(); draw(true); });
+const go = v => { S.st.push(S.v); S.v = v; };
+// Two taps for anything that can't be undone
+const sure = key => { if (S.sure === key) { S.sure = ''; return true; } S.sure = key; return false; };
+
+// ── Looking up a bottle ──────────────────────────────────────────────────────
+const fromFields = (r, n) => ({n, own: false, src: r.sources || {}, sd: r.spirit_details, dist: r.distillery, bar: r.barcode, ...Object.fromEntries(Object.entries(F).filter(([f]) => f !== 'Name').map(([f, k]) => [k, (r.fields || {})[f] || '']))});
+const toFields = b => ({...Object.fromEntries(Object.entries(F).map(([f, k]) => [f, b[k] || ''])), sources: b.src || {}, ...(b.sd ? {spirit_details: b.sd} : {}), ...(b.dist ? {distillery: b.dist} : {}), ...(b.bar ? {barcode: b.bar} : {})});
+const guess = n => /whisk|bourbon|\brye\b|scotch|\bmalt\b/i.test(n) ? 'Whiskey' : /amaro|fernet/i.test(n) ? 'Amaro / Aperitif' : /tequila|mezcal/i.test(n) ? 'Agave Spirit' : /\bgin\b/i.test(n) ? 'Gin' : /rh?um|cacha/i.test(n) ? 'Rum' : /cognac/i.test(n) ? 'Cognac' : /brandy|armagnac/i.test(n) ? 'Brandy' : '';
+
+async function lookUp(what) {
+  const c = S.cur, id = c.id, typed = c.b;
+  c.look = 'wait';
+  let r = null, err = '';
+  try { r = await BottleLookup.find(what); } catch (e) { err = e.message; }
+  const live = S.cur && S.cur.id === id;
+  // The bottle may have been renamed, or the tasting saved, while this was running.
+  const name = live ? S.cur.b : (T.find(t => t.id === id) || {}).b;
+  if (live) { S.cur.look = ''; S.cur.near = []; S.cur.say = ''; }
+  if (r && r.match && B.has(r.match.name) && r.match.name !== typed) {
+    if (live && !name) S.cur.b = r.match.name;
+    else if (live && name === typed) S.cur.near = [r.match.name];
+  } else if (r && r.status !== 'match') {
+    const label = (r.fields || {}).Name || '', target = name || label;
+    if (target && (!B.has(target) || B.get(target).look)) {
+      const b = {...fromFields(r, target)};
+      b.c = b.c || (B.get(target) || {}).c || guess(target);
+      if (live) S.cur.askKind = !b.c;
+      b.c = b.c || topCat();
+      B.set(target, b); found[target] = r;
+      if (live) { S.cur.b = target; S.cur.near = (r.similar || []).filter(n => B.has(n)); }
+      else if (name && await api('/bottles/tried/save', {bottle: toFields(b)})) showToast('Filled in the details of ' + name);
+    } else if (live && !target) {
+      S.cur.kind = (r.fields || {}).Category || '';
+      S.cur.bar = r.barcode;
+      if (r.barcode) BottleLookup.keepBarcode(r.barcode);
+      S.cur.say = r.barcode ? 'No database knows this barcode. Type the name, or photograph the front label.' : 'Lloid could not tell what this is. Tap the name above to type it.';
+    }
+  }
+  if (err && live) { S.cur.say = err + ' You can keep tasting.'; S.cur.askKind = !!S.cur.b && !guess(S.cur.b); }
+  if (!live) { if (HOMES[S.v] || S.v === 'saved' || S.v === 'bottle') draw(); return; }
+  if (S.v === 'rename' && !S.nm && S.cur.b) S.nm = S.cur.b;
+  // Don't repaint under a finger or a keyboard: only the header and the note change.
+  if (S.v === 'taste' && (g || /INPUT|TEXTAREA/.test(document.activeElement?.tagName))) { $('#t-top').innerHTML = V.taste()[0]; $('#news').innerHTML = news(); keep(); }
+  else draw();
+}
+const begin = b => { S.cur = {id: newId(), b, p: 0, d: today(), x: [0, 1, 2].map(() => ({s: {}, f: []})), v: '', c: '', w: '', near: [], say: '', look: ''}; S.fam = S.sub = S.fq = ''; go('taste'); };
+function nameIt(n) {                 // the bottle in hand is called n
+  const c = S.cur, had = c.b && B.get(c.b);
+  if (!B.has(n)) {
+    const b = had && !had.own && !T.some(t => t.b === had.n) ? {...had, n} : {n, c: c.kind || guess(n), own: false, src: {}, bar: c.bar, look: true};
+    if (!b.c) { c.askKind = true; b.c = topCat(); }
+    B.set(n, b);
+    if (had && b.sd !== undefined && found[had.n]) found[n] = found[had.n];
+  }
+  c.b = n; c.say = ''; c.near = [];
+}
+
+// ── Ranking ──────────────────────────────────────────────────────────────────
+// Each answer halves the stretch of the list where the bottle can go, so 148 bottles take
+// 7 or 8. "About the same" settles it at once; "don't remember" asks about a neighbor instead.
+const nextM = d => { const ok = [], mid = (d.lo + d.hi - 1) / 2; for (let i = d.lo; i < d.hi; i++) if (!d.sk.includes(i)) ok.push(i); return ok.sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0]; };
+function step() {
+  const d = S.du;
+  if (d.lo >= d.hi) return place(d.lo);
+  const m = nextM(d);
+  if (m == null) return place((d.lo + d.hi) >> 1);
+  d.m = m;
+}
+async function putAt(name, r, at, matches) {
+  const c = bot(name).c, data = await api('/rankings/place', {name, before: r[at] ?? null, verdict: verd(name), matches});
+  if (!data) return false;
+  R[c] = data.order;
+  return true;
+}
+async function place(at) {
+  const d = S.du;
+  if (S.busy) return;
+  S.busy = true;
+  const ok = await putAt(d.b, d.r, at, d.log);
+  S.busy = false;
+  if (!ok) { if (d.h.length) A.undo(); else goBack(); return draw(); }
+  S.b = d.b; S.du = null; S.v = 'ranked'; S.st = ['ranks']; S.cat = bot(d.b).c; S.list = '';
+  draw();
+}
+const snap = d => { const {h, r, ...o} = d; d.h.push(JSON.stringify(o)); };
+
+// ── Taps ─────────────────────────────────────────────────────────────────────
+const camera = document.createElement('input');
+camera.type = 'file'; camera.accept = 'image/*'; camera.id = 't-camera'; camera.hidden = true;
+document.body.append(camera);
+camera.onchange = () => { const f = camera.files[0]; camera.value = ''; if (f) { begin(''); lookUp({file: f}); draw(); } };
+
+const A = {
+  home(v) { S.st = []; S.v = v; S.sure = ''; },
+  back() { history.back(); return false; },
+  photo() { camera.click(); return false; },
+  typed() { const n = S.q.trim(); S.q = ''; begin(''); nameIt(n); lookUp({name: n}); },
+  start(n) { S.q = ''; begin(n); },
+  resume() { S.fam = S.sub = S.fq = ''; go('taste'); },
+  discard() { if (sure('draft')) S.cur = null; },
+  step(v) { S.cur.p = +v; S.fq = S.fam = S.sub = ''; },
+  axes() { go('axes'); },
+  axis(a) {
+    const c = kind(), i = S.cur.p, all = JSON.parse(JSON.stringify(D.axes[c] || DEF[c] || DEF.other)), l = sliders(c, i).slice(), k = l.indexOf(a);
+    S.full = false;
+    if (k >= 0) { if (l.length > 1) { l.splice(k, 1); delete S.cur.x[i].s[a]; } } else if (l.length < 5) l.push(a); else S.full = true;
+    all[i] = l; D.axes[c] = all;
+    if (!S.full) api('/tastings/sliders', D.axes);
+  },
+  flav(n) { const f = S.cur.x[S.cur.p].f, k = f.indexOf(n); k < 0 ? f.push(n) : f.splice(k, 1); },
+  addf() { const n = S.fq.trim().toLowerCase(); if (!S.cur.x[S.cur.p].f.includes(n)) A.flav(n); S.fq = ''; },
+  fam(f) { S.fam = S.fam === f ? '' : f; S.sub = S.fam ? Object.keys(D.tree[f])[0] : ''; },
+  sub(s) { S.sub = S.sub === s ? '' : s; },
+  is(n) { S.cur.b = n; S.cur.near = []; S.cur.askKind = false; },
+  isnt() { S.cur.near = []; },
+  kind(k) { S.cur.askKind = false; if (S.cur.b) bot(S.cur.b).c = k; else S.cur.kind = k; },
+  rename() { S.nm = S.cur.b || ''; go('rename'); },
+  pickname(n) { S.nm = n; return A.named(); },
+  named() {
+    const n = S.nm.trim(), next = S.saveNext, known = [...B.keys()].find(k => k.toLowerCase() === n.toLowerCase());
+    if (!n) { showToast('Give the bottle a name first.', 'error'); return; }
+    const fresh = !known && !S.cur.b;
+    nameIt(known || n);
+    if (fresh && S.cur.look !== 'wait') lookUp({name: n});
+    S.saveNext = false;
+    if (next) return A.save();
+    return A.back();
+  },
+  async save() {
+    const t = S.cur;
+    if (S.busy) return;
+    if (!t.b) { S.nm = ''; if (S.v !== 'rename') go('rename'); S.saveNext = true; return; }
+    S.busy = true; draw();
+    const b = bot(t.b), data = await api('/tastings/save', {id: t.id, date: t.d, place: t.w, verdict: t.v, comment: t.c, stages: t.x, bottle: b.own ? {Name: b.n, barcode: b.bar} : toFields(b)});
+    S.busy = false;
+    if (!data) return;               // still a draft; the message says why
+    const row = {id: t.id, b: data.bottle, d: t.d, w: t.w.trim(), v: t.v, c: t.c.trim(), x: t.x}, k = T.findIndex(x => x.id === t.id);
+    if (data.bottle !== b.n && !B.has(data.bottle)) B.set(data.bottle, {...b, n: data.bottle});
+    k < 0 ? T.unshift(row) : T.splice(k, 1, row);
+    S.sid = t.id; S.cur = null; S.st = []; S.v = 'saved';
+  },
+  async verd(v) {
+    if (S.v !== 'saved') { S.cur.v = S.cur.v === v ? '' : v; return; }
+    const t = T.find(x => x.id === S.sid);
+    if (await api('/tastings/save', {id: t.id, date: t.d, place: t.w, verdict: v, comment: t.c, stages: t.x, bottle: {Name: t.b}})) t.v = v;
+  },
+  edit(id) { const t = T.find(x => x.id === id); S.cur = {...JSON.parse(JSON.stringify(t)), p: 0, near: [], say: '', look: ''}; delete S.cur.old; S.fam = S.sub = S.fq = ''; go('taste'); },
+  async del(id) { if (sure(id) && await api('/tastings/delete', {id})) T.splice(T.findIndex(t => t.id === id), 1); },
+  async own(n) { if (await api('/bottles/tried/shelve', {name: n})) { bot(n).own = true; showToast('Added to your shelf'); } },
+  bottle(n) { S.b = n; go('bottle'); },
+  details(n) { S.b = n; go('details'); },
+  async fix() {
+    const was = S.b, b = {...bot(was)}, src = {...b.src};
+    for (const [f, k] of Object.entries(F)) { const v = $('#f-' + f).value.trim(); if (v !== (b[k] || '')) delete src[f]; else if (src[f] === 'inferred') src[f] = 'checked'; b[k] = v; }
+    b.src = src; b.c = b.c || 'Other Spirit';
+    const data = await api('/bottles/tried/save', {bottle: toFields(b), was, exact: true});
+    if (!data) return false;
+    B.delete(was); B.set(b.n, b); S.b = b.n;
+    T.forEach(t => { if (t.b === was) t.b = b.n; });
+    if (D.verdicts[was]) D.verdicts[b.n] = D.verdicts[was];
+    if (was !== b.n || Object.keys(R).some(c => c !== b.c && R[c].includes(was))) { location.href = '/taste?bottle=' + encodeURIComponent(b.n); return false; }
+    return A.back();
+  },
+  async more() {
+    const n = S.b;
+    S.busy = true; draw();
+    try {
+      const r = await BottleLookup.more(found[n] || await BottleLookup.find({name: n})), b = bot(n), f = fromFields(r, n);
+      for (const k of Object.values(F)) if (k !== 'n' && !f[k]) f[k] = b[k];
+      B.set(n, f); found[n] = r;
+      showToast('Check what it found, then save');
+    } catch (e) { showToast(e.message, 'error'); }
+    S.busy = false;
+  },
+  cat(c) { S.cat = c; S.list = ''; S.sure = ''; },
+  list(l) { S.list = l; S.sure = ''; },
+  newlist() { go('newlist'); },
+  async makelist() {
+    const fd = new FormData(); fd.append('name', $('#ln').value.trim());
+    const data = await api('/leagues/create', fd);
+    if (!data) return false;
+    D.lists.push({id: data.league.id, name: data.league.name, auto: false, members: []}); S.list = data.league.id;
+    return A.back();
+  },
+  async droplist() { if (sure('list') && await api(`/leagues/${S.list}/delete`, {})) { D.lists = D.lists.filter(l => l.id !== S.list); S.list = ''; } },
+  async member(id) {
+    const l = D.lists.find(x => x.id === id), on = !l.members.includes(S.b);
+    if (await api(`/leagues/${id}/member`, {name: S.b, on})) on ? l.members.push(S.b) : l.members.splice(l.members.indexOf(S.b), 1);
+  },
+  async unrank() { if (sure('unrank') && await api('/rankings/remove', {name: S.b})) { const c = bot(S.b).c; R[c] = R[c].filter(n => n !== S.b); } },
+  rank(n) {
+    const r = (R[bot(n).c] || []).filter(x => x !== n), v = verd(n), peers = r.map((x, i) => v && verd(x) === v ? i : -1).filter(i => i >= 0);
+    go('duel');
+    S.du = {b: n, r, lo: 0, hi: r.length, sk: [], log: [], h: [], m: 0};
+    if (!r.length) { place(0); return false; }
+    step();
+    if (peers.length) S.du.m = peers[peers.length >> 1];   // start among bottles you like as much
+  },
+  win(v) { const d = S.du; snap(d); d.log.push([d.r[d.m], v === '1' ? 'win' : 'lose']); v === '1' ? d.hi = d.m : d.lo = d.m + 1; step(); },
+  same() { const d = S.du; snap(d); d.log.push([d.r[d.m], 'same']); place(d.m + 1); },
+  skip() { const d = S.du; snap(d); d.sk.push(d.m); step(); },
+  undo() { const {h, r} = S.du; S.du = {...JSON.parse(h.pop()), h, r}; },
+  async nudge(v) { const r = R[bot(S.b).c], k = r.indexOf(S.b), rest = r.filter(n => n !== S.b), at = k + +v; if (at >= 0 && at <= rest.length && !S.busy) { S.busy = true; await putAt(S.b, rest, at, []); S.busy = false; } }
+};
+document.addEventListener('click', async e => {
+  const b = e.target.closest('#t [data-a]');
+  if (!b) return;
+  if (S.busy && b.dataset.a !== 'back') return;
+  if (await A[b.dataset.a](b.dataset.v) !== false && !(S.v === 'duel' && S.busy)) draw();
+});
+document.addEventListener('input', e => {
+  const {id, value: v} = e.target;
+  if (id === 'q') { S.q = v; $('#res').innerHTML = results(); }
+  if (id === 'fq') { S.fq = v; $('#fres').innerHTML = flavors(); }
+  if (id === 'nm') { S.nm = v; $('#nres').innerHTML = named(); }
+  if (id === 'cm') S.cur.c = v;
+  if (id === 'wh') S.cur.w = v;
+  keep();
+});
+
+// ── Sliders: tap or drag sideways; dragging up or down still scrolls ─────────
+let g = null;
+function setS(el, n) {
+  const a = el.dataset.k, s = S.cur.x[S.cur.p].s;
+  if ((s[a] || 0) === n) return;
+  n ? s[a] = n : delete s[a];
+  el.classList.toggle('on', !!n);
+  el.querySelector('i').style.width = n * 20 + '%';
+  el.querySelector('em').textContent = WORD[n];
+  el.setAttribute('aria-valuenow', n); el.setAttribute('aria-valuetext', WORD[n]);
+  keep();
+}
+const at = (e, el) => { const r = el.getBoundingClientRect(), f = (e.clientX - r.left) / r.width; return f < .03 ? 0 : Math.max(1, Math.min(5, Math.ceil(f * 5))); };
+document.addEventListener('pointerdown', e => { const el = e.target.closest('.t-sl'); if (el) g = {el, x: e.clientX, y: e.clientY, on: false, was: +el.getAttribute('aria-valuenow')}; });
+document.addEventListener('pointermove', e => {
+  if (!g) return;
+  if (!g.on && Math.abs(e.clientX - g.x) > 6) { g.on = true; try { g.el.setPointerCapture(e.pointerId); } catch (_) { /* gone */ } }
+  if (g.on) setS(g.el, at(e, g.el));
+});
+document.addEventListener('pointerup', e => { if (g && !g.on && Math.abs(e.clientY - g.y) < 10) { const n = at(e, g.el); setS(g.el, n === g.was ? 0 : n); } g = null; });
+document.addEventListener('pointercancel', () => { g = null; });
+document.addEventListener('keydown', e => {
+  const el = e.target.closest?.('.t-sl');
+  if (!el) return;
+  const n = +el.getAttribute('aria-valuenow'), k = {ArrowRight: n + 1, ArrowUp: n + 1, ArrowLeft: n - 1, ArrowDown: n - 1, Home: 0, End: 5}[e.key];
+  if (k != null) { e.preventDefault(); setS(el, Math.max(0, Math.min(5, k))); }
+});
+
+// ── Start: links from the shelf open a bottle, a tasting or a ranking ────────
+{
+  const p = new URLSearchParams(location.search), l = D.lists.find(x => x.id === p.get('list'));
+  if (l) { S.list = l.id; S.cat = Object.keys(R).find(c => R[c].some(n => l.members.includes(n))) || S.cat; }
+  if (p.size) history.replaceState({}, '', location.pathname);
+  const [what] = ['start', 'rank', 'bottle'].filter(k => B.has(p.get(k)));
+  if (what && (HOST || what === 'bottle')) A[what](p.get(what));
+  draw();
+}
+}

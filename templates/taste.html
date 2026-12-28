@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Bottle Rankings' if data.view == 'ranks' else 'Taste' }} — Lloid{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='tasting.css') }}">{% endblock %}
+{% block content %}
+<div id="t"><header id="t-top"></header><div id="t-main"></div><footer id="t-foot"></footer></div>
+{% endblock %}
+{% block scripts %}
+<script>const TASTE = {{ data | tojson }};</script>
+{% if is_host %}<script src="{{ url_for('static', filename='bottle-lookup.js') }}"></script>{% endif %}
+<script src="{{ url_for('static', filename='tasting.js') }}"></script>
+{% endblock %}

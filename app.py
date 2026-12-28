@@ -20,6 +20,7 @@ import bottle_lookup
 import db as _db
 import flavors
 import matching
+import tastings as _tastings
 from matching import CLOSE, EXACT, NONE, clean
 from flask import (Flask, render_template, request, jsonify, redirect,
                    url_for, Response, stream_with_context, flash, session, g)
@@ -30,6 +31,7 @@ import anthropic
 load_dotenv()
 
 app = Flask(__name__)
+app.jinja_env.policies['json.dumps_kwargs'] = {'sort_keys': False}      # the flavor tree's order is chosen
 
 # Bootstrap SQLite DB on startup (no-op if already initialised)
 _db.init_db()
@@ -661,6 +663,9 @@ def save_inventory(bottles):
     _atomic_write(INVENTORY_FILE, write, newline='')
 
 
+_tastings.init(load_inventory())
+
+
 def find_bottle(bottles, name, index=None):
     """Return the row index of a bottle, trusting its name over its position.
 
@@ -983,7 +988,7 @@ def classify_cocktail_spirit(cocktail):
 
 GUEST_ACTIONS = {'ask_stream', 'ask_save', 'cocktail_order', 'host_login'}
 HOST_PAGES = {'settings_page', 'import_page', 'cocktail_new', 'cocktail_edit', 'cocktails_deleted',
-              'suggestions_page', 'premium_review'}
+              'suggestions_page', 'premium_review', 'taste_page'}
 _wrong_pins = {}     # address → times of recent wrong PINs
 
 
@@ -1265,15 +1270,18 @@ def inventory():
     cats    = sorted(set(b.get('Category', '') for b in bottles if b.get('Category')))
     custom_flavor_tags = json.loads(_db.get_setting('custom_flavor_tags', '{}'))
     custom_spirit_options = json.loads(_db.get_setting('custom_spirit_options', '{}'))
-    # Ensure a default league exists for every category
-    _db.ensure_default_leagues(cats)
-    # Enrich each bottle with its ELO data
-    elo_map = _db.get_all_bottle_elo([b['Name'] for b in bottles])
+    orders, lists = _tastings.orders(), _tastings.lists(bottles)
+    places = {n: (i + 1, len(names)) for names in orders.values() for i, n in enumerate(names)}
     for b in bottles:
-        leagues = elo_map.get(b['Name'], [])
-        b['elo_leagues'] = leagues
-        b['elo_display'] = leagues[0] if leagues else None  # best (custom-first, highest score)
-    all_leagues = _db.get_leagues()
+        b['rank'] = places.get(b['Name'])
+        b['ranks'] = []
+        if b['rank']:
+            order = orders[next(c for c, names in orders.items() if b['Name'] in names)]
+            b['ranks'] = [(b.get('Category', ''), *b['rank'])]
+            for l in lists:
+                if b['Name'] in l['members']:
+                    ranked = [n for n in order if n in l['members']]
+                    b['ranks'].append((l['name'], ranked.index(b['Name']) + 1, len(ranked)))
     all_distilleries = load_distilleries()
     distillery_map = {d['id']: d for d in all_distilleries}
     for b in bottles:
@@ -1282,7 +1290,6 @@ def inventory():
     return render_template('inventory.html', bottles=bottles, categories=cats,
                            custom_flavor_tags=custom_flavor_tags,
                            custom_spirit_options=custom_spirit_options,
-                           all_leagues=all_leagues,
                            all_distilleries=all_distilleries)
 
 
@@ -1433,7 +1440,7 @@ def inventory_add():
             _db.remember_barcode(barcode, new['Name'], new)
         if dist_ids:
             spirit_details['distilleries'] = dist_ids
-        note_kwargs = {}
+        note_kwargs = {'in_stock': True} if _tastings.get_tried(new['Name']) else {}
         if spirit_details:
             note_kwargs['spirit_details'] = spirit_details
         for fld in ('nose', 'palate', 'finish'):
@@ -1444,6 +1451,7 @@ def inventory_add():
         if note_kwargs:
             _db.set_bottle_note(new['Name'], **note_kwargs)
             _register_custom_spirit_options(spirit_details)
+        _tastings.drop_tried(new['Name'])
         flash(f"Added \"{new['Name']}\" to inventory.", 'success')
     return redirect(url_for('inventory'))
 
@@ -1458,7 +1466,7 @@ _IMAGE_TYPES = {'image/jpeg', 'image/png', 'image/webp', 'image/gif'}
 
 def known_bottle_names():
     """Every bottle Lloid has, on the shelf or not. A lookup never creates a duplicate of these."""
-    return [b['Name'] for b in load_inventory()]
+    return [b['Name'] for b in all_bottles()]
 
 
 def _shelf_vocabulary(shelf):
@@ -1686,6 +1694,8 @@ def inventory_update():
         _db.rename_bottle_note(original_name, new_name)
         _db.rename_bottle_in_leagues(original_name, new_name)
         _db.rename_barcodes(original_name, new_name)
+        _tastings.drop_tried(new_name)
+    _tastings.rename(original_name, new_name, bottles[idx]['Category'])
     return jsonify({'success': True, 'bottle': bottles[idx], 'index': idx})
 
 
@@ -1732,10 +1742,14 @@ def inventory_delete():
     if idx is None:
         flash('That bottle was not found. It may have been changed on another device.', 'error')
     else:
-        bottles.pop(idx)
+        row = bottles.pop(idx)
+        note = _db.get_bottle_note(name)
         save_inventory(bottles)
-        _db.delete_bottle_note(name)
-        _db.remove_bottle_from_all_leagues(name)
+        # Finishing a bottle doesn't erase what Ian thought of it.
+        written = any(note.get(s) for s in _tastings.STAGES)
+        if not _tastings.keep_if_known({**row, 'spirit_details': note.get('spirit_details') or {}}, written):
+            _db.delete_bottle_note(name)
+            _db.remove_bottle_from_all_leagues(name)
         flash(f"Removed \"{name}\" from inventory.", 'success')
     return redirect(url_for('inventory'))
 
@@ -1939,111 +1953,223 @@ def api_flavor_tag_delete(value):
     return jsonify({'success': True})
 
 
-# ── Routes: leagues ──────────────────────────────────────────────────────────
+# ── Routes: tastings and rankings ─────────────────────────────────────────────
+# One page (templates/taste.html) shows both. The logic lives in tastings.py.
+
+def all_bottles():
+    """Every bottle Lloid knows: the shelf, then the ones only tasted or ranked."""
+    shelf = load_inventory()
+    names = {b['Name'].lower() for b in shelf}
+    return ([{**b, 'on_shelf': True} for b in shelf] +
+            [{**b, 'on_shelf': False} for b in _tastings.tried() if b['Name'].lower() not in names])
+
+
+def _stage_words(text):
+    """Old free-text notes: a list of short words becomes flavors, a sentence stays text."""
+    parts = [p.strip() for p in re.split(r'[,;.]', text or '') if p.strip()]
+    if parts and max(len(p.split()) for p in parts) <= 4:
+        return {'s': {}, 'f': [p.lower() for p in parts]}
+    return {'s': {}, 'f': [], 'r': (text or '').strip()}
+
+
+def _taste_page(view):
+    bottles = all_bottles()
+    data = {
+        'view': view, 'host': is_host(),
+        'bottles': [{'n': b['Name'], 'c': b.get('Category') or 'Other Spirit', 's': b.get('Style', ''),
+                     'o': b.get('Country', ''), 'g': b.get('Region', ''), 'a': b.get('Age', ''),
+                     'v': b.get('ABV', ''), 'p': b.get('Producer', ''), 'own': b['on_shelf'],
+                     'src': b.get('sources') or {}} for b in bottles],
+        'rank': _tastings.orders(), 'lists': _tastings.lists(bottles),
+        'verdicts': _tastings.verdicts() if is_host() else {}, 'tastings': [], 'axes': {},
+        'tree': json.loads((Path(app.root_path) / 'static' / 'flavor-tree.json').read_text(encoding='utf-8')),
+    }
+    if is_host():
+        # Tasting notes are Ian's own; guests only see the rankings.
+        data['axes'] = json.loads(_db.get_setting('tasting_sliders', '{}'))
+        names = {b['Name'] for b in bottles}
+        old = [{'id': 'note:' + n, 'b': n, 'd': note['updated_at'][:10], 'w': '', 'v': '', 'c': '', 'old': True,
+                'x': [_stage_words(note[s]) for s in _tastings.STAGES]}
+               for n, note in _db.get_all_bottle_notes().items()
+               if n in names and any(note[s] for s in _tastings.STAGES)]
+        data['tastings'] = _tastings.everything() + sorted(old, key=lambda t: t['d'], reverse=True)
+    return render_template('taste.html', data=data)
+
+
+@app.route('/taste')
+def taste_page():
+    return _taste_page('log')
+
 
 @app.route('/leagues')
 def leagues_index():
-    bottles = load_inventory_with_notes()
-    cats    = sorted(set(b.get('Category', '') for b in bottles if b.get('Category')))
-    _db.ensure_default_leagues(cats)
-    leagues = _db.get_leagues()
-    # Attach top-3 members for preview
-    for lg in leagues:
-        detail = _db.get_league(lg['id'])
-        lg['top'] = detail['members'][:3] if detail else []
-    return render_template('leagues.html', leagues=leagues)
+    return _taste_page('ranks')
 
 
 @app.route('/leagues/<league_id>')
 def league_detail_view(league_id):
-    league = _db.get_league(league_id)
-    if not league:
-        flash('League not found.', 'error')
-        return redirect(url_for('leagues_index'))
-    return render_template('league_detail.html', league=league)
+    return redirect(url_for('leagues_index', list=league_id))
+
+
+def _bad(message, code=400):
+    return jsonify({'success': False, 'error': message}), code
+
+
+def _known_name(name):
+    """The stored spelling of a bottle's name, or None."""
+    return next((n for n in known_bottle_names() if n.lower() == (name or '').strip().lower()), None)
+
+
+def _remember_tried(raw):
+    """Save a bottle that isn't on the shelf, and its barcode. Returns its stored name."""
+    name = str(raw.get('Name') or '').strip()[:200]
+    known = _known_name(name)
+    fields = {f: str(raw.get(f) or '').strip()[:200] for f in bottle_lookup.FIELDS}
+    _normalise_abv(fields)
+    if known is None or _tastings.get_tried(known):
+        extra = {k: raw[k] for k in ('sources', 'spirit_details', 'distillery') if isinstance(raw.get(k), dict)}
+        before = _tastings.get_tried(known) if known else {}
+        _tastings.save_tried(known or name, {**(before or {}), **{k: v for k, v in fields.items() if v}, **extra})
+    barcode = bottle_lookup.tidy_barcode(raw.get('barcode'))
+    if barcode:
+        _db.remember_barcode(barcode, known or name, {**fields, 'Name': known or name})
+    return known or name
+
+
+@app.route('/tastings/save', methods=['POST'])
+def tasting_save():
+    data = request.get_json(silent=True) or {}
+    bottle, tid = data.get('bottle') or {}, str(data.get('id') or '')
+    if not str(bottle.get('Name') or '').strip() or not re.fullmatch(r'[\w-]{6,60}', tid):
+        return _bad('This tasting needs a bottle name.')
+    date = str(data.get('date') or '')
+    if not re.fullmatch(r'\d{4}-\d\d-\d\d', date):
+        date = time.strftime('%Y-%m-%d')
+    t = {'id': tid, 'date': date, 'bottle': _remember_tried(bottle),
+         'place': str(data.get('place') or '').strip()[:120],
+         'comment': str(data.get('comment') or '').strip()[:4000],
+         'verdict': data.get('verdict') if data.get('verdict') in _tastings.VERDICTS else '',
+         'stages': _tastings.clean_stages(data.get('stages'))}
+    _tastings.save(t)
+    return jsonify({'success': True, 'bottle': t['bottle']})
+
+
+@app.route('/tastings/delete', methods=['POST'])
+def tasting_delete():
+    ok = _tastings.delete((request.get_json(silent=True) or {}).get('id', ''))
+    return jsonify({'success': True}) if ok else _bad('That tasting was already deleted.', 404)
+
+
+@app.route('/tastings/sliders', methods=['POST'])
+def tasting_sliders():
+    """Remember which sliders Ian wants per spirit: {category: [[nose], [palate], [finish]]}."""
+    axes = request.get_json(silent=True)
+    if not isinstance(axes, dict) or not all(
+            isinstance(v, list) and len(v) == 3 and all(isinstance(s, list) and 1 <= len(s) <= 5 for s in v)
+            for v in axes.values()):
+        return _bad('Those sliders could not be saved.')
+    _db.set_setting('tasting_sliders', json.dumps(axes))
+    return jsonify({'success': True})
+
+
+@app.route('/bottles/tried/save', methods=['POST'])
+def tried_save():
+    """Fill in or correct a bottle that isn't on the shelf. `was` is its name before the edit."""
+    data = request.get_json(silent=True) or {}
+    bottle, was = data.get('bottle') or {}, str(data.get('was') or '').strip()
+    name = str(bottle.get('Name') or '').strip()
+    if not name:
+        return _bad('The bottle needs a name.')
+    if was and was != name:
+        if not _tastings.get_tried(was):
+            return _bad('That bottle is on your shelf now. Edit it there.', 409)
+        if _known_name(name) and name.lower() != was.lower():
+            return _bad(f'Lloid already has "{_known_name(name)}".', 409)
+        old = _tastings.get_tried(was)
+        _tastings.drop_tried(was)
+        _tastings.save_tried(name, old)
+        _db.rename_bottle_in_leagues(was, name)
+        _db.rename_barcodes(was, name)
+        _tastings.rename(was, name)
+    elif _known_name(name) and not _tastings.get_tried(name):
+        return _bad('That bottle is on your shelf. Edit it there.', 409)
+    name = _remember_tried(bottle)
+    if data.get('exact'):          # the edit form shows every field, so an emptied one is cleared
+        row = _tastings.get_tried(name)
+        _tastings.save_tried(name, {**row, **{f: str(bottle.get(f) or '').strip()[:200]
+                                             for f in bottle_lookup.FIELDS}})
+    row = _tastings.get_tried(name)
+    _tastings.rename(name, name, row.get('Category'))
+    return jsonify({'success': True, 'name': name, 'lists': _tastings.lists(all_bottles())})
+
+
+@app.route('/bottles/tried/shelve', methods=['POST'])
+@with_file_lock
+def tried_shelve():
+    """Ian bought it: move a tried bottle to the shelf, with everything Lloid found out."""
+    row = _tastings.get_tried((request.get_json(silent=True) or {}).get('name', ''))
+    if not row:
+        return _bad('That bottle is already on your shelf.', 404)
+    bottles = load_inventory()
+    if not any(b['Name'].lower() == row['Name'].lower() for b in bottles):
+        bottles.append(_normalise_abv({**{f: row.get(f, '') for f in INVENTORY_FIELDS},
+                                       'Use': row.get('Use') or 'Cocktail'}))
+        save_inventory(bottles)
+        details, dist = dict(row.get('spirit_details') or {}), row.get('distillery') or {}
+        dist_id = dist.get('id') or (_create_distillery(dist)['id'] if dist.get('name') else None)
+        if dist_id:
+            details['distilleries'] = list(dict.fromkeys((details.get('distilleries') or []) + [dist_id]))
+        _db.set_bottle_note(row['Name'], in_stock=True, **({'spirit_details': details} if details else {}))
+        if details:
+            _register_custom_spirit_options(details)
+    _tastings.drop_tried(row['Name'])
+    return jsonify({'success': True})
+
+
+@app.route('/rankings/place', methods=['POST'])
+def ranking_place():
+    data = request.get_json(silent=True) or {}
+    name = _known_name(data.get('name'))
+    if not name:
+        return _bad('Lloid does not know that bottle.', 404)
+    row  = next(b for b in all_bottles() if b['Name'] == name)
+    seen = {b['Name'] for b in all_bottles()}
+    matches = [(m[0], {'win': name, 'lose': m[0]}.get(m[1])) for m in data.get('matches') or []
+               if isinstance(m, list) and len(m) == 2 and m[0] in seen]
+    order = _tastings.place(row.get('Category') or 'Other Spirit', name, data.get('before'),
+                            data.get('verdict') if data.get('verdict') in _tastings.VERDICTS else '', matches)
+    return jsonify({'success': True, 'order': order, 'lists': _tastings.lists(all_bottles())})
+
+
+@app.route('/rankings/remove', methods=['POST'])
+def ranking_remove():
+    ok = _tastings.unrank((request.get_json(silent=True) or {}).get('name', ''))
+    return jsonify({'success': True}) if ok else _bad('That bottle is not ranked.', 404)
 
 
 @app.route('/leagues/create', methods=['POST'])
 def league_create():
-    name = request.form.get('name', '').strip()
+    name = request.form.get('name', '').strip()[:60]
     if not name:
-        return jsonify({'success': False, 'error': 'Name required'}), 400
+        return _bad('The list needs a name.')
     if _db.league_name_exists(name):
-        return jsonify({'success': False,
-                        'error': f'A list named "{name}" already exists.'}), 409
-    league = _db.create_league(name)
-    return jsonify({'success': True, 'league': league})
+        return _bad(f'A list named "{name}" already exists.', 409)
+    return jsonify({'success': True, 'league': _db.create_league(name)})
 
 
 @app.route('/leagues/<league_id>/delete', methods=['POST'])
 def league_delete(league_id):
-    ok = _db.delete_league(league_id)
-    if not ok:
-        flash('Default lists cannot be deleted.', 'error')
-        return redirect(url_for('league_detail_view', league_id=league_id))
-    flash('List deleted.', 'success')
-    return redirect(url_for('leagues_index'))
+    return jsonify({'success': True}) if _db.delete_league(league_id) else _bad('That list is gone already.', 404)
 
 
-@app.route('/leagues/<league_id>/rename', methods=['POST'])
-def league_rename(league_id):
-    name = request.form.get('name', '').strip()
-    if not name:
-        return jsonify({'success': False, 'error': 'Name required'}), 400
-    if _db.league_name_exists(name, exclude_id=league_id):
-        return jsonify({'success': False,
-                        'error': f'A list named "{name}" already exists.'}), 409
-    ok = _db.rename_league(league_id, name)
-    return jsonify({'success': ok})
-
-
-@app.route('/leagues/<league_id>/remove-bottle', methods=['POST'])
-def league_remove_bottle(league_id):
-    bottle_name = request.form.get('bottle_name', '').strip()
-    ok = _db.remove_from_league(league_id, bottle_name)
-    return jsonify({'success': ok})
-
-
-# ── Routes: ELO rating ────────────────────────────────────────────────────────
-
-@app.route('/elo/rate-setup', methods=['POST'])
-def elo_rate_setup():
-    """Seed initial ELO for a bottle in a league, then return matchup candidates."""
-    bottle_name = request.form.get('bottle_name', '').strip()
-    league_id   = request.form.get('league_id', '').strip()
-    tier        = request.form.get('tier', '').strip()   # love/like/okay/dislike or '' for re-rate
-    if not bottle_name or not league_id:
-        return jsonify({'success': False, 'error': 'Missing parameters'}), 400
-    _db.add_to_league(league_id, bottle_name, tier=tier or None)
-    candidates  = _db.get_matchup_candidates(league_id, bottle_name)
-    return jsonify({'success': True, 'candidates': candidates})
-
-
-@app.route('/elo/submit', methods=['POST'])
-def elo_submit():
-    """Submit a batch of matchup results and update ELO scores."""
-    data      = request.get_json() or {}
-    league_id = data.get('league_id', '')
-    results   = data.get('results', [])
-    if not league_id:
-        return jsonify({'success': False, 'error': 'Missing league_id'}), 400
-    updated = _db.record_elo_results(league_id, results)
-    # Return the focal bottle's updated league membership.
-    # bottle_name can be passed explicitly (cold-start: no matchups) or inferred from results.
-    bottle_name = (data.get('bottle_name', '') or
-                   (results[0]['bottle_a'] if results else ''))
-    bottle_leagues = _db.get_bottle_leagues(bottle_name) if bottle_name else []
-    return jsonify({'success': True, 'updated_scores': updated,
-                    'bottle_leagues': bottle_leagues})
-
-
-@app.route('/elo/bottle-data')
-def elo_bottle_data():
-    """Return a bottle's current league memberships plus the full leagues list."""
-    name       = request.args.get('bottle', '').strip()
-    bottle_leagues = _db.get_bottle_leagues(name) if name else []
-    all_leagues    = _db.get_leagues()
-    return jsonify({'bottle_leagues': bottle_leagues, 'all_leagues': all_leagues})
+@app.route('/leagues/<league_id>/member', methods=['POST'])
+def league_member(league_id):
+    data = request.get_json(silent=True) or {}
+    name = _known_name(data.get('name'))
+    if not name or not any(l['id'] == league_id and not l['auto'] for l in _tastings.lists([])):
+        return _bad('That did not work. Refresh and try again.', 404)
+    _tastings.set_list_member(league_id, name, bool(data.get('on')))
+    return jsonify({'success': True})
 
 
 # ── Routes: pantry ────────────────────────────────────────────────────────────
@@ -2989,6 +3115,8 @@ def api_bottles_merge():
     _db.merge_bottle_in_leagues(keep_name, remove_name, final_name)
     for old in (keep_name, remove_name):
         _db.rename_barcodes(old, final_name)
+        if old != final_name:
+            _tastings.rename(old, final_name, final_row['Category'])
 
     return jsonify({'success': True, 'final_name': final_name})
 

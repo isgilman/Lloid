@@ -32,10 +32,17 @@
            class="nav-link {% if request.endpoint == 'inventory' %}active{% endif %}">
           Bottle Shelf
         </a>
+        {% if is_host %}
+        <a href="{{ url_for('taste_page') }}"
+           class="nav-link {% if request.endpoint in ['taste_page', 'leagues_index'] %}active{% endif %}">
+          Taste &amp; Rank
+        </a>
+        {% else %}
         <a href="{{ url_for('leagues_index') }}"
-           class="nav-link {% if request.endpoint in ['leagues_index', 'league_detail_view'] %}active{% endif %}">
+           class="nav-link {% if request.endpoint == 'leagues_index' %}active{% endif %}">
           Bottle Rankings
         </a>
+        {% endif %}
         <a href="{{ url_for('pantry') }}"
            class="nav-link {% if request.endpoint in ['pantry'] %}active{% endif %}">
           Pantry
@@ -81,7 +88,7 @@
 
   {# Phones: fixed tab bar with the everyday pages; the rest sit behind "More". #}
   {% set ep = request.endpoint %}
-  {% set more_pages = [
+  {% set more_pages = ([('leagues_index', 'Bottle Rankings', [])] if is_host else []) + [
     ('pantry', 'Pantry', ['pantry']),
     ('lists_index', 'Cocktail Lists', ['lists_index', 'list_detail_view']),
     ('bookshelf', 'Bookshelf', ['bookshelf']),
@@ -95,12 +102,18 @@
   <nav class="tabbar" aria-label="Main">
     <a href="{{ url_for('cocktails') }}" class="tab {% if ep in ['cocktails', 'cocktail_detail', 'cocktail_new', 'cocktail_edit', 'cocktails_deleted'] %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M4 5h16l-8 8.5zM12 13.5V20M8 20h8"/></svg>Cocktails</a>
-    <a href="{{ url_for('inventory') }}" class="tab {% if ep == 'inventory' %}active{% endif %}">
-      <svg viewBox="0 0 24 24"><path d="M10 3h4v5l2 3v10H8V11l2-3zM8 14h8"/></svg>Shelf</a>
     <a href="{{ url_for('find') }}" class="tab {% if ep in ['find', 'ask'] %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M17 10.5a6.5 6.5 0 1 1-13 0a6.5 6.5 0 0 1 13 0zM15.5 15.5L20 20"/></svg>Find</a>
-    <a href="{{ url_for('leagues_index') }}" class="tab {% if ep in ['leagues_index', 'league_detail_view'] %}active{% endif %}">
+    {% if is_host %}
+    <a href="{{ url_for('taste_page') }}" class="tab tab-taste {% if ep in ['taste_page', 'leagues_index'] %}active{% endif %}">
+      <svg viewBox="0 0 24 24"><path d="M7 3h10l-1 9a4 4 0 0 1-8 0zM12 16v5M8 21h8M7.5 8h9"/></svg>Taste</a>
+    {% endif %}
+    <a href="{{ url_for('inventory') }}" class="tab {% if ep == 'inventory' %}active{% endif %}">
+      <svg viewBox="0 0 24 24"><path d="M10 3h4v5l2 3v10H8V11l2-3zM8 14h8"/></svg>Shelf</a>
+    {% if not is_host %}
+    <a href="{{ url_for('leagues_index') }}" class="tab {% if ep == 'leagues_index' %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M4 20v-7h5v7M9 20V6h6v14M15 20V10h5v10M3 20h18"/></svg>Rankings</a>
+    {% endif %}
     <button type="button" class="tab {% if ns.more_active %}active{% endif %}" id="more-btn" aria-expanded="false" aria-controls="more-sheet" onclick="toggleMore()">
       <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
   </nav>

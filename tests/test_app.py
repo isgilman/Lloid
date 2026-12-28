@@ -13,7 +13,7 @@ def names(lloid):
 
 
 @pytest.mark.parametrize('path', [
-    '/', '/cocktails', '/cocktails/new', '/cocktails/deleted', '/inventory', '/leagues',
+    '/', '/cocktails', '/cocktails/new', '/cocktails/deleted', '/inventory', '/leagues', '/taste',
     '/pantry', '/lists', '/settings', '/import', '/ask', '/find', '/bookshelf'])
 def test_pages_load(client, path):
     assert client.get(path).status_code == 200
@@ -88,8 +88,7 @@ def test_merge_keeps_rankings(lloid, client):
                      "VALUES (?,?,1700,9)", (lid, gone))
     r = client.post('/api/bottles/merge', json={'keep': keep, 'remove': gone})
     assert r.get_json()['success']
-    members = lloid._db.get_league(lid)['members']
-    assert [(m['bottle_name'], m['match_count']) for m in members] == [(keep, 9)]
+    assert next(l for l in lloid._tastings.lists([]) if l['id'] == lid)['members'] == [keep]
     assert gone not in names(lloid)
 
 

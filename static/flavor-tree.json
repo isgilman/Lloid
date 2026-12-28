@@ -1,0 +1,64 @@
+{
+ "Sweet": {
+  "Sugar & syrup": ["sweet", "caramel", "brown sugar", "burnt sugar", "demerara sugar", "molasses", "maple", "honey"],
+  "Candy": ["candied", "butterscotch", "toffee", "bubblegum", "cola", "nougat", "marzipan", "candied fruits"],
+  "Vanilla & cream": ["vanilla", "custard", "crème brûlée", "creamy", "buttery"],
+  "Baked goods": ["pastry", "cookie dough", "banana bread", "biscuit", "brioche", "brownie"]
+ },
+ "Fruit": {
+  "Orchard": ["fruity", "apple", "green apple", "baked apple", "pear", "grape", "green fruits"],
+  "Berries": ["berries", "red fruits", "dark berries", "raspberry", "strawberry", "currant"],
+  "Stone fruit": ["cherry", "sour cherry", "peach", "apricot", "plum"],
+  "Citrus": ["citrus", "lemon peel", "lime", "lime peel", "orange", "orange peel", "grapefruit", "marmalade"]
+ },
+ "Tropical": {
+  "Tropical": ["tropical fruits", "mango", "papaya", "passion fruit", "guava", "lychee", "melon"],
+  "Banana & pineapple": ["banana", "pineapple", "grilled pineapple"],
+  "Coconut": ["coconut", "toasted coconut", "coconut milk"]
+ },
+ "Dried fruit": {
+  "Dark": ["dried fruit", "raisin", "prune", "dried figs", "dried dates"],
+  "Bright": ["dried apricot", "dried mango", "dried cherry"]
+ },
+ "Vegetal": {
+  "Vegetal": ["vegetal", "green", "fresh", "green pepper", "tomato", "sugarcane", "agricole"],
+  "Herbal": ["herbal", "mint", "menthol", "eucalyptus", "tea", "grass", "hay"],
+  "Floral": ["floral", "rose", "violet", "jasmine", "orange blossom", "honeysuckle", "lavender"],
+  "Earthy": ["earthy", "tobacco", "cigar", "roots", "mushroom", "forest floor"]
+ },
+ "Spice": {
+  "Baking spice": ["baking spices", "cinnamon", "clove", "nutmeg", "allspice", "ginger", "cardamom"],
+  "Pepper & heat": ["spicy", "black pepper", "white pepper", "chili"],
+  "Seeds": ["anise", "coriander", "fennel", "juniper"]
+ },
+ "Funk": {
+  "Ester & solvent": ["ester", "solvents", "glue", "nail polish", "acetone", "polish"],
+  "Ripe & fermented": ["funky", "overripe", "sour", "vinegar", "barnyard", "cheese"],
+  "Rubber & fuel": ["rubber", "bicycle tube", "diesel", "petroleum", "tennis balls"]
+ },
+ "Cask": {
+  "Wood": ["woody", "oak", "barrel", "cedar", "cherry wood", "sawdust", "pencil shavings", "cardboard"],
+  "Leather & resin": ["leather", "resin", "wax"],
+  "Wine & brandy": ["sherry", "port", "red wine", "brandy"]
+ },
+ "Roasted": {
+  "Chocolate": ["chocolate", "milk chocolate", "dark chocolate", "cocoa", "mocha"],
+  "Coffee": ["coffee", "espresso"],
+  "Nuts": ["nutty", "almond", "walnut", "roasted nuts"],
+  "Toast & grain": ["roasted", "toasted", "cereal", "buttered popcorn"]
+ },
+ "Savory": {
+  "Briny": ["brine", "olive", "salty", "seaweed"],
+  "Umami": ["umami", "meaty", "soy sauce", "broth"]
+ },
+ "Smoke": {
+  "Smoke": ["smoky", "peat", "ash", "char", "gunpowder"],
+  "Mineral": ["mineral", "wet stone", "chalk"],
+  "Medicinal": ["medicinal", "cough syrup", "iodine"]
+ },
+ "Mouthfeel": {
+  "Body": ["round", "light", "oily", "thick"],
+  "Edges": ["dry", "astringent", "sharp", "bitter"],
+  "Alcohol": ["hot", "warm", "alcoholic", "intense"]
+ }
+}

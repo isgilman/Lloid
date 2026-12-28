@@ -29,6 +29,7 @@ app.py          Flask routes + all business logic
 db.py           SQLite persistence layer
 matching.py     What each ingredient or bottle *is*, and which kinds can stand in for each other
 bottle_lookup.py Works out what a bottle is from a photo, barcode or name
+tastings.py     Tastings, rankings, and bottles tried but not owned
 flavors.py      Flavor words for the Find page, worked out from ingredients, amounts and ABV
 reset_pin.py    Clears a forgotten host PIN (run on the Mac)
 static/
@@ -127,6 +128,17 @@ Pantry staples go through `pantry_staple_matches()`: a staple covers a cut of it
 - Barcodes are remembered in `bottle_barcodes` when a bottle is saved. Unknown ones go to UPCitemdb (100 free lookups a day) and Open Food Facts; only the number is sent
 - A live camera scanner needs https, and Lloid runs on http, so barcodes are read from a photo
 - `LLOID_LOOKUP_MODEL` overrides the model. New request options go through `extra_body`, because the Mac's `anthropic` package may be older
+
+## Tastings and rankings
+
+`/taste` (host) and `/leagues` (everyone, rankings only) are one page: `templates/taste.html` + `static/tasting.js` + `static/tasting.css`. Tables and logic are in `tastings.py`.
+
+- `tastings`: any number per bottle. Up to 5 sliders each for nose, palate and finish, flavors, verdict, comment, place. The phone makes the id, so a repeated save can't create a double. An unsaved tasting is kept in the phone's `localStorage`
+- `tried_bottles`: tasted or ranked but not on the shelf. Never put these in `bar_inventory.csv`: every row there counts toward Can Make. `all_bottles()` returns both kinds
+- `rankings`: ONE order per spirit category. Named lists (`leagues`, `is_default=0`) are views of it, so a match-up counts in every list. Lists in `tastings.RULES` fill themselves
+- A bottle is placed by halving the list (7 or 8 match-ups for 150 bottles). There is no score. The old ELO tables (`league_members.elo_score`, `elo_matches`) are kept; `_seed()` read the first order from them once
+- `static/flavor-tree.json` holds the flavor words: family, group, word. Never more than three levels
+- Deleting a bottle from the shelf keeps its tastings, notes and rank
 
 ## Find a drink (flavor words)
 

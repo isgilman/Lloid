@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent.parent
 @pytest.fixture(scope='session')
 def lloid(tmp_path_factory):
     tmp = tmp_path_factory.mktemp('lloid')
-    for name in ('app.py', 'bottle_lookup.py', 'db.py', 'flavors.py', 'matching.py'):
+    for name in ('app.py', 'bottle_lookup.py', 'db.py', 'flavors.py', 'matching.py', 'tastings.py'):
         shutil.copy(ROOT / name, tmp)
     for name in ('templates', 'static'):
         shutil.copytree(ROOT / name, tmp / name, ignore=shutil.ignore_patterns('books'))

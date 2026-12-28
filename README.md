@@ -17,7 +17,7 @@ Browse your bar as a card grid. Each bottle shows category, style, origin, ABV, 
   - *Mash bill*, *barrel type*, *barrel fill*, *barrel climate*, *barrel duration*
 - **Distilleries** — attach one or more distilleries to a bottle via typeahead picker; distilleries track name, region, and country
 - **Tech sheet upload** — photograph or upload a distillery tech sheet; Claude extracts production details automatically
-- **Bottle Rankings** — ELO-based head-to-head ranking (see below)
+- **Rank** — the bottle's place among its spirit (see Taste & Rank below)
 - **ABV estimation** — recipe detail pages estimate ABV from ingredients when bottle ABV is known
 
 ### Adding Bottles
@@ -60,15 +60,11 @@ Set a host PIN in **Settings** and only signed-in devices can change anything. G
 ### Cocktail Lists
 Save named collections of cocktails (e.g. "Friday Night", "Tiki Party"). Each list shows a live "Can Make" badge per entry. Open any recipe and tap **+ List** to add it to a new or existing list.
 
-### Bottle Rankings
-Head-to-head ELO ranking system for your bottles. Rate any bottle against others in its category through a simple matchup flow:
-
-1. **Choose a list** — pick from default category lists (Rum, Whiskey, etc.) or a custom list you create (e.g. "Jamaican Rum", "Rye Whiskey")
-2. **Give an impression** — Love it / Like it / It's okay / Not for me seeds an initial ELO score and tier
-3. **Head-to-head rounds** — five matchups against nearby-ranked bottles; pick your preferred or skip with "Too Tough to Call"
-4. **Result** — see your bottle's final score and tier chip (Elite / Great / Good / Fair / Pass)
-
-ELO scores are per bottle per list. K-factor tapers as match count grows (64 → 32 → 16) to stabilize scores over time. Rankings are visible on the bottle card and in the drawer. The **Bottle Rankings** nav page shows all lists with top-3 previews; drill into any list for the full leaderboard. Clicking a bottle name in a leaderboard opens its info drawer on the Bottle Shelf.
+### Taste & Rank
+- **Taste** any bottle, on your shelf or at a bar: photograph the label or type a name and start. Lloid looks up the details meanwhile
+- Up to five sliders each for nose, palate and finish, then flavor families that open up to three levels, then your own notes. Save at any point
+- **Rank** a bottle with quick match-ups. Each answer halves the list, so it takes 7 or 8 taps for 150 bottles. Each spirit has one ranking, and lists such as Jamaican Rum are views of it
+- Bottles you don't own keep their details and can be added to the shelf in one tap. They never count toward Can Make
 
 ### Ask Lloid (AI)
 Three modes powered by Claude:
@@ -121,7 +117,7 @@ The `ANTHROPIC_API_KEY` is only required for the Ask Lloid and tech sheet featur
 | `Data/distilleries.json` | Distillery records (name, region, country) — linked to bottles by ID |
 | `Data/pantry.json` | Pantry staples, specialty items, and out-of-stock lists |
 | `Data/cocktails.json` | Shared cocktail catalog (synced from app) |
-| `Data/lloid.db` | SQLite database — cocktail recipes, version history, feedback, bottle tasting notes, spirit details, ELO rankings, cocktail lists, app settings (gitignored; personal data stays local) |
+| `Data/lloid.db` | SQLite database — cocktail recipes, version history, feedback, bottle tasting notes, spirit details, tastings, rankings, cocktail lists, app settings (gitignored; personal data stays local) |
 
 All flat files are human-readable and version-controlled. The SQLite DB is the source of truth for recipes at runtime; `cocktails.json` is used for bulk sync and bootstrapping.
 
@@ -131,7 +127,8 @@ All flat files are human-readable and version-controlled. The SQLite DB is the s
 
 ```
 app.py                  Flask routes and all business logic
-db.py                   SQLite persistence (cocktails, history, feedback, bottle notes, ELO, settings)
+db.py                   SQLite persistence (cocktails, history, feedback, bottle notes, settings)
+tastings.py             Tastings, rankings, and bottles tried but not owned
 static/
   style.css             All styles (dark theme, CSS custom properties)
   app.js                Client-side filtering, feedback, and toast notifications
