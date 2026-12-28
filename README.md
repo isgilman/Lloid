@@ -107,6 +107,7 @@ The `ANTHROPIC_API_KEY` is only required for the Ask Lloid and tech sheet featur
 | `make start` | Start the server |
 | `make stop` | Kill the server |
 | `make restart` | Stop and restart |
+| `make update` | Get the latest version from GitHub and restart |
 | `make install` | `pip install -r requirements.txt` |
 | `make ip` | Print local and network URLs |
 

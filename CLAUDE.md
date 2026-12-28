@@ -9,6 +9,7 @@ Lloid is Ian's personal home bar management app. It runs on a Mac on the local n
 ```bash
 python app.py          # dev server on port 5001
 make start / make stop # or via Makefile
+make update            # on the Mac: get the latest main from GitHub and restart
 ./start_lloid.sh       # production start (used by cron)
 ```
 
@@ -60,6 +61,8 @@ INVENTORY_FIELDS = ['Name', 'Category', 'Style', 'Country', 'Region', 'Age', 'AB
 **SQLite `cocktails` table** — recipes stored as JSON blobs:
 - `is_local` (0 or 1) — see critical constraint below
 - `data` column holds the full recipe JSON
+
+The live app edits the tracked files in `Data/` (shelf, pantry, distilleries), so the Mac's copies are always ahead of GitHub. Never put a `Data/` change in a commit meant for the Mac: `make update` refuses a pull that would overwrite one. Change data through the app or a script instead. The repo is public, so never commit the database, its backups or `.env`.
 
 ## CRITICAL: Never modify is_local=1 recipes
 

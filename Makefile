@@ -1,4 +1,4 @@
-.PHONY: start stop restart install ip
+.PHONY: start stop restart update install ip
 
 start:
 	python app.py
@@ -12,6 +12,11 @@ restart:
 	lsof -ti :5001 | xargs kill -9 2>/dev/null || true
 	sleep 1
 	python app.py
+
+# Get the latest version from GitHub, then restart. If the download fails, Lloid keeps running as it is.
+update:
+	git pull --ff-only origin main
+	$(MAKE) restart
 
 install:
 	pip install -r requirements.txt

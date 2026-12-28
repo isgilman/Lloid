@@ -236,3 +236,6 @@ memory/
 
 # Backups made by prune_history.py
 Data/lloid-backup-*.db
+Data/*.backup*
+Data/.fuse_hidden*
+Data/*.numbers
