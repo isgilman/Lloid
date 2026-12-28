@@ -14,7 +14,7 @@ ROOT = Path(__file__).parent.parent
 @pytest.fixture(scope='module')
 def lloid(tmp_path_factory):
     tmp = tmp_path_factory.mktemp('lloid')
-    for name in ('app.py', 'db.py', 'matching.py'):
+    for name in ('app.py', 'db.py', 'flavors.py', 'matching.py'):
         shutil.copy(ROOT / name, tmp)
     for name in ('templates', 'static'):
         shutil.copytree(ROOT / name, tmp / name, ignore=shutil.ignore_patterns('books'))
@@ -39,7 +39,7 @@ def names(lloid):
 
 @pytest.mark.parametrize('path', [
     '/', '/cocktails', '/cocktails/new', '/cocktails/deleted', '/inventory', '/leagues',
-    '/pantry', '/lists', '/settings', '/import', '/ask', '/bookshelf'])
+    '/pantry', '/lists', '/settings', '/import', '/ask', '/find', '/bookshelf'])
 def test_pages_load(client, path):
     assert client.get(path).status_code == 200
 
@@ -220,7 +220,7 @@ def test_guests_cannot_change_anything(lloid, client):
     assert allowed == lloid.GUEST_ACTIONS
     for page in ('/settings', '/import', '/cocktails/new', '/premium', '/suggestions'):
         assert guest.get(page).status_code == 302
-    for page in ('/', '/cocktails', '/inventory', '/pantry', '/lists', '/ask', '/host'):
+    for page in ('/', '/cocktails', '/inventory', '/pantry', '/lists', '/ask', '/find', '/host'):
         assert guest.get(page).status_code == 200
     assert client.get('/settings').status_code == 200      # the host still can
 

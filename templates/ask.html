@@ -7,6 +7,7 @@
     <div>
       <h1 class="page-title">Ask Lloid</h1>
       <p class="page-subtitle" id="mode-subtitle">What are you looking for tonight?</p>
+      <a href="{{ url_for('find') }}" class="text-dim">Or pick by flavor words</a>
     </div>
     <button class="btn btn-ghost btn-sm" onclick="resetChat()">New conversation</button>
   </div>
@@ -247,6 +248,14 @@ function appendStreamingMessage() {
 function scrollChat() {
   const msgs = document.getElementById('chat-messages');
   msgs.scrollTop = msgs.scrollHeight;
+}
+
+// The flavor finder hands over the words already picked: /ask?q=…
+const handedOver = new URLSearchParams(location.search).get('q');
+if (handedOver) {
+  const input = document.getElementById('chat-input');
+  input.value = handedOver;
+  autoResize(input);
 }
 
 function escapeHtml(s) {

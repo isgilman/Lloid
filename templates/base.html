@@ -24,9 +24,9 @@
            class="nav-link {% if request.endpoint in ['cocktails', 'cocktail_detail', 'cocktail_new', 'cocktail_edit'] %}active{% endif %}">
           Cocktails
         </a>
-        <a href="{{ url_for('ask') }}"
-           class="nav-link nav-ai {% if request.endpoint in ['ask', 'ask_stream', 'ask_save'] %}active{% endif %}">
-          Ask Lloid <span class="ai-tag">AI</span>
+        <a href="{{ url_for('find') }}"
+           class="nav-link {% if request.endpoint in ['find', 'ask'] %}active{% endif %}">
+          Find a Drink
         </a>
         <a href="{{ url_for('inventory') }}"
            class="nav-link {% if request.endpoint == 'inventory' %}active{% endif %}">
@@ -97,8 +97,8 @@
       <svg viewBox="0 0 24 24"><path d="M4 5h16l-8 8.5zM12 13.5V20M8 20h8"/></svg>Cocktails</a>
     <a href="{{ url_for('inventory') }}" class="tab {% if ep == 'inventory' %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M10 3h4v5l2 3v10H8V11l2-3zM8 14h8"/></svg>Shelf</a>
-    <a href="{{ url_for('ask') }}" class="tab {% if ep == 'ask' %}active{% endif %}">
-      <svg viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></svg>Ask</a>
+    <a href="{{ url_for('find') }}" class="tab {% if ep in ['find', 'ask'] %}active{% endif %}">
+      <svg viewBox="0 0 24 24"><path d="M17 10.5a6.5 6.5 0 1 1-13 0a6.5 6.5 0 0 1 13 0zM15.5 15.5L20 20"/></svg>Find</a>
     <a href="{{ url_for('leagues_index') }}" class="tab {% if ep in ['leagues_index', 'league_detail_view'] %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M4 20v-7h5v7M9 20V6h6v14M15 20V10h5v10M3 20h18"/></svg>Rankings</a>
     <button type="button" class="tab {% if ns.more_active %}active{% endif %}" id="more-btn" aria-expanded="false" aria-controls="more-sheet" onclick="toggleMore()">

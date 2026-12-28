@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% block title %}Find a Drink — Lloid{% endblock %}
+
+{% block head %}
+<style>
+  .find { padding-bottom: 96px; }
+  .find-pool { display: grid; grid-template-columns: 1fr 1fr; max-width: 420px; background: var(--surface); border-radius: 999px; padding: 4px; }
+  .find-pool button, .find-bases button { min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--text-sec); font-size: 15px; font-weight: 600; }
+  .find-bases { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-top: 12px; padding: 3px 0; }
+  .find-bases::-webkit-scrollbar { display: none; }
+  .find-bases button { flex: none; padding: 0 16px; background: var(--card); color: var(--text); }
+  .find-pool [aria-pressed=true], .find-bases [aria-pressed=true] { background: var(--text); color: var(--on-accent); }
+  .find-bases :disabled { opacity: .35; }
+  .cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 3px; max-width: 760px; margin: 12px auto; }
+  .cloud button { min-height: 44px; padding: 2px 9px; border: 0; border-radius: 999px; background: none; color: var(--c); font-family: var(--font-head); font-weight: 560; line-height: 1; white-space: nowrap; transition: opacity .15s, background .15s; }
+  .cloud [aria-pressed=true] { background: var(--c); color: var(--on-accent); }
+  .cloud :disabled { opacity: .22; cursor: default; }
+  #find-results { scroll-margin-top: 80px; }
+  #find-results h2 { font-size: 20px; margin: 24px 0 10px; }
+  .find-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 10px; }
+  .find-card { display: block; min-width: 0; background: var(--card); border-radius: var(--radius-lg); padding: 14px 16px; }
+  .find-card h3 { font-size: 19px; }
+  .find-card p { font-size: 13.5px; color: var(--text-sec); margin-top: 3px; overflow-wrap: anywhere; }
+  .find-card .need { color: var(--accent-light); }
+  .find-words { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 6px; font-size: 14px; font-weight: 600; }
+  .find-words span { color: var(--c); }
+  .find-more { display: block; margin: 12px auto; }
+  .find-bar { position: fixed; inset: auto 0 var(--tabbar, 0px); z-index: 100; background: var(--surface); border-top: 1px solid var(--border); padding: 9px 16px; }
+  .find-bar > div { max-width: 640px; margin: auto; display: flex; align-items: center; gap: 10px; }
+  .find-bar p { flex: 1; font-size: 14px; color: var(--text-sec); }
+  .find-bar .btn { min-height: 46px; justify-content: center; white-space: nowrap; }
+  .find-bar .wide { flex: 1; }
+  .toast { z-index: 130; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container find">
+  <div class="page-header">
+    <h1 class="page-title">What’ll it be?</h1>
+    <a href="{{ url_for('ask') }}" class="btn btn-ghost" id="find-ask">Ask Lloid</a>
+  </div>
+  <div class="find-pool" role="group" aria-label="Which drinks">
+    <button data-pool="ready">Ready to make</button>
+    <button data-pool="all">Every recipe</button>
+  </div>
+  <div class="find-bases" id="find-bases" role="group" aria-label="Base spirit"></div>
+  <div class="cloud" id="cloud" role="group" aria-label="Flavor words"></div>
+  <section id="find-results" aria-live="polite"></section>
+</div>
+<div class="find-bar"><div id="find-bar"></div></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  const DRINKS = {{ drinks | tojson }};
+  const GROUP = Object.fromEntries({{ words | tojson }});
+  const BASES = {{ bases | tojson }};
+  const COLORS = { Strength: '#f3b562', Feel: '#8fd0d6', Taste: '#f0a860', Fruit: '#ff9a90', Garden: '#9ed39a', 'Spice & smoke': '#ffa274', Rich: '#dfae8b' };
+  // Mixed on purpose, with the usual first thoughts near the middle.
+  const ORDER = ['smoky', 'floral', 'tart', 'coffee', 'nutty', 'herbal', 'light', 'booze-free', 'ginger', 'tropical', 'boozy', 'creamy', 'bitter',
+    'fruity', 'refreshing', 'sweet', 'warm spice', 'bubbly', 'berry', 'chocolate', 'funky', 'orange', 'minty', 'dry', 'hot & spicy', 'apple & pear',
+    'honey & maple', 'cherry', 'grapefruit', 'anise', 'vanilla', 'savory', 'peach & apricot'];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
+  const color = w => COLORS[GROUP[w]];
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many || one + 's');
+
+  // The picks live in the address, so Back from a recipe returns to them.
+  const url = new URLSearchParams(location.search);
+  const S = {
+    all: url.has('all'),
+    base: BASES.includes(url.get('base')) ? url.get('base') : '',
+    pick: (url.get('words') || '').split(',').filter(w => ORDER.includes(w)),
+    show: Number(url.get('show')) || 12,
+  };
+
+  const count = Object.fromEntries(ORDER.map(w => [w, DRINKS.filter(d => d.words[w]).length]));
+  const biggest = Math.max(1, ...Object.values(count));
+  const fits = (d, pick, base) => (!base || d.bases.includes(base)) && pick.every(w => d.words[w]);
+  // "Ready" also looks at drinks missing one thing, but lists them apart.
+  const pool = () => DRINKS.filter(d => S.all || d.missing.length < 2);
+  const strength = d => S.pick.reduce((t, w) => t + d.words[w], 0) + (d.fav ? .4 : 0);
+  const matches = () => pool().filter(d => fits(d, S.pick, S.base))
+    .sort((a, b) => strength(b) - strength(a) || a.name.localeCompare(b.name));
+
+  function status(d) {
+    if (!d.ok) return `<p class="need">Needs ${esc(d.missing.slice(0, 2).join(', '))}${d.missing.length > 2 ? ` and ${d.missing.length - 2} more` : ''}</p>`;
+    if (d.subs.length) return `<p class="need">Close: ${esc(d.subs[0])}${d.subs.length > 1 ? ` +${d.subs.length - 1}` : ''}</p>`;
+    return S.all ? '<p style="color:var(--green)">Ready to pour</p>' : '';
+  }
+  function card(d) {
+    const words = Object.keys(d.words).sort((a, b) => S.pick.includes(b) - S.pick.includes(a) || d.words[b] - d.words[a]).slice(0, 5);
+    return `<a class="find-card" href="/cocktails/${encodeURIComponent(d.id)}"><h3>${esc(d.name)}</h3><p>${esc(d.ings.join(', '))}</p>${status(d)}
+      <div class="find-words">${words.map(w => `<span style="--c:${color(w)}">${esc(w)}</span>`).join('')}</div></a>`;
+  }
+  const grid = list => `<div class="find-grid">${list.map(card).join('')}</div>`;
+  const more = list => list.length > S.show ? '<button class="btn btn-ghost find-more" id="find-more">Show more</button>' : '';
+
+  function draw() {
+    const q = new URLSearchParams();
+    if (S.all) q.set('all', '1');
+    if (S.base) q.set('base', S.base);
+    if (S.pick.length) q.set('words', S.pick.join(','));
+    if (S.show > 12) q.set('show', S.show);
+    history.replaceState(null, '', location.pathname + (q.size ? '?' + q : ''));
+    const said = S.pick.join(', ').replace(/, ([^,]*)$/, ' and $1');
+    const spirit = S.base.toLowerCase().replace('agave', 'tequila or mezcal');
+    $('find-ask').href = '/ask' + (S.pick.length || S.base ? '?q=' + encodeURIComponent(`Something ${said}${said && spirit ? ' ' : ''}${spirit ? 'with ' + spirit : ''}`) : '');
+
+    document.querySelectorAll('[data-pool]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.pool === 'all') === S.all));
+    const inPool = pool();
+    $('find-bases').innerHTML = BASES.map((b, i) => {
+      const on = S.base === b, any = on || inPool.some(d => fits(d, S.pick, b));
+      return `<button id="base-${i}" data-base="${esc(b)}" aria-pressed="${on}" ${any ? '' : 'disabled'}>${esc(b)}</button>`;
+    }).join('');
+    $('cloud').innerHTML = ORDER.map((w, i) => {
+      const on = S.pick.includes(w), any = on || inPool.some(d => fits(d, [...S.pick, w], S.base));
+      return `<button id="word-${i}" data-word="${esc(w)}" aria-pressed="${on}" ${any ? '' : 'disabled'} style="--c:${color(w)};font-size:${Math.round(17 + 17 * Math.sqrt(count[w] / biggest))}px">${esc(w)}</button>`;
+    }).join('');
+
+    const found = matches(), ready = found.filter(d => d.ok), near = found.filter(d => !d.ok);
+    const picked = S.pick.length || S.base;
+    let html = '';
+    if (picked && S.all) html = `<h2>${plural(found.length, 'drink')}</h2>` + grid(found.slice(0, S.show)) + more(found);
+    else if (picked) {
+      html = ready.length ? `<h2>${plural(ready.length, 'drink')} you can make now</h2>` + grid(ready.slice(0, S.show)) + more(ready) : '<h2>Nothing you can make right now</h2>';
+      if (near.length && ready.length <= S.show) html += `<h2>${plural(near.length, 'more drink')} missing one thing</h2>` + grid(near.slice(0, 6));
+    }
+    $('find-results').innerHTML = html;
+    const n = S.all ? found.length : ready.length;
+    $('find-bar').innerHTML = picked
+      ? `<button class="btn btn-ghost" id="find-clear">Clear</button><button class="btn btn-primary wide" id="find-see">See ${n ? plural(n, 'drink') : plural(near.length, 'near miss', 'near misses')}</button>${n > 1 ? '<button class="btn btn-ghost" id="find-luck">Pick one</button>' : ''}`
+      : `<p>Tap a word or two. ${n} ${S.all ? 'recipes' : 'drinks ready to make'}.</p>${n ? '<button class="btn btn-primary" id="find-luck">Surprise me</button>' : ''}`;
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.word) { const w = b.dataset.word; S.pick = S.pick.includes(w) ? S.pick.filter(x => x !== w) : [...S.pick, w]; S.show = 12; }
+    else if (b.dataset.base) { S.base = S.base === b.dataset.base ? '' : b.dataset.base; S.show = 12; }
+    else if (b.dataset.pool) { S.all = b.dataset.pool === 'all'; S.show = 12; }
+    else if (b.id === 'find-more') S.show += 24;
+    else if (b.id === 'find-clear') { S.pick = []; S.base = ''; S.show = 12; scrollTo(0, 0); }
+    else if (b.id === 'find-see') return $('find-results').scrollIntoView();
+    else if (b.id === 'find-luck') {
+      const list = matches().filter(d => S.all || d.ok);
+      location.href = '/cocktails/' + encodeURIComponent(list[Math.floor(Math.random() * list.length)].id);
+      return;
+    } else return;
+    const focused = document.activeElement?.id, left = $('find-bases').scrollLeft;
+    draw();
+    $('find-bases').scrollLeft = left;
+    if (focused) $(focused)?.focus({ preventScroll: true });
+  });
+  draw();
+})();
+</script>
+{% endblock %}

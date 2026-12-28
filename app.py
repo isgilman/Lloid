@@ -17,6 +17,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
 import db as _db
+import flavors
 import matching
 from matching import CLOSE, EXACT, NONE, clean
 from flask import (Flask, render_template, request, jsonify, redirect,
@@ -2969,6 +2970,44 @@ def bookshelf():
 
 
 # ── Routes: Ask Lloid ─────────────────────────────────────────────────────────
+
+def flavor_finder_drinks():
+    """Every recipe with its flavor words, worked out fresh so edits show up at once."""
+    inventory = load_inventory_with_notes()
+    check = make_availability_checker(inventory, load_pantry())
+    feedback = _db.get_all_feedback()
+    bottle_abv = {}
+    for b in inventory:
+        try:
+            bottle_abv[normalize(b['Name'])] = float(b.get('ABV', '').strip().rstrip('%')) / 100
+        except ValueError:
+            pass
+    drinks = []
+    for c in _db.get_cocktails():
+        def abv(ing, premium=c.get('premium', False)):
+            _, source, linked = check.resolve(ing, premium)
+            return _ingredient_abv({**ing, 'source': 'pantry' if linked else source}, bottle_abv)
+
+        ok, missing, subs = get_makeable_status(c, inventory, _checker=check)
+        words, _ = flavors.flavor_profile(
+            c, _parse_amount, _UNIT_TO_OZ, abv,
+            _METHOD_DILUTION_OZ.get((c.get('method') or '').lower().strip(), 1.0))
+        names = [i['name'] for i in c.get('ingredients', [])]
+        drinks.append({
+            'id': c['id'], 'name': c['name'], 'words': words, 'ok': ok,
+            'bases': flavors.base_spirits(c, _parse_amount, _UNIT_TO_OZ),
+            'ings': sorted(names, key=lambda n: bool(_BASICS.search(n)))[:4],
+            'missing': missing, 'subs': [s for _, s in subs],
+            'fav': bool(feedback.get(c['id'], {}).get('favorited')),
+        })
+    return drinks
+
+
+@app.route('/find')
+def find():
+    return render_template('find.html', drinks=flavor_finder_drinks(),
+                           words=flavors.WORDS, bases=[b for b, _ in flavors._BASES])
+
 
 @app.route('/ask')
 def ask():
