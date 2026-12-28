@@ -115,6 +115,28 @@ function toggleSort() {
   }
 }
 
+/* Deal the cards in a new random order. Filters hide cards in place, so they still
+   apply, and any filter changed later works on the new order. */
+let _shuffled = false;
+
+function shuffleCocktails() {
+  const grid = document.getElementById('cocktail-grid');
+  if (!grid) return;
+  const shown = c => c.style.display !== 'none';
+  if (_savedOrder !== null) toggleSort();                 // leave A → Z
+  const cards = [...grid.querySelectorAll('.cocktail-card')];
+  const first = cards.find(shown);
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  // The top drink always changes, or a short list could look as if nothing happened.
+  if (first && cards.find(shown) === first) cards.push(...cards.splice(cards.indexOf(first), 1));
+  grid.append(...cards);
+  _shuffled = true;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
 /* ── Cocktails: filter & search ──────────────────────────────────────────── */
 
 let makeableOnly = false;
@@ -331,6 +353,7 @@ function _saveCocktailView() {
   sessionStorage.setItem(_VIEW_KEY, JSON.stringify({
     q: document.getElementById('cq-search').value, checked, spirit: _spiritFilter,
     makeableOnly, exactOnly, triedOnly, favoritedOnly, sorted: _savedOrder !== null, y: window.scrollY,
+    order: _shuffled ? (_savedOrder || [...document.querySelectorAll('.cocktail-card')]).map(c => c.getAttribute('href')) : null,
   }));
 }
 
@@ -347,6 +370,11 @@ function _restoreCocktailView() {
   if (v.exactOnly) toggleExact();
   if (v.triedOnly !== triedOnly) toggleTriedFilter();
   if (v.favoritedOnly !== favoritedOnly) toggleFavoritedFilter();
+  if (v.order) {
+    const byHref = new Map([...document.querySelectorAll('.cocktail-card')].map(c => [c.getAttribute('href'), c]));
+    document.getElementById('cocktail-grid').append(...v.order.map(h => byHref.get(h)).filter(Boolean));
+    _shuffled = true;
+  }
   if (v.sorted) toggleSort();
   requestAnimationFrame(() => window.scrollTo({ top: v.y, behavior: 'instant' }));
 }

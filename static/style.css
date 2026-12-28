@@ -315,7 +315,10 @@ h1, h2, h3 {
   transition: all var(--transition);
   white-space: nowrap;
 }
-.filter-toggle:hover { border-color: var(--accent); color: var(--accent-light); background: var(--accent-bg); }
+@media (hover: hover) { /* on a phone, hover sticks after a tap and looks like "on" */
+  .filter-toggle:hover { border-color: var(--accent); color: var(--accent-light); background: var(--accent-bg); }
+}
+#cq-shuffle-btn svg { vertical-align: -3px; margin-right: 3px; }
 .filter-toggle.active { border-color: var(--accent); color: var(--accent-light); background: var(--accent-bg); }
 .filter-toggle.panel-open { border-color: var(--border-light); }
 

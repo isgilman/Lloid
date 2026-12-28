@@ -27,6 +27,7 @@ Open the **+** modal to add a new bottle. Includes a distillery typeahead with i
 Searchable, filterable card grid of recipes. Filters include category, source, creator, "Can Make" (based on current inventory), and personal feedback. Each card shows a short descriptor tagline when one is set.
 
 - **Can Make** — real-time availability check against bottles, pantry staples, and specialty items; respects out-of-stock flags. The wording of a recipe does not matter: "Smith & Cross", "Aged Jamaican Rum" and "Aged Rum" are read as kinds of rum and matched the same way
+- **Shuffle** — deals the drinks in a new random order, within the current search and filters
 - **Close substitutes** — a drink can be ready exactly, or ready with a close substitute, which is named on the card and next to the ingredient. *No substitutes* leaves those drinks out. Bottles with no real stand-in (Campari, Chartreuse, Bénédictine and the like) are never swapped
 - **Descriptor** — short italic tagline shown on the card and detail page (e.g. "A riff on the Toronto with aged rum")
 - **Feedback** — mark cocktails as tried, rate them (Like / Dislike / Needs Work), and favorite them

@@ -27,8 +27,13 @@
       Filters<span id="cq-filter-count" class="filter-count" style="display:none">0</span>
     </button>
     <div class="filter-toggles">
+    <button id="cq-shuffle-btn" class="filter-toggle" onclick="shuffleCocktails()"
+            title="Deal the drinks in a new random order, keeping your search and filters">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c5.5 0 5.5 10 11 10H21M3 17h3.5c2 0 3.2-1.3 4.2-3M13.3 10c1-1.7 2.2-3 4.2-3H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>
+      Shuffle
+    </button>
     <button id="cq-sort-btn" class="filter-toggle" onclick="toggleSort()"
-            title="Toggle between random and alphabetical order">
+            title="Switch between random and alphabetical order">
       A → Z
     </button>
     <button id="cq-makeable-btn" class="filter-toggle" onclick="toggleMakeable()"
