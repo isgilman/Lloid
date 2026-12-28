@@ -26,8 +26,8 @@ Open the **+** modal to add a new bottle. Includes a distillery typeahead with i
 ### Cocktails
 Searchable, filterable card grid of recipes. Filters include category, source, creator, "Can Make" (based on current inventory), and personal feedback. Each card shows a short descriptor tagline when one is set.
 
-- **Can Make** — real-time availability check against bottles, pantry staples, and specialty items; respects out-of-stock flags
-- **Geographic matching** — ingredient modifiers like "Jamaican rum" match bottles by Country/Region
+- **Can Make** — real-time availability check against bottles, pantry staples, and specialty items; respects out-of-stock flags. The wording of a recipe does not matter: "Smith & Cross", "Aged Jamaican Rum" and "Aged Rum" are read as kinds of rum and matched the same way
+- **Close substitutes** — a drink can be ready exactly, or ready with a close substitute, which is named on the card and next to the ingredient. *No substitutes* leaves those drinks out. Bottles with no real stand-in (Campari, Chartreuse, Bénédictine and the like) are never swapped
 - **Descriptor** — short italic tagline shown on the card and detail page (e.g. "A riff on the Toronto with aged rum")
 - **Feedback** — mark cocktails as tried, rate them (Like / Dislike / Needs Work), and favorite them
 - **Version history** — every edit is preserved; restore any prior version
@@ -49,6 +49,12 @@ Two sections:
 **Pantry Staples** — readily available or easily purchased ingredients (juice, sugar, eggs, bitters, soda). Each item has a stock toggle; out-of-stock staples are excluded from availability checks.
 
 **House-Made & Specialty** — preparations that take time to make at home: syrups, infusions, tinctures, cordials. Each card holds a name, description, recipe, and an in-stock toggle. Toggle in-stock when a fresh batch is ready. Specialty items link from ingredient lists in recipe detail views.
+
+### Host and guests
+Set a host PIN in **Settings** and only signed-in devices can change anything. Guests can browse, order and use Ask Lloid, and can suggest a recipe they made with it; suggestions wait on `/suggestions` until the host adds or declines them. Until a PIN is set, everyone can edit. Forgot the PIN? Run `python reset_pin.py` on the Mac.
+
+### Premium bottles
+`/premium` (linked from Settings) shows undecided premium bottles one at a time, with the drinks each would open up as a mixer.
 
 ### Cocktail Lists
 Save named collections of cocktails (e.g. "Friday Night", "Tiki Party"). Each list shows a live "Can Make" badge per entry. Open any recipe and tap **+ List** to add it to a new or existing list.

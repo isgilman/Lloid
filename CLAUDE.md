@@ -26,6 +26,8 @@ Debug mode is off unless `LLOID_DEBUG=1`: the server listens on the whole networ
 ```
 app.py          Flask routes + all business logic
 db.py           SQLite persistence layer
+matching.py     What each ingredient or bottle *is*, and which kinds can stand in for each other
+reset_pin.py    Clears a forgotten host PIN (run on the Mac)
 static/
   style.css     All styles (dark theme, CSS custom properties)
   app.js        Client-side filtering, sorting, feedback, toasts
@@ -97,16 +99,21 @@ When `blend_components` is present (sourced blends, collaborative series), omit 
 
 ## Ingredient matching and "Can Make"
 
-`app.py:load_inventory_with_notes()` merges CSV + SQLite for every page load. Matching is done by `clean()` (lowercase + strip diacritics + strip punctuation):
+`app.py:load_inventory_with_notes()` merges CSV + SQLite for every page load. `BarStock` in `app.py` answers "do we have this?" for one page load; it returns a level and what covers it:
 
-```python
-CATEGORY_MAP = {...}   # ingredient name → list of bottle Style values that match
-GEO_MODIFIERS = {'jamaican': 'jamaica', 'cuban': 'cuba', 'barbadian': 'barbados'}
-```
+- `EXACT`: the bottle asked for, or any bottle of the kind asked for
+- `CLOSE`: a different bottle that keeps the drink recognisable. Always shown by name, never silently
+- `NONE`
 
-Geographic modifier matching uses `Country + ' ' + Region` (not the old `Origin` field).
+`matching.py` turns every ingredient name and every bottle into a class (rums also get origin, cane, age, funk and proof) and compares those, never the wording. "Smith & Cross", "Aged Jamaican Rum" and "Aged Rum" must stay consistent with each other. To change what may stand in for what, edit `CLOSE_TO` (or `_rum_level` for rum); a class not listed there has no substitute. New products need a line in `_RULES`, specific before general.
+
+`get_makeable_status()` returns `(ok, missing, subs)`. A premium bottle only counts in recipes marked premium. Reclassify premium bottles one at a time through `/premium`, never in bulk.
 
 Pantry staples go through `pantry_staple_matches()`: a staple covers a cut of itself ("Lemon Twist") but not a liqueur, infusion or flavored water that contains its name. Named products (Green Chartreuse, Bénédictine) match by bottle name, never by shared style.
+
+## Host and guests
+
+Once a host PIN is set (Settings), `_host_only()` in `app.py` refuses every request that is not a plain GET unless its endpoint is in `GUEST_ACTIONS`, so new routes are protected by default. Pages only the host may open go in `HOST_PAGES`. In templates, give host controls the class `host-only`; that only hides them, the server does the refusing. Guests' recipes land in the `suggestions` table until the host accepts them.
 
 ## Creator token system
 
@@ -160,7 +167,8 @@ Always end bulk DB scripts with those three lines. `conn.commit()` + `conn.close
 - Never put a name inside inline JS quotes ("Ti' Punch" breaks it). Use `data-confirm="..."` on forms, or `onclick='fn({{ value | tojson }})'`
 - `getSpiritDetails()` starts from the stored object so fields the form doesn't show (e.g. `blend_components`) survive an edit
 - Phone layout lives in one block at the end of `style.css` (max-width 760px): bottom tab bar, "More" sheet, sticky search, dialogs as bottom sheets. Inputs stay at 16px there or iOS zooms in
-- Third-party JS is vendored in `static/vendor/`, not loaded from a CDN
+- Look: warm dark brown and amber, a nod to Lloyd's bar in *The Shining* (backlit bottles, hexagon carpet strip, dry bartender lines). Friendly, not horror. Use the variables at the top of `style.css`, not raw colors; headings use `--font-head`
+- Fonts are in `static/fonts/` and third-party JS is vendored in `static/vendor/`, not loaded from a CDN
 
 - Bottles always sorted alphabetically (`key=lambda b: b.get('Name', '').lower()`)
 - `Use` field values: `Cocktail`, `Premium Cocktail`, `Neat Only`

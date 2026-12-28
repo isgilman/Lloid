@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Suggestions — Lloid{% endblock %}
+
+{% block content %}
+<div class="page-container page-container-narrow">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Suggestions</h1>
+      <p class="page-subtitle">Recipes guests made with Lloid. Nothing joins your list until you add it.</p>
+    </div>
+  </div>
+  {% for s in suggestions %}
+  <article class="review-card">
+    <h2>{{ s.recipe.name }}</h2>
+    <p class="review-meta">From {{ s.guest or 'a guest' }}, {{ s.created_at[:10] }}
+      {% if s.can_make %}<span class="badge badge-green">Ready to pour</span>{% else %}<span class="badge badge-dim">Need {{ s.missing | join(', ') }}</span>{% endif %}</p>
+    <ul class="review-list">
+      {% for i in s.recipe.ingredients %}<li>{{ i.amount | amount }} {{ i.unit }} {{ i.name }}</li>{% endfor %}
+    </ul>
+    {% if s.recipe.instructions %}<p style="margin-top:12px">{{ s.recipe.instructions }}</p>{% endif %}
+    <div class="review-actions">
+      <form method="post" action="{{ url_for('suggestion_answer', suggestion_id=s.id, action='accept') }}">
+        <button type="submit" class="btn btn-primary">Add to my recipes</button>
+      </form>
+      <form method="post" action="{{ url_for('suggestion_answer', suggestion_id=s.id, action='decline') }}"
+            data-confirm="Decline {{ s.recipe.name }}? It will be removed.">
+        <button type="submit" class="btn btn-ghost">Decline</button>
+      </form>
+    </div>
+  </article>
+  {% else %}
+  <p class="empty-state">Nothing waiting. When a guest suggests a drink from Ask Lloid, it shows up here.</p>
+  {% endfor %}
+</div>
+{% endblock %}

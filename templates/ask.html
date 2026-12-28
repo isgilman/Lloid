@@ -53,10 +53,11 @@
   <div class="save-banner" id="save-banner" style="display:none">
     <div class="save-banner-text">
       <strong id="save-cocktail-name">Recipe ready to save</strong>
-      <span class="text-dim">Add this cocktail to your database</span>
+      <span class="text-dim">{% if is_host %}Add it to your recipes{% else %}Send it to the host, who can add it to the list{% endif %}</span>
+      {% if not is_host %}<input type="text" id="save-guest" class="form-input" maxlength="40" placeholder="Your name (optional)" aria-label="Your name">{% endif %}
     </div>
     <div class="save-banner-actions">
-      <button class="btn btn-primary" onclick="saveDesignedCocktail()" id="save-btn">Save to Database</button>
+      <button class="btn btn-primary" onclick="saveDesignedCocktail()" id="save-btn">{{ 'Save recipe' if is_host else 'Suggest to the host' }}</button>
       <a id="view-saved-link" class="btn btn-ghost" style="display:none" href="#">View Recipe</a>
     </div>
   </div>
@@ -70,6 +71,7 @@ const ENDPOINT = '/ask/stream';
 let messages = [];
 let isStreaming = false;
 let pendingSave = null;
+const SAVE_LABEL = {{ ('Save recipe' if is_host else 'Suggest to the host') | tojson }};
 let currentMode = 'find';
 
 const MODE_CONFIG = {
@@ -118,7 +120,7 @@ function resetChat() {
   document.getElementById('view-saved-link').style.display = 'none';
   if (document.getElementById('save-btn')) {
     document.getElementById('save-btn').disabled = false;
-    document.getElementById('save-btn').textContent = 'Save to Database';
+    document.getElementById('save-btn').textContent = SAVE_LABEL;
   }
 
   const cfg = MODE_CONFIG[currentMode];
@@ -200,10 +202,12 @@ async function saveDesignedCocktail() {
     const res = await fetch('/ask/save', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(pendingSave),
+      body: JSON.stringify({ ...pendingSave, suggested_by: document.getElementById('save-guest')?.value }),
     });
     const data = await res.json();
-    if (data.success) {
+    if (data.suggested) {
+      btn.textContent = 'Sent to the host';
+    } else if (data.success) {
       btn.textContent = 'Saved!';
       const viewLink = document.getElementById('view-saved-link');
       viewLink.href = `/cocktails/${data.id}`;

@@ -1,18 +1,20 @@
 {% extends 'base.html' %}
 {% block title %}{{ cocktail.name }} — Lloid{% endblock %}
 
+{% from '_glass.html' import glass %}
 {% block content %}
 <div class="page-container page-container-narrow">
   <div class="detail-header">
     <div class="detail-header-top">
       <a href="{{ url_for('cocktails') }}" class="back-link">&#8592; Cocktails</a>
       <div class="detail-actions">
-        <button class="btn btn-ghost btn-sm" onclick="openListModal()">+ List</button>
+        <button class="btn btn-ghost btn-sm host-only" onclick="openListModal()">+ List</button>
         <button class="btn btn-primary btn-sm" onclick="openOrderModal()">Order</button>
       </div>
     </div>
 
     <div class="detail-title-row">
+      {{ glass(cocktail) }}
       <div>
         <h1 class="detail-title">{{ cocktail.name }}</h1>
         <div class="detail-meta-row">
@@ -45,8 +47,10 @@
             ~{{ abv_pct }}%
           </span>
         {% endif %}
-        {% if can_make %}
-          <span class="badge badge-green">Can Make</span>
+        {% if can_make and subs %}
+          <span class="badge badge-close">Ready with a substitute</span>
+        {% elif can_make %}
+          <span class="badge badge-green">Ready to pour</span>
         {% else %}
           <span class="badge badge-dim" title="Missing: {{ missing | join(', ') }}">&#8722; {{ missing | length }} item{% if missing | length != 1 %}s{% endif %}</span>
         {% endif %}
@@ -59,7 +63,7 @@
   {% endif %}
 
   <!-- Feedback bar: tried / rating / favorite -->
-  <div class="feedback-bar" id="feedback-bar"
+  <div class="feedback-bar host-only" id="feedback-bar"
        data-cocktail-id="{{ cocktail.id }}"
        data-tried="{{ 'true' if feedback.tried else 'false' }}"
        data-rating="{{ feedback.rating or '' }}"
@@ -123,10 +127,14 @@
               {{ ing.name }}
             {% endif %}
             {% if ing.notes %}<span class="ingredient-notes">{{ ing.notes }}</span>{% endif %}
+            {% if ing.level == 1 %}<span class="ingredient-sub">Close substitute: {{ ing.source }}</span>
+            {% elif ing.premium_option %}<span class="ingredient-sub ingredient-sub-dim">You have {{ ing.premium_option }}, kept for premium drinks</span>{% endif %}
           </div>
           <div class="ingredient-status">
             {% if ing.available %}
-              {% if ing.source == 'pantry' %}
+              {% if ing.level == 1 %}
+                <span class="ing-dot ing-dot-close" title="Close substitute: {{ ing.source }}">&#8776;</span>
+              {% elif ing.source == 'pantry' %}
                 <span class="ing-dot ing-dot-pantry" title="Pantry item">&#9650;</span>
               {% else %}
                 <span class="ing-dot ing-dot-have" title="{{ ing.source }}">&#9679;</span>
@@ -141,6 +149,7 @@
       <div class="ingredient-legend">
         <span class="ing-dot ing-dot-have">&#9679;</span> Bar
         <span class="ing-dot ing-dot-pantry" style="margin-left:12px">&#9650;</span> Pantry
+        <span class="ing-dot ing-dot-close" style="margin-left:12px">&#8776;</span> Close
         <span class="ing-dot ing-dot-missing" style="margin-left:12px">&#10005;</span> Out of stock
       </div>
     </div>
@@ -181,12 +190,12 @@
 
   {% if not can_make and missing %}
   <div class="missing-alert">
-    <strong>Missing from inventory:</strong> {{ missing | join(', ') }}
+    <strong>Not on the shelf:</strong> {{ missing | join(', ') }}
   </div>
   {% endif %}
 
   <!-- Comments -->
-  <div class="comments-section" id="comments-section">
+  <div class="comments-section{% if not comments %} host-only{% endif %}" id="comments-section">
     <h2 class="detail-section-title">Comments</h2>
     <ul class="comments-list" id="comments-list">
       {% for c in comments %}
@@ -194,12 +203,12 @@
         <div class="comment-body">{{ c.body }}</div>
         <div class="comment-meta">
           <span class="comment-date">{{ c.created_at }}</span>
-          <button class="comment-delete" onclick="deleteComment({{ c.id }})" title="Delete">&#10005;</button>
+          <button class="comment-delete host-only" onclick="deleteComment({{ c.id }})" title="Delete">&#10005;</button>
         </div>
       </li>
       {% endfor %}
     </ul>
-    <div class="comment-form" id="comment-form">
+    <div class="comment-form host-only" id="comment-form">
       <textarea id="comment-input" class="form-input comment-input"
                 placeholder="Add a note or comment…" rows="2"></textarea>
       <button class="btn btn-primary btn-sm" onclick="submitComment()">Add</button>
@@ -207,7 +216,7 @@
   </div>
 
   {% if history %}
-  <details class="history-section">
+  <details class="history-section host-only">
     <summary class="history-toggle">Version history ({{ history | length }})</summary>
     <div class="history-list">
       {% for h in history %}
@@ -229,7 +238,7 @@
   </details>
   {% endif %}
 
-  <div class="recipe-footer-actions">
+  <div class="recipe-footer-actions host-only">
     <a href="{{ url_for('cocktail_edit', cocktail_id=cocktail.id) }}" class="btn btn-ghost btn-sm">Edit</a>
     <form method="post" action="{{ url_for('cocktail_delete', cocktail_id=cocktail.id) }}"
           data-confirm="Delete {{ cocktail.name }}?" style="display:inline">
@@ -559,7 +568,7 @@ function appendComment(c) {
     '<div class="comment-body">' + _escHtml(c.body) + '</div>' +
     '<div class="comment-meta">' +
       '<span class="comment-date">' + _escHtml(c.created_at) + '</span>' +
-      '<button class="comment-delete" onclick="deleteComment(' + c.id + ')" title="Delete">&#10005;</button>' +
+      '<button class="comment-delete host-only" onclick="deleteComment(' + c.id + ')" title="Delete">&#10005;</button>' +
     '</div>';
   list.appendChild(li);
 }

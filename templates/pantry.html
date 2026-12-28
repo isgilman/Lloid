@@ -18,8 +18,8 @@
         <p class="page-subtitle">Readily available or easily purchased ingredients — juice, sugar, eggs, bitters, soda. Tap one to mark it in or out of stock.</p>
       </div>
       <div class="page-header-actions">
-        <button class="btn btn-ghost btn-sm" id="staples-edit-btn" onclick="toggleStaplesEdit()">Edit</button>
-        <button class="btn btn-ghost btn-sm" onclick="toggleAddStandard()">+ Add</button>
+        <button class="host-only btn btn-ghost btn-sm" id="staples-edit-btn" onclick="toggleStaplesEdit()">Edit</button>
+        <button class="host-only btn btn-ghost btn-sm" onclick="toggleAddStandard()">+ Add</button>
       </div>
     </div>
 
@@ -54,7 +54,7 @@
         <h2 class="pantry-section-title">House-Made &amp; Specialty</h2>
         <p class="page-subtitle">Preparations that take time to make at home — syrups, infusions, tinctures, cordials. Toggle each one in-stock when a fresh batch is ready.</p>
       </div>
-      <button class="btn btn-primary btn-sm" onclick="openSpecialtyModal()">+ New Item</button>
+      <button class="host-only btn btn-primary btn-sm" onclick="openSpecialtyModal()">+ New Item</button>
     </div>
 
     {% if pantry.specialty %}
@@ -109,10 +109,10 @@
             {% if item.in_stock %}In stock{% else %}Not in stock{% endif %}
           </span>
           <div class="specialty-card-actions">
-            <button class="btn-icon" onclick="openEditModal('{{ item.id }}')" title="Edit">&#9998;</button>
+            <button class="host-only btn-icon" onclick="openEditModal('{{ item.id }}')" title="Edit">&#9998;</button>
             <form method="post" action="{{ url_for('pantry_specialty_delete') }}" class="inline">
               <input type="hidden" name="id" value="{{ item.id }}">
-              <button type="submit" class="btn-icon btn-icon-danger" title="Delete"
+              <button type="submit" class="host-only btn-icon btn-icon-danger" title="Delete"
                       onclick='return confirm({{ ("Delete \"" ~ item.name ~ "\"?") | tojson }})'>&#10005;</button>
             </form>
           </div>

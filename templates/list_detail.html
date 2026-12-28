@@ -7,11 +7,11 @@
     <div class="detail-header-top">
       <a href="{{ url_for('lists_index') }}" class="back-link">&#8592; Cocktail Lists</a>
       <div class="detail-actions">
-        <button class="btn btn-ghost btn-sm" onclick="startRename()">Rename</button>
+        <button class="host-only btn btn-ghost btn-sm" onclick="startRename()">Rename</button>
         <form method="post" action="{{ url_for('list_delete', list_id=lst.id) }}"
               data-confirm="Delete list &quot;{{ lst.name }}&quot;? This cannot be undone."
               style="display:inline">
-          <button type="submit" class="btn btn-ghost btn-sm btn-danger">Delete List</button>
+          <button type="submit" class="host-only btn btn-ghost btn-sm btn-danger">Delete List</button>
         </form>
       </div>
     </div>
@@ -38,8 +38,10 @@
       <div class="list-cocktail-info">
         <a href="{{ url_for('cocktail_detail', cocktail_id=c.id) }}" class="list-cocktail-name">{{ c.name }}</a>
         <div class="list-cocktail-meta">
-          {% if c.can_make %}
-            <span class="badge badge-green">Can Make</span>
+          {% if c.can_make and c.subs %}
+            <span class="badge badge-close">Close substitute</span>
+          {% elif c.can_make %}
+            <span class="badge badge-green">Ready</span>
           {% else %}
             <span class="badge badge-dim">Missing</span>
           {% endif %}
@@ -48,7 +50,7 @@
           {% endif %}
         </div>
       </div>
-      <button class="list-cocktail-remove" onclick="removeFromList('{{ c.id }}')" title="Remove from list">&#10005;</button>
+      <button class="host-only list-cocktail-remove" onclick="removeFromList('{{ c.id }}')" title="Remove from list">&#10005;</button>
     </div>
     {% endfor %}
   </div>

@@ -13,6 +13,29 @@
     </div>
   </div>
 
+  <!-- Host PIN -->
+  <div class="settings-section" id="host-pin">
+    <h2 class="settings-section-title">Host PIN</h2>
+    <p class="page-subtitle">{% if pin_set %}Guests can browse, order and ask Lloid, but not change anything. A new PIN signs out every other device.{% else %}Right now anyone who opens Lloid can edit. Once you set a PIN, only signed-in devices can.{% endif %}</p>
+    <form method="post" action="{{ url_for('settings_pin') }}" class="pin-form">
+      <input type="password" name="pin" class="form-input" inputmode="numeric" pattern="[0-9]{4,12}" minlength="4" maxlength="12"
+             autocomplete="new-password" placeholder="4 to 12 digits" aria-label="New PIN" required>
+      <button type="submit" class="btn btn-primary">{{ 'Change PIN' if pin_set else 'Set PIN' }}</button>
+    </form>
+    {% if pin_set %}
+    <form method="post" action="{{ url_for('host_logout') }}" class="pin-form">
+      <button type="submit" class="btn btn-ghost btn-sm">Sign this device out</button>
+    </form>
+    {% endif %}
+  </div>
+
+  <!-- Premium bottles -->
+  <div class="settings-section">
+    <h2 class="settings-section-title">Premium bottles</h2>
+    <p class="page-subtitle" style="margin-bottom:16px">Go through them one at a time and say which ones you are happy to mix with.</p>
+    <a class="btn btn-ghost" href="{{ url_for('premium_review') }}">Review premium bottles</a>
+  </div>
+
   <!-- Notification setup -->
   <div class="settings-section">
     <h2 class="settings-section-title">Push Notifications via ntfy</h2>

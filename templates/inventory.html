@@ -9,7 +9,7 @@
       <p class="page-subtitle" id="bottle-count-label">{{ bottles | length }} bottles</p>
     </div>
     <div class="page-header-actions">
-      <button class="btn btn-primary" onclick="openAddModal()">+ Add Bottle</button>
+      <button class="host-only btn btn-primary" onclick="openAddModal()">+ Add Bottle</button>
     </div>
   </div>
 
@@ -117,12 +117,12 @@
     <div class="bottle-drawer-header-actions">
       <!-- View mode actions -->
       <div id="drawer-view-actions" style="display:flex;gap:6px">
-        <button class="btn btn-ghost btn-sm" onclick="openRatingModal()">Rate</button>
-        <button class="btn btn-ghost btn-sm" onclick="enterEditMode()">Edit / Review</button>
+        <button class="host-only btn btn-ghost btn-sm" onclick="openRatingModal()">Rate</button>
+        <button class="host-only btn btn-ghost btn-sm" onclick="enterEditMode()">Edit / Review</button>
       </div>
       <!-- Edit mode actions -->
       <div id="drawer-edit-actions" style="display:none">
-        <button class="btn btn-ghost btn-sm btn-danger" onclick="deleteBottle()" id="drawer-delete-btn">Delete</button>
+        <button class="host-only btn btn-ghost btn-sm btn-danger" onclick="deleteBottle()" id="drawer-delete-btn">Delete</button>
       </div>
       <button class="modal-close" onclick="closeDrawer()">&#10005;</button>
     </div>

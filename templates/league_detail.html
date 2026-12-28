@@ -8,11 +8,11 @@
       <a href="{{ url_for('leagues_index') }}" class="back-link">&#8592; Bottle Rankings</a>
       {% if not league.is_default %}
       <div class="detail-actions">
-        <button class="btn btn-ghost btn-sm" onclick="startRename()">Rename</button>
+        <button class="host-only btn btn-ghost btn-sm" onclick="startRename()">Rename</button>
         <form method="post" action="{{ url_for('league_delete', league_id=league.id) }}"
               data-confirm="Delete list &quot;{{ league.name }}&quot;? Rankings will be lost."
               style="display:inline">
-          <button type="submit" class="btn btn-ghost btn-sm btn-danger">Delete List</button>
+          <button type="submit" class="host-only btn btn-ghost btn-sm btn-danger">Delete List</button>
         </form>
       </div>
       {% endif %}
@@ -57,7 +57,7 @@
           <span class="league-tier-label text-dim">{{ m.tier | title }}</span>
         {% endif %}
       </div>
-      <button class="list-cocktail-remove"
+      <button class="host-only list-cocktail-remove"
               onclick='removeBottle({{ m.bottle_name | tojson }})' title="Remove from league">&#10005;</button>
     </div>
     {% endfor %}

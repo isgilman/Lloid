@@ -1,78 +1,48 @@
 {% extends 'base.html' %}
 {% block title %}Lloid — Home Bar{% endblock %}
 
+{% from '_glass.html' import glass %}
 {% block content %}
 <div class="page-container">
-  <div class="home-header">
-    <h1 class="home-title">Lloid</h1>
-    <p class="home-subtitle">Your home bar, organized.</p>
-  </div>
-
-  <!-- Top stats -->
-  <div class="stats-row">
-    <a href="{{ url_for('inventory') }}" class="stat-card">
-      <span class="stat-number">{{ bottle_count }}</span>
-      <span class="stat-label">Bottles</span>
-    </a>
-    <a href="{{ url_for('cocktails') }}" class="stat-card">
-      <span class="stat-number">{{ cocktail_count }}</span>
-      <span class="stat-label">Cocktails</span>
-    </a>
-    <a href="{{ url_for('cocktails') }}?filter=makeable" class="stat-card stat-card-accent">
-      <span class="stat-number">{{ makeable_count }}</span>
-      <span class="stat-label">Can Make Now</span>
-    </a>
-  </div>
-
-  <!-- Bartender's Choice -->
-  <a href="{{ url_for('cocktail_random') }}" class="bartenders-choice-btn">
-    <div class="bc-left">
-      <span class="bc-dice">&#9861;</span>
-      <div>
-        <div class="bc-label">Bartender's Choice</div>
-        <div class="bc-subtitle">Pick a random cocktail you can make right now</div>
-      </div>
+  <section class="home-hero">
+    {% include '_backbar.html' %}
+    <p class="home-hi">{{ greeting }}</p>
+    <h1 class="home-title">What&rsquo;ll it be?</h1>
+    <p class="home-sub">{{ makeable_count }} drinks ready tonight{% if with_subs %}, {{ with_subs }} of them with a close substitute{% endif %}.</p>
+    <div class="home-hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('cocktails') }}?filter=makeable">See the list</a>
+      <a class="btn btn-ghost" href="{{ url_for('cocktail_random') }}">Bartender&rsquo;s choice</a>
     </div>
-    <span class="bc-arrow">&#8594;</span>
-  </a>
+  </section>
 
-  <!-- Main content grid -->
+  {% if is_host and not pin_set %}
+  <a class="notice" href="{{ url_for('settings_page') }}#host-pin"><strong>Guests can still edit.</strong> Set a host PIN to stop that.</a>
+  {% endif %}
+  {% if is_host and suggestion_count %}
+  <a class="notice" href="{{ url_for('suggestions_page') }}"><strong>{{ suggestion_count }} recipe suggestion{{ 's' if suggestion_count != 1 }}</strong> from guests to look at.</a>
+  {% endif %}
+
+  {% if recently_viewed %}
+  <div class="section-header"><h2 class="section-title">Pick up where you left off</h2></div>
+  <div class="rail">
+    {% for c in recently_viewed %}
+    <a class="rail-card" href="{{ url_for('cocktail_detail', cocktail_id=c.id) }}">
+      {{ glass(c) }}
+      <strong>{{ c.name }}</strong>
+      <span class="{{ 'status-ready' if c.can_make else 'status-need' }}">{{ 'Ready' if c.can_make else 'Missing something' }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
   <div class="home-grid">
-
-    <!-- Recently Viewed -->
-    <section class="home-section">
-      <div class="section-header">
-        <h2 class="section-title">Recently Viewed</h2>
-        <a href="{{ url_for('cocktails') }}" class="section-link">View all</a>
-      </div>
-      {% if recently_viewed %}
-        <div class="recent-list">
-          {% for c in recently_viewed %}
-          <a href="{{ url_for('cocktail_detail', cocktail_id=c.id) }}" class="recent-item">
-            <div class="recent-info">
-              <span class="recent-name">{{ c.name }}</span>
-              <span class="recent-meta">{{ c.spirit_label }}</span>
-            </div>
-            {% if c.can_make %}
-              <span class="badge badge-green">Can make</span>
-            {% else %}
-              <span class="badge badge-dim">Missing</span>
-            {% endif %}
-          </a>
-          {% endfor %}
-        </div>
-      {% else %}
-        <p class="empty-state">No cocktails viewed yet — browse the <a href="{{ url_for('cocktails') }}">cocktail list</a>.</p>
-      {% endif %}
-    </section>
-
     <!-- Cocktails by Spirit -->
-    <section class="home-section">
+    <section class="home-section home-section-wide">
       <div class="section-header">
         <h2 class="section-title">Cocktails by Spirit</h2>
         <a href="{{ url_for('cocktails') }}" class="section-link">View all</a>
       </div>
-      <div class="category-list">
+      <div class="category-list category-list-2col">
         {% for label, count, url_key in spirit_stats %}
         {% if url_key %}
         <a href="{{ url_for('cocktails') }}?spirit={{ url_key }}" class="category-row category-row-link">
@@ -89,7 +59,7 @@
       </div>
     </section>
 
-    <!-- Bottles by Category (full-width) -->
+    <!-- Bottles by Category -->
     <section class="home-section home-section-wide">
       <div class="section-header">
         <h2 class="section-title">Bottles by Category</h2>
@@ -120,10 +90,10 @@
       <div class="action-icon">&#9723;</div>
       <div class="action-text">
         <strong>Pantry</strong>
-        <span>Manage staples &amp; house-made preparations</span>
+        <span>Staples and house-made preparations</span>
       </div>
     </a>
-    <a href="{{ url_for('cocktail_new') }}" class="action-card">
+    <a href="{{ url_for('cocktail_new') }}" class="action-card host-only">
       <div class="action-icon">+</div>
       <div class="action-text">
         <strong>Add Cocktail</strong>

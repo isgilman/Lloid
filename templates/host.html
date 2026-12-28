@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Host sign-in — Lloid{% endblock %}
+
+{% block content %}
+<div class="page-container page-container-narrow">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Host sign-in</h1>
+      <p class="page-subtitle">Guests can browse, order and ask Lloid. Changing anything needs the host.</p>
+    </div>
+  </div>
+  {% if not pin_set %}
+  <p>No PIN has been set yet, so everyone can edit. <a class="section-link" href="{{ url_for('settings_page') }}#host-pin">Set one in Settings</a>.</p>
+  {% elif is_host %}
+  <p>This device is signed in as host.</p>
+  <form method="post" action="{{ url_for('host_logout') }}" class="pin-form">
+    <button type="submit" class="btn btn-ghost">Sign out</button>
+  </form>
+  {% else %}
+  <form method="post" class="pin-form">
+    <input type="hidden" name="next" value="{{ next }}">
+    <input type="password" name="pin" class="form-input" inputmode="numeric" autocomplete="current-password"
+           placeholder="PIN" aria-label="PIN" required autofocus>
+    <button type="submit" class="btn btn-primary">Sign in</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

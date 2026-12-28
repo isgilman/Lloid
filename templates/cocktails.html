@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}Cocktails — Lloid{% endblock %}
 
+{% from '_glass.html' import glass %}
 {% block content %}
 <div class="page-container">
   <div class="page-header">
@@ -9,11 +10,11 @@
       <p class="page-subtitle" id="cocktail-count-label">{{ cocktails | length }} recipes</p>
     </div>
     <div class="page-header-actions">
-      <form method="post" action="{{ url_for('cocktails_sync') }}"
+      <form method="post" class="btn-sync host-only" action="{{ url_for('cocktails_sync') }}"
             data-confirm="Sync recipes from cocktails.json?&#10;&#10;Personalised recipes will not be overwritten.">
         <button type="submit" class="btn btn-ghost btn-sm" title="Pull updates from cocktails.json — personalised recipes are protected">&#8635; Sync</button>
       </form>
-      <a href="{{ url_for('cocktail_new') }}" class="btn btn-primary">+ New Cocktail</a>
+      <a href="{{ url_for('cocktail_new') }}" class="btn btn-primary host-only">+ New Cocktail</a>
     </div>
   </div>
 
@@ -33,6 +34,10 @@
     <button id="cq-makeable-btn" class="filter-toggle" onclick="toggleMakeable()"
             title="Show only cocktails you can make now">
       Can Make
+    </button>
+    <button id="cq-exact-btn" class="filter-toggle" onclick="toggleExact()" style="display:none"
+            title="Leave out drinks that need a close substitute">
+      No substitutes
     </button>
     <button id="cq-tried-btn" class="filter-toggle" onclick="toggleTriedFilter()"
             title="Show only cocktails you have tried">
@@ -139,7 +144,7 @@
        class="cocktail-card"
        data-name="{{ c.name | lower }}"
        data-source="{{ c.get('source', '') }}"
-       data-makeable="{{ 'true' if c.can_make else 'false' }}"
+       data-makeable="{{ ('close' if c.subs else 'exact') if c.can_make else 'no' }}"
        data-tried="{{ 'true' if c.feedback.tried else 'false' }}"
        data-favorited="{{ 'true' if c.feedback.favorited else 'false' }}"
        data-spirit="{{ c.spirit_key }}"
@@ -147,38 +152,24 @@
        data-tags="{{ c.get('tags', []) | join('|') | lower }}"
        data-creator="{{ c.get('creator_tokens', []) | join('|') }}"
        data-ingredients="{{ (c.get('ingredients', []) | map(attribute='name') | list + c.get('ingredients', []) | map(attribute='notes') | list) | join(' ') | lower }}">
-      <div class="cocktail-card-top">
-        <span class="cocktail-card-category">
-          {{ c.get('source', '') }}{% if c.get('premium') %} <span class="premium-dot" title="Premium cocktail">✦</span>{% endif %}
-        </span>
-        {% if c.can_make %}
-          <span class="badge badge-green">Can make</span>
-        {% endif %}
+      {{ glass(c) }}
+      <div class="cocktail-card-body">
+        <h3 class="cocktail-card-name">{{ c.name }}{% if c.get('premium') %} <span class="premium-dot" title="Premium cocktail">✦</span>{% endif %}</h3>
+        <p class="cocktail-card-ings">{{ c.key_ingredients | join(', ') }}</p>
+        <p class="cocktail-card-foot">
+          {% if c.can_make and not c.subs %}<span class="status-ready">Ready to pour</span>
+          {% elif c.can_make %}<span class="status-close">Close: {{ c.subs[0][1] }}{% if c.subs | length > 1 %} +{{ c.subs | length - 1 }}{% endif %}</span>
+          {% else %}<span class="status-need">Need {{ c.missing[:2] | join(', ') }}{% if c.missing | length > 2 %} +{{ c.missing | length - 2 }} more{% endif %}</span>{% endif %}
+          {% if c.get('source') %}<span class="cocktail-card-source">{{ c.source }}</span>{% endif %}
+        </p>
       </div>
-      <h3 class="cocktail-card-name">{{ c.name }}</h3>
-      {% if c.get('description') %}
-      <p class="cocktail-card-desc">{{ c.description }}</p>
-      {% endif %}
-      <p class="cocktail-card-ings">
-        {{ c.get('ingredients', [])[:3] | map(attribute='name') | join(', ') }}{% if c.get('ingredients', []) | length > 3 %}&hellip;{% endif %}
-      </p>
-      {% if not c.can_make and c.missing %}
-      <p class="cocktail-card-missing">Need {{ c.missing[:2] | join(', ') }}{% if c.missing | length > 2 %} +{{ c.missing | length - 2 }} more{% endif %}</p>
-      {% endif %}
-      <div class="cocktail-card-meta">
-        <span>{{ c.get('glass', '') }}</span>
-        <span>{{ c.get('method', '') }}</span>
-      </div>
-      {% if c.get('creator') %}
-      <p class="cocktail-card-creator">{{ c.creator }}{% if c.get('year') %}, {{ c.year }}{% endif %}</p>
-      {% endif %}
     </a>
     {% endfor %}
   </div>
 
-  <p class="empty-filtered" id="cq-empty" style="display:none">No cocktails match your filters.</p>
+  <p class="empty-filtered" id="cq-empty" style="display:none">A little slow tonight. Nothing matches those filters.</p>
 
-  <p class="page-footer-link">
+  <p class="page-footer-link host-only">
     <a href="{{ url_for('cocktails_deleted') }}" class="text-dim">View deleted recipes</a>
   </p>
 </div>

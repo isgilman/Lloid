@@ -1,0 +1,13 @@
+{# A small drawing of the drink: the recipe's glass, filled with its likely colour. #}
+{% macro glass(c) %}
+{% set g, hue = c | drink_art %}
+<span class="glass" style="--pour: {{ hue }}" aria-hidden="true">
+<svg viewBox="0 0 48 48">
+{% if g == 'coupe' %}<path class="pour" d="M11.5 14h25c-.8 7-5.600 11-12.500 11s-11.700-4-12.500-11z"/><path d="M9 10h30c0 10-6 15.500-15 15.500S9 20 9 10zM24 25.500V40M16 40.500h16"/>
+{% elif g == 'tall' %}<path class="pour" d="M16 14h16l-1.200 26H17.200z"/><path d="M14.500 7h19l-1.700 34H16.200zM28 4l-4 20"/>
+{% elif g == 'flute' %}<path class="pour" d="M19 13h10c0 9-1.500 14-5 14s-5-5-5-14z"/><path d="M18 6h12c.6 14-1.500 22-6 22s-6.600-8-6-22zM24 28v13M18 41.500h12"/>
+{% elif g == 'tiki' %}<path class="pour" d="M15 13h18l-1.500 28h-15z"/><path d="M13.500 8h21l-2 34h-17zM19 21h3M26 21h3M20 30h8M20 30v3M24 30v3M28 30v3"/>
+{% elif g == 'bowl' %}<path class="pour" d="M8 19h32c-1 10-7 15-16 15S9 29 8 19z"/><path d="M6 15h36c0 13-7 20-18 20S6 28 6 15zM17 35l-2 6h18l-2-6"/>
+{% else %}<path class="pour" d="M12.800 22h22.400L33.500 38h-19z"/><path d="M11 12h26l-2.800 28H13.800zM19 25l7-2 2 7-7 2z"/>{% endif %}
+</svg></span>
+{% endmacro %}

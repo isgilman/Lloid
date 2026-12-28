@@ -118,6 +118,7 @@ function toggleSort() {
 /* ── Cocktails: filter & search ──────────────────────────────────────────── */
 
 let makeableOnly = false;
+let exactOnly = false;       // leave out drinks that need a close substitute
 let triedOnly = false;
 let favoritedOnly = false;
 let _spiritFilter = null;  // spirit key from ?spirit= (home page links)
@@ -126,6 +127,14 @@ function toggleMakeable() {
   makeableOnly = !makeableOnly;
   const btn = document.getElementById('cq-makeable-btn');
   if (btn) btn.classList.toggle('active', makeableOnly);
+  const exact = document.getElementById('cq-exact-btn');
+  if (exact) exact.style.display = makeableOnly ? '' : 'none';
+  filterCocktails();
+}
+
+function toggleExact() {
+  exactOnly = !exactOnly;
+  document.getElementById('cq-exact-btn')?.classList.toggle('active', exactOnly);
   filterCocktails();
 }
 
@@ -202,7 +211,7 @@ function filterCocktails() {
     const cardTagsStr = normSearch(card.dataset.tags || '');
     const cardSource  = card.dataset.source || '';
     const cardCreator = normSearch(card.dataset.creator || '');
-    const makeable    = card.dataset.makeable === 'true';
+    const makeable    = card.dataset.makeable === 'exact' || (card.dataset.makeable === 'close' && !exactOnly);
     const tried      = card.dataset.tried === 'true';
     const favorited  = card.dataset.favorited === 'true';
     const ings        = normSearch(card.dataset.ingredients || '');
@@ -321,7 +330,7 @@ function _saveCocktailView() {
   const checked = [...document.querySelectorAll('#filter-panel input:checked')].map(el => [el.name, el.value]);
   sessionStorage.setItem(_VIEW_KEY, JSON.stringify({
     q: document.getElementById('cq-search').value, checked, spirit: _spiritFilter,
-    makeableOnly, triedOnly, favoritedOnly, sorted: _savedOrder !== null, y: window.scrollY,
+    makeableOnly, exactOnly, triedOnly, favoritedOnly, sorted: _savedOrder !== null, y: window.scrollY,
   }));
 }
 
@@ -335,6 +344,7 @@ function _restoreCocktailView() {
   });
   _spiritFilter = v.spirit;
   if (v.makeableOnly !== makeableOnly) toggleMakeable();
+  if (v.exactOnly) toggleExact();
   if (v.triedOnly !== triedOnly) toggleTriedFilter();
   if (v.favoritedOnly !== favoritedOnly) toggleFavoritedFilter();
   if (v.sorted) toggleSort();

@@ -14,7 +14,7 @@ ROOT = Path(__file__).parent.parent
 @pytest.fixture(scope='module')
 def lloid(tmp_path_factory):
     tmp = tmp_path_factory.mktemp('lloid')
-    for name in ('app.py', 'db.py'):
+    for name in ('app.py', 'db.py', 'matching.py'):
         shutil.copy(ROOT / name, tmp)
     for name in ('templates', 'static'):
         shutil.copytree(ROOT / name, tmp / name, ignore=shutil.ignore_patterns('books'))
@@ -152,3 +152,108 @@ def test_csv_stays_well_formed(lloid):
     with open(lloid.INVENTORY_FILE, newline='', encoding='utf-8') as f:
         assert csv.DictReader(f).fieldnames == lloid.INVENTORY_FIELDS
     json.loads(lloid.PANTRY_FILE.read_text(encoding='utf-8'))
+
+
+# ── Substitutes ───────────────────────────────────────────────────────────────
+
+JAMAICAN = bottle('Smith & Cross', 'Rum', 'Aged', Country='Jamaica', Age='NAS', ABV='57%')
+BAJAN = bottle("Doorly's 8", 'Rum', 'Aged', Country='Barbados', Age='8', ABV='40%')
+UNAGED = bottle('Wray & Nephew White Overproof', 'Rum', 'Unaged Overproof', Country='Jamaica', Age='Unaged', ABV='63%')
+AVERNA = bottle('Amaro Averna', 'Amaro / Aperitif', 'Amaro', Country='Italy')
+YELLOW = bottle('Yellow Chartreuse', 'Herbal / Spice Liqueur', 'Herbal Liqueur')
+OTHER_JAMAICAN = bottle('Appleton Estate Signature Blend', 'Rum', 'Aged Rum', Country='Jamaica', ABV='40%')
+NO, CLOSE, EXACT = 0, 1, 2
+
+
+@pytest.mark.parametrize('ingredient, shelf, level', [
+    ('Smith & Cross', [JAMAICAN], EXACT), ('Aged Jamaican Rum', [JAMAICAN], EXACT), ('Aged Rum', [JAMAICAN], EXACT),
+    ('Aged Jamaican Rum', [BAJAN], NO), ('Aged Rum', [UNAGED], NO), ('El Dorado 12-Year Rum', [BAJAN], CLOSE),
+    ('Amaro Montenegro', [AVERNA], CLOSE), ('Averna', [AVERNA], EXACT), ('Fernet-Branca', [AVERNA], NO),
+    ('Green Chartreuse', [YELLOW], NO), ('Campari', [bottle('Aperol', 'Amaro / Aperitif', 'Bitter Aperitif')], NO),
+    ('Campari', [bottle('Bruto Americano', 'Amaro / Aperitif', 'Bitter Aperitif')], CLOSE),
+    ('Jalapeño-Infused Blanco Tequila', [bottle('Ocho', 'Agave Spirit', 'Blanco Tequila')], NO),
+    ('Apricot Juice', [bottle('Orchard Apricot', 'Fruit Liqueur', 'Apricot Liqueur')], NO),
+])
+def test_levels(lloid, ingredient, shelf, level):
+    assert lloid.make_availability_checker(shelf, {'standard': [], 'specialty': []})(ingredient)[0] == level
+
+
+@pytest.mark.parametrize('available', [OTHER_JAMAICAN, UNAGED, BAJAN])
+def test_wording_does_not_change_the_answer(lloid, available):
+    """A recipe naming Smith & Cross and one asking for its kind agree on can / can't make."""
+    shelf = [dict(JAMAICAN, in_stock=False), available]
+    check = lloid.make_availability_checker(shelf, {'standard': [], 'specialty': []})
+    assert bool(check('Smith & Cross')[0]) is bool(check('Aged Jamaican Rum')[0])
+
+
+def test_premium_bottles_wait_for_premium_drinks(lloid):
+    shelf = [dict(JAMAICAN, Use='Premium Cocktail')]
+    check = lloid.make_availability_checker(shelf, {'standard': [], 'specialty': []})
+    assert check('Aged Rum') == (NO, None) and check('Aged Rum', True)[0] == EXACT
+
+
+def test_premium_review_changes_one_bottle(lloid, client):
+    before = {b['Name']: b['Use'] for b in lloid.load_inventory()}
+    name = next(n for n, use in before.items() if use == 'Premium Cocktail')
+    client.post('/premium', data={'name': name, 'use': 'Cocktail'})
+    after = {b['Name']: b['Use'] for b in lloid.load_inventory()}
+    assert {n for n in after if after[n] != before[n]} == {name}
+
+
+# ── Host and guests (last: these set a PIN on the shared test copy) ───────────
+
+def test_guests_cannot_change_anything(lloid, client):
+    assert client.post('/settings/pin', data={'pin': 'abc'}).status_code == 302
+    assert not lloid._db.get_setting('host_pin_hash')
+    client.post('/settings/pin', data={'pin': '4242'})
+    guest = lloid.app.test_client()
+    allowed = set()
+    for rule in lloid.app.url_map.iter_rules():
+        methods = rule.methods - {'GET', 'HEAD', 'OPTIONS'}
+        if not methods or rule.endpoint == 'static':
+            continue
+        url = rule.build({a: 1 if a in ('history_id', 'comment_id', 'suggestion_id') else 'accept' if a == 'action' else 'x'
+                          for a in rule.arguments})[1]
+        for m in methods:
+            if guest.open(url, method=m, json={}).status_code != 403:
+                allowed.add(rule.endpoint)
+    assert allowed == lloid.GUEST_ACTIONS
+    for page in ('/settings', '/import', '/cocktails/new', '/premium', '/suggestions'):
+        assert guest.get(page).status_code == 302
+    for page in ('/', '/cocktails', '/inventory', '/pantry', '/lists', '/ask', '/host'):
+        assert guest.get(page).status_code == 200
+    assert client.get('/settings').status_code == 200      # the host still can
+
+
+def test_wrong_pins_are_limited_and_right_pin_works(lloid):
+    c = lloid.app.test_client()
+    lloid._wrong_pins.clear()
+    r = c.post('/host', data={'pin': '4242', 'next': '//evil.example'})
+    assert r.location == '/' and c.get('/settings').status_code == 200
+    bad = lloid.app.test_client()
+    for _ in range(5):
+        bad.post('/host', data={'pin': '0000'})
+    bad.post('/host', data={'pin': '4242'})
+    assert bad.get('/settings').status_code == 302
+    lloid._wrong_pins.clear()
+
+
+def test_guest_recipe_waits_for_the_host(lloid, client):
+    lloid._wrong_pins.clear()
+    guest, host = lloid.app.test_client(), lloid.app.test_client()
+    host.post('/host', data={'pin': '4242'})
+    recipe = {'name': 'Room 237', 'ingredients': [{'name': 'Gin', 'amount': '2', 'unit': 'oz'}],
+              'is_local': 0, 'suggested_by': 'Wendy'}
+    count = len(lloid._db.get_cocktails())
+    assert guest.post('/ask/save', json=recipe).get_json()['suggested']
+    assert len(lloid._db.get_cocktails()) == count
+    assert b'Room 237' in host.get('/suggestions').data
+    sid = lloid._db.get_suggestions()[0]['id']
+    assert guest.post(f'/suggestions/{sid}/accept').status_code in (302, 403)
+    host.post(f'/suggestions/{sid}/accept')
+    saved = next(c for c in lloid._db.get_cocktails() if c['name'] == 'Room 237')
+    assert saved['is_local'] and saved['creator'] == 'Wendy' and not lloid._db.get_suggestions()
+
+
+def test_secret_key_is_not_the_public_default(lloid):
+    assert len(lloid.app.secret_key) >= 32 and 'dev-key' not in lloid.app.secret_key

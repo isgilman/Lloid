@@ -4,30 +4,47 @@ import json
 import uuid
 import re
 import random
+import secrets
+import time
 import shutil
 import functools
-import unicodedata
 import base64
 import gzip
 import tempfile
 import threading
 import urllib.request
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 import db as _db
+import matching
+from matching import CLOSE, EXACT, NONE, clean
 from flask import (Flask, render_template, request, jsonify, redirect,
-                   url_for, Response, stream_with_context, flash)
+                   url_for, Response, stream_with_context, flash, session, g)
+from werkzeug.security import check_password_hash, generate_password_hash
 from dotenv import load_dotenv
 import anthropic
 
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = os.environ.get('SECRET_KEY', 'lloid-dev-key-change-in-production')
 
 # Bootstrap SQLite DB on startup (no-op if already initialised)
 _db.init_db()
+
+
+def _secret_key():
+    """Signs the host's sign-in cookie. Made once and kept in the private database, so
+    it is never in the public repo."""
+    key = os.environ.get('SECRET_KEY') or _db.get_setting('secret_key')
+    if not key:
+        key = secrets.token_hex(32)
+        _db.set_setting('secret_key', key)
+    return key
+
+
+app.secret_key = _secret_key()
+app.config.update(SESSION_COOKIE_SAMESITE='Lax', PERMANENT_SESSION_LIFETIME=timedelta(days=180))
 
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / 'Data'
@@ -85,6 +102,8 @@ DEFAULT_PANTRY_STANDARD = [
     'thyme', 'tonic water', 'water',
 ]
 
+# Ingredient name → shelf styles. Used for typical strengths and shelf search links;
+# what a recipe can be made with is decided in matching.py.
 CATEGORY_MAP = {
     'rum': ['rum', 'rhum', 'cachaça', 'clairin', 'batavia arrack'],
     'aged rum': ['aged rum', 'rhum agricole vieux', 'aged rhum'],
@@ -193,15 +212,6 @@ CATEGORY_SEARCH_TERMS = {
     'jamaican rum': 'rum jamaica',
 }
 
-# Maps geographic adjectives that can appear in ingredient names to country keywords.
-# When detected, the bottle loop is restricted to bottles whose Country contains the keyword.
-# This lets "Jamaican Rum" match only Jamaican rums rather than any rum.
-GEO_MODIFIERS = {
-    'jamaican': 'jamaica',
-    'cuban':    'cuba',
-    'barbadian': 'barbados',
-}
-
 
 @app.template_filter('amount')
 def format_amount(value):
@@ -249,20 +259,6 @@ def _compress(response):
 
 def normalize(s):
     return s.lower().strip() if s else ''
-
-
-@functools.lru_cache(maxsize=4096)
-def clean(s):
-    """Lowercase + strip diacritics + strip punctuation for fuzzy matching.
-    Unicode normalization lets 'Creme' == 'Crème', 'St-Germain' == 'St. Germain', etc.
-    Cached — called thousands of times per page load across ingredients × bottles."""
-    if not s:
-        return ''
-    # NFD decomposes accented chars; filtering Mn strips the combining marks
-    s = unicodedata.normalize('NFD', s.lower().strip())
-    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
-    s = re.sub(r'[^\w\s]', ' ', s)
-    return re.sub(r'\s+', ' ', s).strip()
 
 
 @functools.lru_cache(maxsize=16384)
@@ -318,20 +314,6 @@ def pantry_staple_matches(staple, ing):
     if staple == 'water':
         return set(words) <= _WATER_WORDS
     return word_in(staple, ing) or word_in(ing, staple)
-
-
-def make_availability_checker(inventory, pantry):
-    """Return a memoised checker bound to this inventory+pantry snapshot.
-    Ingredient names repeat across hundreds of cocktails; caching the result
-    per (name, is_premium) pair cuts the full-catalogue check from O(n²) to
-    effectively O(unique_ingredients × bottles)."""
-    _cache = {}
-    def check(ing_name, is_premium=False):
-        key = (ing_name, is_premium)
-        if key not in _cache:
-            _cache[key] = check_ingredient_available(ing_name, inventory, pantry, is_premium)
-        return _cache[key]
-    return check
 
 
 # ── ABV estimation (Dave Arnold / Jeffrey Morgenthaler dilution model) ────────
@@ -785,226 +767,87 @@ def _creator_sort_key(token):
 
 # ── Ingredient matching ───────────────────────────────────────────────────────
 
-def check_ingredient_available(ing_name, inventory, pantry=None, is_premium=False):
-    """Return (available: bool, source: str|None).
+class BarStock:
+    """What this shelf and pantry can cover. Build one per request: ingredient names
+    repeat across hundreds of recipes, so each name is only worked out once."""
 
-    is_premium: if True, bottles marked 'Premium Cocktail' are counted.
-                if False (default), they are skipped.
-    """
-    ing = clean(ing_name)
-    if not ing:
-        return True, 'pantry'
+    def __init__(self, inventory, pantry):
+        pantry = pantry or {}
+        self.shelf = matching.Shelf(inventory)
+        out = {clean(x) for x in pantry.get('standard_out_of_stock', [])}
+        self.staples = [c for c in map(clean, pantry.get('standard', DEFAULT_PANTRY_STANDARD)) if c not in out]
+        self.specialty = pantry.get('specialty', [])
+        self.specialty_by_id = {s['id']: s for s in self.specialty if s.get('id')}
+        self.bottles = {normalize(b['Name']): b for b in inventory}
+        self._cache = {}
 
-    # Standard pantry check (word-boundary safe)
-    pantry_std = pantry.get('standard', []) if pantry else DEFAULT_PANTRY_STANDARD
-    std_oos = set(clean(x) for x in (pantry.get('standard_out_of_stock', []) if pantry else []))
-    for p in pantry_std:
-        pc = clean(p)
-        if pc in std_oos:
-            continue
-        if pantry_staple_matches(pc, ing):
-            return True, 'pantry'
+    def __call__(self, name, premium=False):
+        """(level, source) for one ingredient name. source is a bottle or specialty
+        name, or 'pantry' for a staple."""
+        key = (name, premium)
+        if key not in self._cache:
+            self._cache[key] = self._check(name, premium)
+        return self._cache[key]
 
-    # House-made / infused preparations — never auto-match a generic bottle.
-    # They must be explicitly linked as specialty items or matched in the specialty check below.
-    is_infused = 'infused' in ing.split()
+    def _check(self, name, premium):
+        ing = clean(name)
+        if not ing or any(pantry_staple_matches(p, ing) for p in self.staples):
+            return EXACT, 'pantry'
+        if matching.classify(matching.tidy(name)) == 'absinthe' and 'absinthe' in self.staples:
+            return EXACT, 'pantry'
 
-    if not is_infused:
-        # Bottle check — runs before specialty so a real bottle (e.g. "Sweet Vermouth" → Dolin Rouge)
-        # always wins over a specialty preparation that merely *contains* the ingredient name
-        # (e.g. "Chai Infused Sweet Vermouth" must not shadow plain "Sweet Vermouth").
+        def pourable(b):
+            use = normalize(b.get('Use', ''))
+            return b.get('in_stock', True) and use != 'neat only' and (premium or use != 'premium cocktail')
 
-        # Detect geographic modifiers (e.g. "jamaican" in "jamaican rum") so we can
-        # restrict matching to bottles from that country of origin.
-        geo_origin_filter = None
-        for geo_adj, origin_kw in GEO_MODIFIERS.items():
-            if word_in(geo_adj, ing):
-                geo_origin_filter = origin_kw
-                break
+        level, bottle = self.shelf.best(name, pourable)
+        if level == EXACT:
+            return EXACT, bottle['Name']
+        # A house-made preparation beats a substitute bottle, but never a real match:
+        # "Chai-Infused Sweet Vermouth" must not stand in for plain sweet vermouth.
+        for item in self.specialty:
+            p = clean(item.get('name', ''))
+            if item.get('in_stock') and p and (word_in(ing, p) or word_in(p, ing)):
+                return EXACT, item['name']
+        return (level, bottle['Name']) if bottle else (NONE, None)
 
-        # Pre-compute the longest CATEGORY_MAP key that matches this ingredient — O(keys), not O(keys×bottles).
-        # Doing it here prevents the generic overlap check from firing before a precise
-        # style mapping can route "crème de cacao" → "cacao liqueur" (not "crème de cassis").
-        best_key = None
-        for key in CATEGORY_MAP:
-            kc = clean(key)
-            if (kc == ing or word_in(kc, ing)) and (best_key is None or len(kc) > len(clean(best_key))):
-                best_key = key
-        cat_styles = [clean(s) for s in CATEGORY_MAP[best_key]] if best_key else []
+    def resolve(self, ing, premium=False):
+        """(level, source, linked specialty item) for a recipe's ingredient row."""
+        linked = self.specialty_by_id.get(ing.get('pantry_id', ''))
+        if ing.get('type') == 'bottle':
+            asked = ing.get('bottle_name') or ing['name']
+            b = self.bottles.get(normalize(asked))
+            # Linking a bottle by hand is permission to pour it, premium or not.
+            if b and b.get('in_stock', True) and normalize(b.get('Use', '')) != 'neat only':
+                return EXACT, b['Name'], None
+            level, source = self(asked, premium)
+            if not level:
+                level, source = self(ing['name'], premium)
+            return level, source, None
+        if linked and ing.get('type') != 'pantry':
+            ok = linked.get('in_stock', False)
+            return (EXACT, linked['name'], linked) if ok else (NONE, None, linked)
+        level, source = self(ing['name'], premium)
+        return level, source, None
 
-        # Generic beverage words excluded from overlap check — too common to be meaningful
-        stop = {'the', 'a', 'an', 'of', 'de', 'du', 'and', 'no', 'n', 'le',
-                'liqueur', 'bitters', 'spirit', 'spirits', 'liquor', 'creme', 'water'}
 
-        # Whether the ingredient specifies "aged" (e.g. "aged rum", "aged jamaican rum").
-        # When True, Pass 2 and Pass 3 only match bottles whose Age field is non-empty
-        # and not "Unaged" — so unaged bottles (Wray & Nephew, etc.) are excluded.
-        _requires_aged = 'aged' in ing.split()
-        _requires_unaged = 'unaged' in ing.split()
-
-        def _eligible(bottle):
-            use = normalize(bottle.get('Use', ''))
-            if use == 'neat only':           return False
-            if not bottle.get('in_stock', True): return False
-            if use == 'premium cocktail' and not is_premium: return False
-            return True
-
-        def _age_ok(bottle):
-            """Return True if the bottle satisfies the aging requirement (if any)."""
-            age_val = (bottle.get('Age') or '').strip().lower()
-            if _requires_unaged:
-                return age_val in ('', 'unaged')
-            if not _requires_aged:
-                return True
-            return bool(age_val) and age_val != 'unaged'
-
-        # Pass 1 — Direct name containment (highest priority).
-        # Scanned across ALL eligible bottles before any style/category matching so that
-        # e.g. "Benedictine" always matches Bénédictine D.O.M. even when Yellow Chartreuse
-        # (which shares style 'Herbal Liqueur') appears earlier in the inventory.
-        # No geo_origin_filter here — a name match is already specific enough.
-        for bottle in inventory:
-            if not _eligible(bottle):
-                continue
-            bname = clean(bottle.get('Name', ''))
-            if ing in bname or bname in ing:
-                return True, bottle['Name']
-
-        # Pass 2 — Style, category-map, and overlap matching.
-        # Geo origin filter applied here (not in pass 1) so geographic ingredients
-        # like "Jamaican Rum" only match Jamaican bottles via style/category, while
-        # a bottle literally named "Jamaican Rum" (pass 1) would already have matched.
-        for bottle in inventory:
-            if not _eligible(bottle):
-                continue
-
-            bname   = clean(bottle.get('Name', ''))
-            bstyle  = clean(bottle.get('Style', ''))
-            bcat    = clean(bottle.get('Category', ''))
-            borigin = clean(bottle.get('Country', '') + ' ' + bottle.get('Region', ''))
-
-            if geo_origin_filter and geo_origin_filter not in borigin:
-                continue
-
-            # Style / category direct match (word-boundary — prevents "gin" matching "ginger")
-            # _age_ok ensures "aged rum" never matches a bottle with Age="Unaged".
-            if (ing == bstyle or word_in(ing, bstyle) or word_in(ing, bcat)) and _age_ok(bottle):
-                return True, bottle['Name']
-
-            # Category map — specific mapping checked BEFORE generic overlap so
-            #    "crème de cacao" routes to cacao-liqueur bottles and not cassis ones.
-            #    Origin is also checked so geographic entries like 'jamaican rum': ['rum']
-            #    restrict to bottles from the right country.
-            if cat_styles and _age_ok(bottle):
-                for sc in cat_styles:
-                    # Origin is deliberately not checked: "champagne" would match a
-                    # Cognac from Grande Champagne.
-                    if word_in(sc, bstyle) or word_in(sc, bcat) or word_in(sc, bname):
-                        return True, bottle['Name']
-
-            # Overlap — fallback ONLY for ingredients that have no CATEGORY_MAP entry.
-            # When best_key exists, direct + style + CATEGORY_MAP are precise enough;
-            # keeping overlap would create false positives like
-            # "Crème de Cacao" matching "Crème de Cassis" via shared "creme".
-            if not best_key and _age_ok(bottle):
-                ing_words   = set(ing.split()) - stop
-                bname_words = set(bname.split()) - stop
-                if ing_words and bname_words:
-                    overlap = ing_words & bname_words
-                    threshold = 0.5 if len(ing_words) <= 2 else 0.6
-                    if overlap and len(overlap) / len(ing_words) >= threshold:
-                        return True, bottle['Name']
-
-        # Pass 3 — Aged NAS fallback.
-        # When an ingredient specifies "aged" (e.g. "aged rum", "aged jamaican rum",
-        # "lightly aged rum") but no Pass-2 style match fired, check the bottle's Age
-        # field.  Any non-empty value other than "Unaged" counts as aged — this covers
-        # "NAS", numeric age statements, "Aged blend", approximate ranges, etc.
-        # Geo origin filter (applied at the top of the Pass-2 loop) is still respected
-        # because we re-iterate over inventory with the same guard.
-        _AGE_QUALIFIERS = frozenset({'aged', 'lightly'})
-        if 'aged' in ing.split():
-            # Base spirit name with aging adjectives stripped (e.g. "aged rum" → "rum")
-            base_ing = ' '.join(w for w in ing.split() if w not in _AGE_QUALIFIERS)
-            base_ing = re.sub(r'\s+', ' ', base_ing).strip()
-            if base_ing:
-                # Find the best CATEGORY_MAP key for the base spirit
-                base_key = None
-                for key in CATEGORY_MAP:
-                    kc      = clean(key)
-                    kc_base = ' '.join(w for w in kc.split() if w not in _AGE_QUALIFIERS).strip()
-                    if not kc_base:
-                        continue
-                    if (kc_base == base_ing or word_in(kc_base, base_ing) or
-                            word_in(base_ing, kc_base)) and (
-                            base_key is None or len(kc_base) > len(
-                                ' '.join(w for w in clean(base_key).split()
-                                         if w not in _AGE_QUALIFIERS))):
-                        base_key = key
-                base_styles = [clean(s) for s in CATEGORY_MAP.get(base_key, [])] if base_key else []
-
-                for bottle in inventory:
-                    if not _eligible(bottle):
-                        continue
-                    borigin = clean(bottle.get('Country', '') + ' ' + bottle.get('Region', ''))
-                    if geo_origin_filter and geo_origin_filter not in borigin:
-                        continue
-                    # Only match bottles with a non-empty, non-"unaged" Age field
-                    age_val = (bottle.get('Age') or '').strip().lower()
-                    if not age_val or age_val == 'unaged':
-                        continue
-                    bstyle = clean(bottle.get('Style', ''))
-                    bcat   = clean(bottle.get('Category', ''))
-                    # Strip aging qualifiers from style for base matching
-                    bstyle_base = ' '.join(w for w in bstyle.split()
-                                           if w not in _AGE_QUALIFIERS).strip()
-                    if (base_ing == bstyle_base or
-                            word_in(base_ing, bstyle_base) or
-                            word_in(base_ing, bcat)):
-                        return True, bottle['Name']
-                    for sc in base_styles:
-                        sc_base = ' '.join(w for w in sc.split() if w not in _AGE_QUALIFIERS).strip()
-                        if sc_base and (word_in(sc_base, bstyle_base) or word_in(sc_base, bcat)):
-                            return True, bottle['Name']
-
-    # Specialty pantry check — runs after bottles so house-made preparations only
-    # satisfy ingredients when no real bottle match exists.  Word-boundary matching
-    # prevents 'rum' ⊂ 'saccharum'.
-    if pantry:
-        for item in pantry.get('specialty', []):
-            if item.get('in_stock'):
-                p = clean(item.get('name', ''))
-                if p and (p == ing or word_in(ing, p) or word_in(p, ing)):
-                    return True, item['name']
-
-    return False, None
+def make_availability_checker(inventory, pantry):
+    return BarStock(inventory, pantry)
 
 
 def get_makeable_status(cocktail, inventory, pantry=None, _checker=None):
-    """Check whether a cocktail can be made.  Pass _checker (from
-    make_availability_checker) when calling in bulk to share the cache."""
-    is_premium = cocktail.get('premium', False)
-    missing = []
-    specialty_by_id = {s['id']: s for s in pantry.get('specialty', [])} if pantry else {}
-    bottle_by_name  = {normalize(b['Name']): b for b in inventory}
-    check = _checker or (lambda n, p=False: check_ingredient_available(n, inventory, pantry, p))
+    """(can_make, missing names, [(asked for, substitute), ...]). A recipe that only
+    works with a close substitute still counts as makeable. Pass _checker (from
+    make_availability_checker) when calling in bulk."""
+    check = _checker or BarStock(inventory, pantry)
+    missing, subs = [], []
     for ing in cocktail.get('ingredients', []):
-        ing_type = ing.get('type', '')
-        if ing_type == 'bottle':
-            bn = normalize(ing.get('bottle_name') or ing['name'])
-            b  = bottle_by_name.get(bn)
-            ok = bool(b and b.get('in_stock', True) and normalize(b.get('Use', '')) != 'neat only')
-            if not ok:
-                ok, _ = check(ing['name'], is_premium)
-        else:
-            explicit = specialty_by_id.get(ing.get('pantry_id', ''))
-            if explicit:
-                ok = explicit.get('in_stock', False)
-            else:
-                ok, _ = check(ing['name'], is_premium)
-        if not ok:
+        level, source, _ = check.resolve(ing, cocktail.get('premium', False))
+        if level == NONE:
             missing.append(ing['name'])
-    return len(missing) == 0, missing
+        elif level == CLOSE:
+            subs.append((ing['name'], source))
+    return not missing, missing, subs
 
 
 def inventory_summary_text(inventory):
@@ -1129,7 +972,233 @@ def classify_cocktail_spirit(cocktail):
     return 'Other', None
 
 
+# ── Host and guests ───────────────────────────────────────────────────────────
+# Once the host sets a PIN, everyone else can look, order and chat, but not change
+# anything. New routes are protected without extra work: every request that is not a
+# plain GET needs the host unless its endpoint is listed here.
+
+GUEST_ACTIONS = {'ask_stream', 'ask_save', 'cocktail_order', 'host_login'}
+HOST_PAGES = {'settings_page', 'import_page', 'cocktail_new', 'cocktail_edit', 'cocktails_deleted',
+              'suggestions_page', 'premium_review'}
+_wrong_pins = {}     # address → times of recent wrong PINs
+
+
+def is_host():
+    """True for the signed-in host, and for everyone until a PIN has been set."""
+    if 'is_host' not in g:
+        pin_hash = _db.get_setting('host_pin_hash')
+        # The cookie holds the end of the hash, so changing the PIN signs out every device.
+        g.is_host = not pin_hash or session.get('host') == pin_hash[-16:]
+    return g.is_host
+
+
+@app.before_request
+def _host_only():
+    if request.endpoint == 'static' or is_host():
+        return None
+    changes = request.method not in ('GET', 'HEAD', 'OPTIONS')
+    if (changes and request.endpoint not in GUEST_ACTIONS) or request.endpoint in HOST_PAGES:
+        if changes and (request.is_json or request.headers.get('Sec-Fetch-Mode') != 'navigate'):
+            return jsonify({'success': False, 'error': 'Only the host can change this.'}), 403
+        flash('Sign in as host to do that.', 'error')
+        return redirect(url_for('host_login', next='' if changes else request.path))
+    return None
+
+
+@app.context_processor
+def _host_context():
+    host = is_host()
+    return {'is_host': host, 'pin_set': bool(_db.get_setting('host_pin_hash')),
+            'suggestion_count': _db.count_suggestions() if host else 0}
+
+
+@app.route('/host', methods=['GET', 'POST'])
+def host_login():
+    target = request.values.get('next', '')
+    if not re.match(r'/[^/\\]', target):       # only ever return to a page of this app
+        target = url_for('index')
+    pin_hash = _db.get_setting('host_pin_hash')
+    if request.method == 'POST' and pin_hash:
+        now = time.time()
+        tries = [t for t in _wrong_pins.get(request.remote_addr, []) if now - t < 300]
+        if len(tries) >= 5:
+            flash('Too many wrong PINs. Wait five minutes and try again.', 'error')
+        elif check_password_hash(pin_hash, request.form.get('pin', '').strip()):
+            _wrong_pins.pop(request.remote_addr, None)
+            session.permanent = True
+            session['host'] = pin_hash[-16:]
+            return redirect(target)
+        else:
+            _wrong_pins[request.remote_addr] = tries + [now]
+            flash('That PIN is not right.', 'error')
+    return render_template('host.html', next=target)
+
+
+@app.route('/host/logout', methods=['POST'])
+def host_logout():
+    session.pop('host', None)
+    return redirect(url_for('index'))
+
+
+@app.route('/settings/pin', methods=['POST'])
+def settings_pin():
+    pin = request.form.get('pin', '').strip()
+    if not re.fullmatch(r'\d{4,12}', pin):
+        flash('Use 4 to 12 digits for the PIN.', 'error')
+    else:
+        pin_hash = generate_password_hash(pin)
+        _db.set_setting('host_pin_hash', pin_hash)
+        session.permanent = True
+        session['host'] = pin_hash[-16:]
+        flash('PIN saved. This device is signed in as host, and guests can no longer edit.', 'success')
+    return redirect(url_for('settings_page'))
+
+
+# ── Recipe suggestions from guests ────────────────────────────────────────────
+
+def _suggest_recipe(raw):
+    """Keep a guest's recipe for the host to look at. Only known text fields are kept."""
+    text = lambda v, n: str(v if v is not None else '').strip()[:n]
+    ings = [{k: text(i.get(k), 120) for k in ('name', 'amount', 'unit', 'notes')}
+            for i in (raw.get('ingredients') or [])[:25] if isinstance(i, dict) and i.get('name')]
+    recipe = {k: text(raw.get(k), 1500) for k in
+              ('name', 'category', 'glass', 'method', 'instructions', 'garnish', 'notes')}
+    recipe['name'] = recipe['name'][:80]
+    recipe['ingredients'] = ings
+    recipe['tags'] = [text(t, 30).lower() for t in (raw.get('tags') or [])[:8] if isinstance(t, str)]
+    guest = text(raw.get('suggested_by'), 40)
+    if not recipe['name'] or not ings:
+        return jsonify({'success': False, 'error': 'That recipe has no ingredients yet.'}), 400
+    if _db.count_suggestions() >= 50:
+        return jsonify({'success': False, 'error': 'The host has a full stack of suggestions already.'}), 429
+    _db.add_suggestion(recipe, guest)
+    topic = _db.get_setting('ntfy_topic', '').strip()
+    if topic:
+        base = _db.get_setting('ntfy_base_url', '').strip().rstrip('/')
+        try:
+            _send_ntfy(topic, f"Recipe suggestion: {recipe['name']}", f"From {guest or 'a guest'}",
+                       f'{base}/suggestions' if base else '')
+        except Exception:
+            pass                     # the suggestion is saved either way
+    return jsonify({'success': True, 'suggested': True})
+
+
+@app.route('/suggestions')
+def suggestions_page():
+    stock = make_availability_checker(load_inventory_with_notes(), load_pantry())
+    items = _db.get_suggestions()
+    for s in items:
+        s['can_make'], s['missing'], _ = get_makeable_status(s['recipe'], [], None, _checker=stock)
+    return render_template('suggestions.html', suggestions=items)
+
+
+@app.route('/suggestions/<int:suggestion_id>/<any(accept, decline):action>', methods=['POST'])
+def suggestion_answer(suggestion_id, action):
+    s = _db.pop_suggestion(suggestion_id)
+    if not s:
+        flash('That suggestion was already dealt with.', 'error')
+    elif action == 'accept':
+        recipe = s['recipe']
+        recipe['id'] = unique_id(recipe['name'], {c['id'] for c in _db.get_cocktails()})
+        recipe['created_at'] = datetime.now().strftime('%Y-%m-%d')
+        if s['guest']:
+            recipe['creator'] = s['guest']
+        _db.save_cocktail(recipe, is_local=True)
+        flash(f"Added {recipe['name']}.", 'success')
+        return redirect(url_for('cocktail_detail', cocktail_id=recipe['id']))
+    else:
+        flash(f"Declined {s['recipe']['name']}.", 'success')
+    return redirect(url_for('suggestions_page'))
+
+
+# ── Premium bottles, one at a time ────────────────────────────────────────────
+
+@app.route('/premium')
+def premium_review():
+    """Premium bottles the host has not decided on yet, with what each would open up."""
+    inventory, pantry = load_inventory_with_notes(), load_pantry()
+    decided = set(json.loads(_db.get_setting('premium_reviewed', '[]')))
+    premium = [b for b in inventory if normalize(b.get('Use')) == 'premium cocktail']
+    todo = sorted((b for b in premium if b['Name'] not in decided),
+                  key=lambda b: (not b['in_stock'], b['Name'].lower()))
+    bottle, uses, opens = (todo[0] if todo else None), [], []
+    skip = request.args.get('after')
+    if skip and any(b['Name'] == skip for b in todo):
+        i = next(i for i, b in enumerate(todo) if b['Name'] == skip)
+        bottle = (todo[i + 1:] + todo[:1])[0]
+    if bottle:
+        as_mixer = [dict(b, Use='Cocktail', in_stock=True) if b['Name'] == bottle['Name'] else b for b in inventory]
+        before, after = BarStock(inventory, pantry), BarStock(as_mixer, pantry)
+        for c in _db.get_cocktails():
+            if not get_makeable_status(c, [], None, _checker=after)[0]:
+                continue
+            if not get_makeable_status(c, [], None, _checker=before)[0]:
+                opens.append(c)
+            elif any(after.resolve(i, c.get('premium', False))[1] == bottle['Name'] for i in c['ingredients']):
+                uses.append(c)
+    return render_template('premium.html', bottle=bottle, left=len(todo), total=len(premium),
+                           opens=opens, uses=uses)
+
+
+@app.route('/premium', methods=['POST'])
+@with_file_lock
+def premium_decide():
+    name, choice = request.form.get('name', ''), request.form.get('use', '')
+    bottles = load_inventory()
+    idx = find_bottle(bottles, name)
+    if idx is None or choice not in ('Cocktail', 'Premium Cocktail', 'Neat Only'):
+        flash('That bottle was changed on another device. Here is the current list.', 'error')
+        return redirect(url_for('premium_review'))
+    if choice == 'Premium Cocktail':
+        decided = set(json.loads(_db.get_setting('premium_reviewed', '[]')))
+        _db.set_setting('premium_reviewed', json.dumps(sorted(decided | {name}), ensure_ascii=False))
+    else:
+        bottles[idx]['Use'] = choice
+        save_inventory(bottles)
+    return redirect(url_for('premium_review'))
+
+
+# ── Drink drawings ────────────────────────────────────────────────────────────
+_GLASS_SHAPES = [
+    ('bowl',  ('punch bowl', 'pitcher')),
+    ('tiki',  ('tiki', 'coconut', 'mug', 'hurricane', 'julep')),
+    ('flute', ('flute',)),
+    ('tall',  ('highball', 'collins', 'pilsner', 'fizz', 'sling', 'toddy', 'belgium')),
+    ('coupe', ('coupe', 'nick', 'cocktail', 'martini', 'port', 'snifter')),
+]
+# First match wins, so the strongest colourings come first.
+_POUR_COLORS = [
+    ('#8d6bb8', ('violette', 'yvette', 'purple')),
+    ('#6b3f2a', ('coffee', 'espresso', 'cola', 'mole', 'averna', 'fernet', 'cynar')),
+    ('#c8432f', ('campari', 'grenadine', 'raspberry', 'cranberry', 'beet', 'cassis', 'strawberry', 'watermelon', 'blackberr')),
+    ('#e8743b', ('aperol', 'carrot', 'apricot', 'blood orange')),
+    ('#9db85a', ('green chartreuse', 'midori', 'menthe', 'cucumber', 'matcha', 'basil', 'celery')),
+    ('#f0b63c', ('pineapple', 'passion', 'orange juice', 'egg yolk')),
+    ('#b8602c', ('sweet vermouth', 'punt e mes', 'amaro')),
+    ('#ead58c', ('lemon juice', 'lime juice', 'grapefruit juice', 'champagne')),
+    ('#c98a3a', ('whiskey', 'bourbon', 'rye', 'scotch', 'cognac', 'brandy', 'calvados', 'aged', 'dark rum')),
+]
+
+_BASICS = re.compile(r'saline|salt|simple syrup|sugar|(?:lemon|lime) juice|bitters|water|soda|egg|ice', re.I)
+
+
+@app.template_filter('drink_art')
+def drink_art(cocktail):
+    """(glass shape, liquid colour) for the drawing on a recipe card."""
+    glass = normalize(cocktail.get('glass', ''))
+    shape = next((s for s, words in _GLASS_SHAPES if any(w in glass for w in words)), 'rocks')
+    if not glass:
+        shape = 'coupe'
+    names = ' | '.join(normalize(i.get('name', '')) for i in cocktail.get('ingredients', []) if 'bitters' not in normalize(i.get('name', '')))
+    return shape, next((c for c, words in _POUR_COLORS if any(w in names for w in words)), '#e6dcc0')
+
+
 # ── Routes: home ──────────────────────────────────────────────────────────────
+
+def _greeting():
+    hour = datetime.now().hour
+    return 'Good morning' if 4 <= hour < 12 else 'Good afternoon' if 12 <= hour < 17 else 'Good evening'
+
 
 @app.route('/')
 def index():
@@ -1137,7 +1206,9 @@ def index():
     pantry    = load_pantry()
     cocktails = _db.get_cocktails()
     _check    = make_availability_checker(inventory, pantry)
-    makeable  = sum(1 for c in cocktails if get_makeable_status(c, inventory, pantry, _checker=_check)[0])
+    statuses  = [get_makeable_status(c, inventory, pantry, _checker=_check) for c in cocktails]
+    makeable  = sum(1 for ok, _, _ in statuses if ok)
+    with_subs = sum(1 for ok, _, subs in statuses if ok and subs)
 
     # Bottle stats by category — count only in-stock bottles
     by_cat = {}
@@ -1175,6 +1246,8 @@ def index():
                            bottle_count=sum(1 for b in inventory if b.get('in_stock', True)),
                            cocktail_count=len(cocktails),
                            makeable_count=makeable,
+                           with_subs=with_subs,
+                           greeting=_greeting(),
                            categories=by_cat,
                            spirit_stats=spirit_stats,
                            recently_viewed=recently_viewed)
@@ -2076,8 +2149,11 @@ def cocktails():
     blank_fb = {'tried': False, 'rating': None, 'favorited': False}
     _check = make_availability_checker(inventory, pantry)
     for c in all_cocktails:
-        c['can_make'], c['missing'] = get_makeable_status(c, inventory, pantry, _checker=_check)
+        c['can_make'], c['missing'], c['subs'] = get_makeable_status(c, inventory, pantry, _checker=_check)
         c['feedback'] = all_feedback.get(c['id'], blank_fb)
+        # The card shows what makes the drink itself, so basics come last.
+        ings = [i['name'] for i in c.get('ingredients', [])]
+        c['key_ingredients'] = sorted(ings, key=lambda n: bool(_BASICS.search(n)))[:4]
         c['spirit_key'] = classify_cocktail_spirit(c)[1] or 'other'
 
     # Shuffled, but the same all day, so going back to the list doesn't reorder it.
@@ -2179,60 +2255,27 @@ def cocktail_detail(cocktail_id):
         flash('Cocktail not found.', 'error')
         return redirect(url_for('cocktails'))
     is_premium = cocktail.get('premium', False)
-    can_make, missing = get_makeable_status(cocktail, inventory, pantry)
-    specialty_by_id   = {s['id']:              s for s in pantry.get('specialty', [])}
+    stock = make_availability_checker(inventory, pantry)
+    can_make, missing, subs = get_makeable_status(cocktail, inventory, pantry, _checker=stock)
     specialty_by_name = {normalize(s['name']): s for s in pantry.get('specialty', [])}
-    bottle_by_name    = {normalize(b['Name']): b for b in inventory}
+    bottle_by_name    = stock.bottles
     for ing in cocktail.get('ingredients', []):
-        ing_type = ing.get('type', '')
-        if ing_type == 'bottle':
-            # Explicit bottle link — try specific bottle first, then fall back to
-            # fuzzy matching on the ingredient name so substitutes count.
-            bn = normalize(ing.get('bottle_name') or ing['name'])
-            b  = bottle_by_name.get(bn)
-            ing['pantry_item'] = None
-            specific_ok = bool(b and b.get('in_stock', True) and normalize(b.get('Use', '')) != 'neat only')
-            if specific_ok:
-                ing['available'] = True
-                ing['source']    = b['Name']
-            else:
-                ok, source = check_ingredient_available(ing['name'], inventory, pantry, is_premium)
-                ing['available'] = ok
-                ing['source']    = source
-        elif ing_type == 'pantry':
-            # Explicitly tagged as a pantry staple in the editor.
-            # Still respect the out-of-stock toggle — consistent with get_makeable_status.
-            ok, _ = check_ingredient_available(ing['name'], inventory, pantry, is_premium)
-            ing['pantry_item'] = None
-            ing['available']   = ok
-            ing['source']      = 'pantry' if ok else None
-        else:
-            explicit = specialty_by_id.get(ing.get('pantry_id', ''))
-            if explicit:
-                # Explicit specialty link — bypass fuzzy matching
-                ing['pantry_item'] = explicit
-                ing['available']   = explicit.get('in_stock', False)
-                ing['source']      = explicit['name'] if explicit.get('in_stock') else None
-            else:
-                ok, source = check_ingredient_available(ing['name'], inventory, pantry, is_premium)
-                ing['available'] = ok
-                ing['source']    = source
-                ing['pantry_item'] = None
-                if ok and source and source != 'pantry':
-                    # source may be a specialty item name (e.g. "Brown Butter Falernum")
-                    # rather than a bottle name — link it so the stock toggle is available.
-                    sitem = specialty_by_name.get(normalize(source))
-                    if sitem:
-                        ing['pantry_item'] = sitem
-                        ing['source'] = 'pantry'
-                elif not ok:
-                    # Not available — fuzzy-link to a matching specialty so the user
-                    # can toggle it in stock from the detail view.
-                    ing_norm = normalize(ing['name'])
-                    for sname, sitem in specialty_by_name.items():
-                        if sname in ing_norm or ing_norm in sname:
-                            ing['pantry_item'] = sitem
-                            break
+        level, source, item = stock.resolve(ing, is_premium)
+        ing['level'], ing['available'], ing['source'] = level, level > NONE, source
+        ing['pantry_item'] = item
+        if level and source and source != 'pantry' and not item:
+            # The source may be a house-made item rather than a bottle; link it so its
+            # stock can be switched from here.
+            ing['pantry_item'] = specialty_by_name.get(normalize(source))
+        elif not level and not item and ing.get('type') not in ('bottle', 'pantry'):
+            ing_norm = normalize(ing['name'])
+            ing['pantry_item'] = next((s for n, s in specialty_by_name.items()
+                                       if n in ing_norm or ing_norm in n), None)
+        if ing['pantry_item'] and level:
+            ing['source'] = 'pantry'
+        if not level and not is_premium:
+            # Say so when the only thing in the way is that the bottle is marked premium.
+            ing['premium_option'] = stock(ing['name'], True)[1]
 
         # search_term: the term to pass to the bottle shelf search link.
         # Priority:
@@ -2252,7 +2295,9 @@ def cocktail_detail(cocktail_id):
             if (kc == ing_c or word_in(kc, ing_c)) and (
                     best_k is None or len(kc) > len(clean(best_k))):
                 best_k = key
-        if best_k:
+        if ing['level'] == CLOSE and src != 'pantry':
+            ing['search_term'] = src
+        elif best_k:
             override = CATEGORY_SEARCH_TERMS.get(best_k)
             if override:
                 ing['search_term'] = override
@@ -2289,7 +2334,7 @@ def cocktail_detail(cocktail_id):
     all_lists = _db.get_lists()
     cocktail_lists = _db.get_cocktail_lists(cocktail_id)
     return render_template('cocktail_detail.html',
-                           cocktail=cocktail, can_make=can_make, missing=missing,
+                           cocktail=cocktail, can_make=can_make, missing=missing, subs=subs,
                            style_tag_values=STYLE_TAG_VALUES, history=history,
                            feedback=feedback, comments=comments,
                            all_lists=all_lists, cocktail_lists=cocktail_lists,
@@ -2475,7 +2520,7 @@ def list_detail_view(list_id):
     for item in lst['items']:
         c = _db.get_cocktail(item['cocktail_id'])
         if c:
-            c['can_make'], _ = get_makeable_status(c, inventory, pantry, _checker=_check)
+            c['can_make'], _, c['subs'] = get_makeable_status(c, inventory, pantry, _checker=_check)
             c['added_at'] = item['added_at']
             cocktails.append(c)
     return render_template('list_detail.html', lst=lst, cocktails=cocktails)
@@ -2966,10 +3011,11 @@ def ask_stream():
         can_make_lines, near_miss_lines = [], []
         skipped = 0
         for c in cocktails:
-            can_make, missing = get_makeable_status(c, inventory, pantry, _checker=check)
+            can_make, missing, subs = get_makeable_status(c, inventory, pantry, _checker=check)
             ings = ', '.join(i['name'] for i in c.get('ingredients', []))
             if can_make:
-                can_make_lines.append(f"- {c['name']} [{c.get('category', '')}] — {ings}")
+                swap = f" [substitute: {'; '.join(f'{b} for {a}' for a, b in subs)}]" if subs else ''
+                can_make_lines.append(f"- {c['name']} [{c.get('category', '')}]{swap} — {ings}")
             elif len(missing) <= 2:
                 near_miss_lines.append(
                     f"- {c['name']} [{c.get('category', '')}] [needs: {', '.join(missing)}] — {ings}"
@@ -2992,6 +3038,7 @@ COCKTAIL DATABASE (makeable + near-miss only):
 Guidelines:
 - Be brief. 2–4 sentences per reply unless giving a full recipe. No preamble.
 - Recommend 2–3 cocktails that best match, prioritizing those without [needs: …]
+- If a drink says [substitute: …], name the substitute you would pour
 - One sentence per recommendation explaining why it fits
 - Provide the full recipe only if explicitly asked
 - Ask a single clarifying question if the request is genuinely unclear; otherwise just recommend"""
@@ -3043,6 +3090,9 @@ def ask_save():
     if not cocktail_data or not cocktail_data.get('name'):
         return jsonify({'success': False, 'error': 'Invalid cocktail data'}), 400
     cocktail_data.pop('save_cocktail', None)
+    if not is_host():
+        return _suggest_recipe(cocktail_data)
+    cocktail_data.pop('suggested_by', None)
     existing_ids = {c['id'] for c in _db.get_cocktails()}
     cocktail_data['id'] = unique_id(cocktail_data['name'], existing_ids)
     cocktail_data['created_at'] = datetime.now().strftime('%Y-%m-%d')

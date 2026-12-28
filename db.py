@@ -107,6 +107,12 @@ CREATE TABLE IF NOT EXISTS elo_matches (
     timestamp  TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS suggestions (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    data       TEXT NOT NULL,
+    guest      TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS cocktail_comments (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     cocktail_id TEXT NOT NULL REFERENCES cocktails(id) ON DELETE CASCADE,
@@ -1126,3 +1132,31 @@ def get_all_bottle_elo(bottle_names: list) -> dict:
         entry['tier_class'] = _elo_tier(entry['elo_score'])
         result[name].append(entry)
     return result
+
+
+# ── Recipe suggestions from guests ────────────────────────────────────────────
+
+def add_suggestion(recipe: dict, guest: str = ''):
+    with _connect() as conn:
+        conn.execute("INSERT INTO suggestions (data, guest, created_at) VALUES (?,?,?)",
+                     (json.dumps(recipe, ensure_ascii=False), guest, datetime.now().strftime('%Y-%m-%dT%H:%M:%S')))
+
+
+def count_suggestions() -> int:
+    with _connect() as conn:
+        return conn.execute("SELECT COUNT(*) FROM suggestions").fetchone()[0]
+
+
+def get_suggestions() -> list:
+    with _connect() as conn:
+        rows = conn.execute("SELECT * FROM suggestions ORDER BY id DESC").fetchall()
+    return [{'id': r['id'], 'recipe': json.loads(r['data']), 'guest': r['guest'],
+             'created_at': r['created_at']} for r in rows]
+
+
+def pop_suggestion(suggestion_id: int):
+    """Remove and return a suggestion, or None if it is already gone."""
+    with _connect() as conn:
+        row = conn.execute("SELECT * FROM suggestions WHERE id=?", (suggestion_id,)).fetchone()
+        gone = conn.execute("DELETE FROM suggestions WHERE id=?", (suggestion_id,)).rowcount
+    return {'recipe': json.loads(row['data']), 'guest': row['guest']} if row and gone else None

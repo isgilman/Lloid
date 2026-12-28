@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Premium bottles — Lloid{% endblock %}
+
+{% macro names(cs) %}{% for c in cs[:4] %}<a class="section-link" href="{{ url_for('cocktail_detail', cocktail_id=c.id) }}">{{ c.name }}</a>{{ ', ' if not loop.last }}{% endfor %}{% if cs | length > 4 %} and {{ cs | length - 4 }} more{% endif %}{% endmacro %}
+
+{% block content %}
+<div class="page-container page-container-narrow">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Premium bottles</h1>
+      <p class="page-subtitle">{% if bottle %}{{ left }} of {{ total }} left to decide. Stop whenever you like.{% else %}All decided.{% endif %}</p>
+    </div>
+  </div>
+  {% if bottle %}
+  <article class="review-card">
+    <h2>{{ bottle.Name }}</h2>
+    <p class="review-meta">{{ [bottle.Style, bottle.Country, bottle.Age, bottle.ABV] | select | join(' · ') }}{% if not bottle.in_stock %} · out of stock{% endif %}</p>
+    {% if opens %}<p>As a mixer it would open up <strong>{{ opens | length }}</strong> more drink{{ 's' if opens | length != 1 }}: {{ names(opens) }}.</p>
+    {% else %}<p>As a mixer it would not open up any new drinks.</p>{% endif %}
+    {% if uses %}<p>Lloid would also reach for it first in {{ uses | length }} drink{{ 's' if uses | length != 1 }} you can make already.</p>{% endif %}
+    <form method="post" class="review-actions">
+      <input type="hidden" name="name" value="{{ bottle.Name }}">
+      <button class="btn btn-primary" name="use" value="Cocktail">Use in any drink</button>
+      <button class="btn btn-ghost" name="use" value="Premium Cocktail">Keep for premium drinks</button>
+      <button class="btn btn-ghost" name="use" value="Neat Only">Neat only</button>
+      {% if left > 1 %}<a class="btn btn-ghost" href="{{ url_for('premium_review', after=bottle.Name) }}">Skip</a>{% endif %}
+    </form>
+  </article>
+  {% else %}
+  <p>You can still change any bottle from the <a class="section-link" href="{{ url_for('inventory') }}">Bottle Shelf</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}
