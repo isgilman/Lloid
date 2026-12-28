@@ -28,6 +28,7 @@ Debug mode is off unless `LLOID_DEBUG=1`: the server listens on the whole networ
 app.py          Flask routes + all business logic
 db.py           SQLite persistence layer
 matching.py     What each ingredient or bottle *is*, and which kinds can stand in for each other
+bottle_lookup.py Works out what a bottle is from a photo, barcode or name
 flavors.py      Flavor words for the Find page, worked out from ingredients, amounts and ABV
 reset_pin.py    Clears a forgotten host PIN (run on the Mac)
 static/
@@ -114,6 +115,18 @@ When `blend_components` is present (sourced blends, collaborative series), omit 
 `get_makeable_status()` returns `(ok, missing, subs)`. A premium bottle only counts in recipes marked premium. Reclassify premium bottles one at a time through `/premium`, never in bulk.
 
 Pantry staples go through `pantry_staple_matches()`: a staple covers a cut of itself ("Lemon Twist") but not a liqueur, infusion or flavored water that contains its name. Named products (Green Chartreuse, Bénédictine) match by bottle name, never by shared style.
+
+## Bottle lookup (photo, barcode or name)
+
+`POST /bottles/lookup` identifies a bottle and `/bottles/lookup/more` searches the web for what is still missing. Pages call them through `static/bottle-lookup.js` (`BottleLookup.find`, `.more`), which shrinks the photo and reads any barcode in it. Neither route saves anything.
+
+- Every field has a source: `label` (read), `looked_up` (database or web) or `inferred` (from the distillery, place or general knowledge). A better source is never overwritten by a worse one (`put()`), and pages must show `inferred` values as guesses
+- `fill_gaps()` uses `distilleries.json` first, so a corrected distillery corrects later lookups. Its Region is "City, State"; the shelf's Region is only the last part
+- Near matches ("Hampden 8 Marks LROK" and "HLCF") are offered in `similar`, never picked
+- `known_bottle_names()` is every bottle Lloid has, on the shelf or not. Extend it if bottles are stored elsewhere
+- Barcodes are remembered in `bottle_barcodes` when a bottle is saved. Unknown ones go to UPCitemdb (100 free lookups a day) and Open Food Facts; only the number is sent
+- A live camera scanner needs https, and Lloid runs on http, so barcodes are read from a photo
+- `LLOID_LOOKUP_MODEL` overrides the model. New request options go through `extra_body`, because the Mac's `anthropic` package may be older
 
 ## Find a drink (flavor words)
 

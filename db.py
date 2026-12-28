@@ -113,6 +113,12 @@ CREATE TABLE IF NOT EXISTS suggestions (
     guest      TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS bottle_barcodes (
+    code        TEXT PRIMARY KEY,
+    bottle_name TEXT NOT NULL,
+    fields      TEXT NOT NULL DEFAULT '{}',
+    updated_at  TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS cocktail_comments (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     cocktail_id TEXT NOT NULL REFERENCES cocktails(id) ON DELETE CASCADE,
@@ -593,6 +599,29 @@ def delete_bottle_note(bottle_name: str):
     """Remove note row for a deleted bottle."""
     with _connect() as conn:
         conn.execute("DELETE FROM bottle_notes WHERE bottle_name=?", (bottle_name,))
+        conn.commit()
+
+
+# ── Barcodes ──────────────────────────────────────────────────────────────────
+# Kept when a bottle is removed, so scanning a replacement still fills everything in.
+
+def get_barcode(code: str):
+    with _connect() as conn:
+        row = conn.execute("SELECT bottle_name, fields FROM bottle_barcodes WHERE code=?", (code,)).fetchone()
+    return {'bottle_name': row['bottle_name'], 'fields': json.loads(row['fields'])} if row else None
+
+
+def remember_barcode(code: str, bottle_name: str, fields: dict):
+    now = datetime.now().strftime('%Y-%m-%dT%H:%M:%S')
+    with _connect() as conn:
+        conn.execute("INSERT OR REPLACE INTO bottle_barcodes (code, bottle_name, fields, updated_at) "
+                     "VALUES (?,?,?,?)", (code, bottle_name, json.dumps(fields, ensure_ascii=False), now))
+        conn.commit()
+
+
+def rename_barcodes(old_name: str, new_name: str):
+    with _connect() as conn:
+        conn.execute("UPDATE bottle_barcodes SET bottle_name=? WHERE bottle_name=?", (new_name, old_name))
         conn.commit()
 
 

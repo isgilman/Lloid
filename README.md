@@ -21,7 +21,7 @@ Browse your bar as a card grid. Each bottle shows category, style, origin, ABV, 
 - **ABV estimation** — recipe detail pages estimate ABV from ingredients when bottle ABV is known
 
 ### Adding Bottles
-Open the **+** modal to add a new bottle. Includes a distillery typeahead with inline "Create new distillery" form, and an optional tech sheet upload that pre-fills production details via AI extraction.
+Tap **Add Bottle**, then photograph the bottle (front label or barcode), type its name, or upload a saved photo, tech sheet or PDF. Lloid fills in what it can read, works out the rest from the distillery and what it knows, and marks those guesses "Check this". **Search the web for the rest** looks for what is still missing. It also spots a bottle you already have and remembers barcodes for next time.
 
 ### Cocktails
 Searchable, filterable card grid of recipes. Filters include category, source, creator, "Can Make" (based on current inventory), and personal feedback. Each card shows a short descriptor tagline when one is set.

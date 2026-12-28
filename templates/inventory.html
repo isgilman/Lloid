@@ -467,19 +467,27 @@
 
     <!-- Hidden file inputs -->
     <input type="file" id="scan-file-input" accept="image/*" capture="environment"
-           style="display:none" onchange="handleScanFile(this)">
+           style="display:none" onchange="lookupFromFile(this)">
     <input type="file" id="techsheet-file-input" accept="image/*,application/pdf"
-           style="display:none" onchange="handleTechSheetFile(this)">
+           style="display:none" onchange="lookupFromFile(this, 'sheet')">
 
     <!-- Method picker -->
     <div id="add-method-picker" class="add-method-picker">
       <button type="button" class="add-method-btn" onclick="document.getElementById('scan-file-input').click()">
-        <div class="add-method-label">Scan label</div>
-        <div class="add-method-desc">Photograph the bottle with your camera</div>
+        <div class="add-method-label">Photograph the bottle</div>
+        <div class="add-method-desc">The front label, or the barcode on the back</div>
       </button>
+      <form class="add-method-btn add-by-name" onsubmit="event.preventDefault(); lookupByName(this.elements.q.value)">
+        <label class="add-method-label" for="add-by-name-input">Type the name</label>
+        <div class="add-by-name-row">
+          <input type="search" id="add-by-name-input" name="q" class="form-input" placeholder="e.g. Hampden Estate 8 Year"
+                 autocomplete="off" enterkeyhint="search">
+          <button type="submit" class="btn btn-primary">Look up</button>
+        </div>
+      </form>
       <button type="button" class="add-method-btn" onclick="document.getElementById('techsheet-file-input').click()">
-        <div class="add-method-label">Upload photo or document</div>
-        <div class="add-method-desc">Tech sheet, image, or PDF</div>
+        <div class="add-method-label">Upload a photo or document</div>
+        <div class="add-method-desc">Saved photo, tech sheet or PDF</div>
       </button>
       <button type="button" class="add-method-btn" onclick="_openAddForm()">
         <div class="add-method-label">Manual entry</div>
@@ -489,6 +497,7 @@
 
     <!-- Form (shown after method is chosen or data pre-filled) -->
     <div id="add-form-section" style="display:none">
+    <div id="lookup-note" class="lookup-note" style="display:none" role="status"></div>
     <form method="post" action="{{ url_for('inventory_add') }}" class="modal-form">
       <div class="form-grid-2">
         <div class="form-group">
@@ -557,7 +566,6 @@
       </div>
       <input type="hidden" name="distillery_ids" id="add-distillery-ids-hidden" value="[]">
       <input type="hidden" name="extra_data" id="add-extra-data-hidden" value="">
-      <p id="add-distillery-hint" class="form-hint scan-distillery-hint" style="display:none"></p>
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" onclick="closeAddModal()">Cancel</button>
         <button type="submit" class="btn btn-primary">Add to Inventory</button>
@@ -569,6 +577,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='bottle-lookup.js') }}"></script>
 <script>
 // ── Data ──────────────────────────────────────────────────────────────────────
 const BOTTLES = {{ bottles | tojson }};
@@ -2293,7 +2302,15 @@ function openAddModal() {
   document.getElementById('add-distillery-dropdown').style.display = 'none';
   document.getElementById('add-distillery-ids-hidden').value = '[]';
   document.getElementById('add-extra-data-hidden').value = '';
-  document.getElementById('add-modal').querySelector('form').reset();
+  const form = document.getElementById('add-modal').querySelector('.modal-form');
+  form.reset();
+  document.getElementById('add-by-name-input').value = '';
+  form.querySelectorAll('.field-guess').forEach(p => p.remove());
+  form.querySelectorAll('.is-guess').forEach(g => g.classList.remove('is-guess'));
+  document.getElementById('lookup-note').style.display = 'none';
+  document.getElementById('add-dup-warning').style.display = 'none';
+  _lookup = null;
+  _newDistillery = null;
 }
 function _openAddForm() {
   document.getElementById('add-method-picker').style.display = 'none';
@@ -2301,7 +2318,6 @@ function _openAddForm() {
 }
 function closeAddModal() {
   document.getElementById('add-modal').style.display = 'none';
-  document.getElementById('add-distillery-hint').style.display = 'none';
   document.getElementById('add-distillery-dropdown').style.display = 'none';
   document.getElementById('add-dup-warning').style.display = 'none';
 }
@@ -2330,7 +2346,7 @@ function closeModalIfBg(e) {
 
 // ── Add modal distillery picker ───────────────────────────────────────────────
 let _addModalDistIds = [];
-// Rich data from a tech-sheet parse, saved on submit: {spirit_details, nose, palate, finish, flavor_tags}
+// Data without a form field, saved on submit: {spirit_details, barcode, nose, palate, finish}
 let _addModalExtra = null;
 
 function _addAddModalDistChip(d) {
@@ -2443,124 +2459,181 @@ document.addEventListener('click', function(e) {
 });
 
 // Populate hidden fields before form submit
-document.getElementById('add-modal').querySelector('form').addEventListener('submit', function() {
+document.getElementById('add-modal').querySelector('.modal-form').addEventListener('submit', function() {
   document.getElementById('add-distillery-ids-hidden').value = JSON.stringify(_addModalDistIds);
-  document.getElementById('add-extra-data-hidden').value = _addModalExtra ? JSON.stringify(_addModalExtra) : '';
+  const extra = Object.assign({}, _addModalExtra, _newDistillery && {new_distillery: _newDistillery});
+  document.getElementById('add-extra-data-hidden').value = Object.keys(extra).length ? JSON.stringify(extra) : '';
 });
 
-// ── Bottle scan ───────────────────────────────────────────────────────────────
-async function handleScanFile(input) {
-  if (!input.files || !input.files[0]) return;
-  const loadingEl = document.getElementById('scan-loading');
-  document.getElementById('scan-loading-text').textContent = 'Reading bottle label…';
-  loadingEl.style.display = 'flex';
-  const fd = new FormData();
-  fd.append('image', input.files[0]);
-  input.value = '';
+// ── Bottle lookup ─────────────────────────────────────────────────────────────
+let _lookup = null;       // the last result from BottleLookup, for "Search the web"
+let _newDistillery = null;
+
+function _showLookupLoading(text) {
+  document.getElementById('scan-loading-text').textContent = text;
+  document.getElementById('scan-loading').style.display = text ? 'flex' : 'none';
+}
+
+async function _runLookup(what, text) {
+  _showLookupLoading(text);
   try {
-    const res = await fetch('/inventory/scan', {method: 'POST', body: fd});
-    const result = await res.json();
-    loadingEl.style.display = 'none';
-    if (result.success && result.data) {
-      openAddModalWithData(result.data);
-    } else {
-      showToast(result.error || 'Could not read label — fill in manually', 'error');
-      openAddModal();
-    }
-  } catch(e) {
-    loadingEl.style.display = 'none';
-    showToast('Scan failed — check your connection', 'error');
-    openAddModal();
+    const result = await BottleLookup.find(what);
+    openAddModalWithResult(result);
+  } catch (e) {
+    showToast(e.message, 'error');
+  } finally {
+    _showLookupLoading('');
   }
 }
 
-// ── Tech sheet upload ──────────────────────────────────────────────────────────
-async function handleTechSheetFile(input) {
-  if (!input.files || !input.files[0]) return;
-  const loadingEl = document.getElementById('scan-loading');
-  document.getElementById('scan-loading-text').textContent = 'Reading tech sheet…';
-  loadingEl.style.display = 'flex';
-  const fd = new FormData();
-  fd.append('file', input.files[0]);
+function lookupFromFile(input, kind) {
+  const file = input.files && input.files[0];
   input.value = '';
+  if (file) _runLookup({file, kind}, kind ? 'Reading it…' : 'Reading the bottle…');
+}
+
+function lookupByName(name) {
+  if (name.trim()) _runLookup({name: name.trim()}, 'Looking it up…');
+}
+
+async function lookupMore() {
+  // Whatever Ian has typed since counts as confirmed.
+  _showLookupLoading('Searching the web. This can take up to a minute…');
   try {
-    const res = await fetch('/inventory/tech-sheet', {method: 'POST', body: fd});
-    const result = await res.json();
-    loadingEl.style.display = 'none';
-    if (result.success && result.data) {
-      openAddModalWithData(result.data);
-    } else {
-      showToast(result.error || 'Could not read tech sheet — fill in manually', 'error');
-      openAddModal();
+    const form = document.getElementById('add-modal').querySelector('.modal-form');
+    for (const f of BottleLookup.FIELDS) {
+      const value = form.elements[f].value.trim();
+      if (value !== (_lookup.fields[f] || '')) {
+        _lookup.fields[f] = value;
+        if (value) _lookup.sources[f] = 'label'; else delete _lookup.sources[f];
+      }
     }
-  } catch(e) {
-    loadingEl.style.display = 'none';
-    showToast('Tech sheet read failed — check your connection', 'error');
-    openAddModal();
+    const use = form.elements.Use.value;
+    const result = await BottleLookup.more(_lookup);
+    for (const k of ['nose', 'palate', 'finish']) result[k] = _lookup[k];
+    result.searched = true;
+    openAddModalWithResult(result);
+    form.elements.Use.value = use;
+  } catch (e) {
+    showToast(e.message, 'error');
+  } finally {
+    _showLookupLoading('');
   }
 }
 
-function openAddModalWithData(d) {
+function _markField(input, source, why) {
+  const group = input.closest('.form-group');
+  const old = group.querySelector('.field-guess');
+  if (old) old.remove();
+  group.classList.toggle('is-guess', source === 'inferred');
+  if (source !== 'inferred' && source !== 'looked_up') return;
+  const tag = document.createElement('p');
+  tag.className = 'field-guess';
+  tag.textContent = source === 'inferred' ? 'Check this: ' + (why || 'not on the label')
+                                          : why ? why[0].toUpperCase() + why.slice(1) : 'Found online';
+  input.after(tag);
+  input.addEventListener('input', () => { tag.remove(); group.classList.remove('is-guess'); }, {once: true});
+}
+
+function openAddModalWithResult(r) {
   openAddModal();
   _openAddForm();
-  const m = document.getElementById('add-modal');
-  m.querySelector('[name="Name"]').value     = d.Name     || '';
-  m.querySelector('[name="Category"]').value = d.Category || '';
-  m.querySelector('[name="Style"]').value    = d.Style    || '';
-  m.querySelector('[name="Country"]').value  = d.Country  || '';
-  m.querySelector('[name="Region"]').value   = d.Region   || '';
-  m.querySelector('[name="Age"]').value      = d.Age      || '';
-  m.querySelector('[name="ABV"]').value      = d.ABV      || '';
-  m.querySelector('[name="Producer"]').value = d.Producer || '';
-  const useSelect = m.querySelector('[name="Use"]');
-  if (d.Use) {
-    for (let i = 0; i < useSelect.options.length; i++) {
-      if (useSelect.options[i].value === d.Use) { useSelect.selectedIndex = i; break; }
-    }
-  }
-  // Stash rich production data (from tech sheets) to save on submit
-  const sd = d.spirit_details || {};
-  const hasSd = sd && Object.keys(sd).length > 0;
-  const hasNotes = d.nose || d.palate || d.finish || (d.flavor_tags && d.flavor_tags.length);
-  if (hasSd || hasNotes) {
-    _addModalExtra = {
-      spirit_details: sd,
-      nose:   d.nose   || '',
-      palate: d.palate || '',
-      finish: d.finish || '',
-      flavor_tags: d.flavor_tags || [],
-    };
-  } else {
-    _addModalExtra = null;
+  _lookup = r;
+  const form = document.getElementById('add-modal').querySelector('.modal-form');
+  for (const f of BottleLookup.FIELDS) {
+    form.elements[f].value = r.fields[f] || '';
+    _markField(form.elements[f], r.fields[f] ? r.sources[f] : '', r.why[f]);
   }
 
-  const hint = document.getElementById('add-distillery-hint');
-  const hintParts = [];
-  if (d.distillery_name) {
-    const lower = d.distillery_name.toLowerCase();
-    const match = ALL_DISTILLERIES.find(x =>
-      x.name.toLowerCase().includes(lower) || lower.includes(x.name.toLowerCase())
-    );
-    if (match) {
-      hintParts.push(`Distillery detected: ${match.name}, ${match.region}, ${match.country} — link it in the edit drawer after adding.`);
-    } else {
-      hintParts.push(`Distillery detected: "${d.distillery_name}" — you can add and link it in the edit drawer after adding.`);
+  const sd = r.spirit_details || {};
+  _addModalExtra = {spirit_details: sd, barcode: r.barcode, nose: r.nose, palate: r.palate, finish: r.finish};
+  if (r.distillery) {
+    const known = r.distillery.id && ALL_DISTILLERIES.find(d => d.id === r.distillery.id);
+    if (known) _addAddModalDistChip(known); else _addNewDistilleryChip(r.distillery);
+  }
+
+  const note = document.getElementById('lookup-note');
+  note.replaceChildren();
+  note.style.display = '';
+  const say = (text, cls) => {
+    const p = document.createElement('p');
+    if (cls) p.className = cls;
+    p.textContent = text;
+    note.append(p);
+    return p;
+  };
+  const shelfButton = name => {
+    const i = BOTTLES.findIndex(b => b.Name === name);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-ghost btn-sm';
+    b.textContent = name;
+    b.onclick = () => { closeAddModal(); if (i >= 0) openDrawer(i); };
+    return b;
+  };
+  const names = (r.match && r.match.on_shelf) ? [r.match.name] : r.similar.filter(n => BOTTLES.some(b => b.Name === n));
+  if (r.match && r.match.on_shelf) {
+    say('This one is already on your shelf. Tap to open it, or change the name below to add a different release.');
+  } else if (!r.fields.Name) {
+    say(r.barcode ? 'No database knows this barcode. Photograph the front label instead, and Lloid will remember the barcode.'
+                  : 'Lloid could not tell what this is. Try the front label in better light, or fill it in below.');
+  } else if (r.status === 'not_found') {
+    say('Lloid does not know this one. It kept what it could read.');
+  } else {
+    const guesses = BottleLookup.FIELDS.filter(f => r.fields[f] && r.sources[f] === 'inferred');
+    say(guesses.length ? 'Fields marked "Check this" were not on the label.' : 'Everything filled in here was read or looked up.');
+  }
+  if (names.length) {
+    if (!r.match) say('Similar bottles you already have:');
+    const row = document.createElement('div');
+    row.className = 'lookup-similar';
+    row.append(...names.map(shelfButton));
+    note.append(row);
+  }
+  const bits = [['still_type', 'still type'], ['fermentation_materials', 'fermentation'], ['agave_species', 'agave'],
+    ['mash_bill', 'mash bill'], ['barrel_type', 'barrel']].filter(([k]) => sd[k] && sd[k].length).map(([, l]) => l);
+  if (bits.length) {
+    say('Also saved with the bottle: ' + bits.join(', ') + '.' +
+        (r.details_source === 'inferred' ? ' These are from general knowledge, so check them in the bottle’s details.' : ''));
+  }
+  if (r.links && r.links.length) {
+    const p = say('Pages found: ');
+    r.links.slice(0, 3).forEach((l, i) => {
+      const a = document.createElement('a');
+      a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = new URL(l.url).hostname.replace(/^www\./, '');
+      p.append(i ? ', ' : '', a);
+    });
+  }
+  if (!(r.match && r.match.on_shelf)) {
+    const row = document.createElement('div');
+    row.className = 'lookup-actions';
+    const button = (text, fn) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn btn-ghost btn-sm'; b.textContent = text; b.onclick = fn;
+      row.append(b);
+    };
+    if (r.barcode && !r.fields.Name) {
+      button('Photograph the front', () => { BottleLookup.keepBarcode(r.barcode); document.getElementById('scan-file-input').click(); });
     }
+    if (r.fields.Name && !r.searched) button('Search the web for the rest', lookupMore);
+    if (row.children.length) note.append(row);
   }
-  const detailBits = [];
-  if (sd.still_type && sd.still_type.length)             detailBits.push('still type');
-  if (sd.fermentation_materials && sd.fermentation_materials.length) detailBits.push('fermentation');
-  if (sd.agave_species && sd.agave_species.length)       detailBits.push('agave species');
-  if (sd.mash_bill && sd.mash_bill.length)               detailBits.push('mash bill');
-  if (sd.barrel_type || sd.barrel_fill || sd.barrel_duration || sd.barrel_climate) detailBits.push('barrel info');
-  if (detailBits.length || hasNotes) {
-    const noteBit = hasNotes ? (detailBits.length ? ' and tasting notes' : 'tasting notes') : '';
-    hintParts.push(`Captured ${detailBits.join(', ')}${noteBit} — saved with the bottle.`);
-  }
-  if (hintParts.length) {
-    hint.textContent = hintParts.join(' ');
-    hint.style.display = '';
-  }
+}
+
+// A distillery Lloid has no entry for yet. It is created when the bottle is added.
+function _addNewDistilleryChip(d) {
+  _newDistillery = {name: d.name, region: [d.city, d.region].filter(Boolean).join(', '), country: d.country};
+  const chip = document.createElement('div');
+  chip.className = 'distillery-edit-chip';
+  const span = document.createElement('span');
+  span.textContent = [d.name, _newDistillery.region, d.country].filter(Boolean).join(', ') + ' (new)';
+  const rm = document.createElement('button');
+  rm.type = 'button'; rm.className = 'distillery-chip-remove'; rm.textContent = '×';
+  rm.setAttribute('aria-label', 'Remove');
+  rm.onclick = () => { chip.remove(); _newDistillery = null; };
+  chip.append(span, rm);
+  document.getElementById('add-distillery-chips').append(chip);
 }
 </script>
 {% endblock %}

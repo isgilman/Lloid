@@ -1,36 +1,11 @@
 """Run with: python -m pytest tests   (works on a temporary copy of the data)."""
 import csv
-import importlib
 import json
-import shutil
-import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).parent.parent
-
-
-@pytest.fixture(scope='module')
-def lloid(tmp_path_factory):
-    tmp = tmp_path_factory.mktemp('lloid')
-    for name in ('app.py', 'db.py', 'flavors.py', 'matching.py'):
-        shutil.copy(ROOT / name, tmp)
-    for name in ('templates', 'static'):
-        shutil.copytree(ROOT / name, tmp / name, ignore=shutil.ignore_patterns('books'))
-    (tmp / 'Data').mkdir()
-    for name in ('bar_inventory.csv', 'cocktails.json', 'distilleries.json', 'pantry.json'):
-        shutil.copy(ROOT / 'Data' / name, tmp / 'Data')
-    sys.path.insert(0, str(tmp))
-    app = importlib.import_module('app')
-    assert Path(app.__file__).parent == tmp   # never touch the real data
-    yield app
-    sys.path.remove(str(tmp))
-
-
-@pytest.fixture
-def client(lloid):
-    return lloid.app.test_client()
 
 
 def names(lloid):

@@ -16,6 +16,7 @@ import urllib.request
 from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
+import bottle_lookup
 import db as _db
 import flavors
 import matching
@@ -54,8 +55,10 @@ COCKTAILS_FILE = DATA_DIR / 'cocktails.json'
 PANTRY_FILE    = DATA_DIR / 'pantry.json'
 DISTILLERIES_FILE = DATA_DIR / 'distilleries.json'
 
-# Claude model used by Ask Lloid, recipe import, and label / tech-sheet scanning.
+# Claude model used by Ask Lloid and recipe import.
 CLAUDE_MODEL = os.environ.get('LLOID_MODEL', 'claude-sonnet-4-6')
+# Identifying a bottle leans on what the model knows about spirits, so it gets a stronger one.
+LOOKUP_MODEL = os.environ.get('LLOID_LOOKUP_MODEL') or os.environ.get('LLOID_MODEL', 'claude-opus-5-6')
 
 # Serialises read-modify-write cycles on the CSV/JSON data files. Flask runs
 # threaded, so two phones saving at once could otherwise drop one change.
@@ -1422,6 +1425,12 @@ def inventory_add():
         except (ValueError, TypeError):
             extra = {}
         spirit_details = extra.get('spirit_details') or {}
+        new_dist = extra.get('new_distillery') or {}
+        if new_dist.get('name'):
+            dist_ids.append(_create_distillery(new_dist)['id'])
+        barcode = bottle_lookup.tidy_barcode(extra.get('barcode'))
+        if barcode:
+            _db.remember_barcode(barcode, new['Name'], new)
         if dist_ids:
             spirit_details['distilleries'] = dist_ids
         note_kwargs = {}
@@ -1439,148 +1448,221 @@ def inventory_add():
     return redirect(url_for('inventory'))
 
 
-@app.route('/inventory/scan', methods=['POST'])
-def inventory_scan():
-    if 'image' not in request.files:
-        return jsonify({'error': 'no image'}), 400
-    img_file = request.files['image']
-    img_bytes = img_file.read()
-    if not img_bytes:
-        return jsonify({'error': 'empty file'}), 400
-    media_type = img_file.content_type or 'image/jpeg'
-    img_b64 = base64.b64encode(img_bytes).decode('utf-8')
+# ── Routes: bottle lookup ─────────────────────────────────────────────────────
+# The matching and gap filling live in bottle_lookup.py; the browser side is
+# static/bottle-lookup.js. These routes only report what a bottle is. Saving is up
+# to the page that asked.
+
+_IMAGE_TYPES = {'image/jpeg', 'image/png', 'image/webp', 'image/gif'}
+
+
+def known_bottle_names():
+    """Every bottle Lloid has, on the shelf or not. A lookup never creates a duplicate of these."""
+    return [b['Name'] for b in load_inventory()]
+
+
+def _shelf_vocabulary(shelf):
+    """The categories and styles already in use, so new bottles land in the same filters."""
+    cats   = Counter(b['Category'] for b in shelf if b.get('Category'))
+    styles = Counter(b['Style'] for b in shelf if b.get('Style'))
+    return [c for c, _ in cats.most_common()], [s for s, _ in styles.most_common(60)]
+
+
+def _ask_about_bottle(content, effort='low', tools=None, schema=bottle_lookup.SCHEMA):
+    """One structured question to Claude. Returns (reply dict, links it found)."""
+    client   = claude_client().with_options(timeout=90, max_retries=1)
+    messages = [{'role': 'user', 'content': content}]
+    # extra_body, because the SDK installed on the Mac may predate these options.
+    extra    = {'output_config': {'effort': effort, 'format': {'type': 'json_schema', 'schema': schema}}}
+    kwargs   = {'model': LOOKUP_MODEL, 'max_tokens': 8000, 'messages': messages}
+    if tools:
+        kwargs['tools'] = tools
+    links = []
+    for _ in range(4):
+        try:
+            msg = client.messages.create(**kwargs, extra_body=extra)
+        except anthropic.BadRequestError:
+            if 'output_config' not in extra:
+                raise
+            app.logger.warning('Bottle lookup: %s refused the structured request, retrying plain', LOOKUP_MODEL)
+            extra.pop('output_config')      # an older model set through LLOID_MODEL
+            continue
+        for block in msg.content:
+            found = getattr(block, 'content', None)
+            if block.type == 'web_search_tool_result' and isinstance(found, list):
+                # An older SDK hands these over as plain dicts.
+                pages = [r if isinstance(r, dict) else r.to_dict() for r in found]
+                links += [{'url': r['url'], 'title': r.get('title') or ''} for r in pages
+                          if str(r.get('url')).startswith('https://')]
+        if msg.stop_reason != 'pause_turn':
+            break
+        messages.append({'role': 'assistant', 'content': msg.content})
+        container = getattr(msg, 'container', None)
+        if container:
+            extra['container'] = container.id
+    if msg.stop_reason != 'end_turn':
+        raise ValueError(f'lookup stopped early: {msg.stop_reason}')
+    # With web search the JSON is the last text block; earlier ones are commentary.
+    texts = [b.text for b in msg.content if b.type == 'text' and b.text.strip()]
     try:
-        client = claude_client()
-    except ValueError as e:
-        return jsonify({'error': str(e)}), 503
-    msg = client.messages.create(
-        model=CLAUDE_MODEL,
-        max_tokens=600,
-        messages=[{
-            'role': 'user',
-            'content': [
-                {'type': 'image', 'source': {'type': 'base64', 'media_type': media_type, 'data': img_b64}},
-                {'type': 'text', 'text': (
-                    'You are a spirits expert cataloging a bottle for a home bar inventory.\n\n'
-                    'Examine the bottle label and return ONLY a JSON object with these fields '
-                    '(empty string if not visible):\n'
-                    '{\n'
-                    '  "Name": "Full product name as on the label",\n'
-                    '  "Category": "Primary category — choose the closest from: Rum, Whiskey, Gin, '
-                    'Vodka, Tequila, Agave Spirit, Brandy, Cognac, Calvados, Amaro / Aperitif, '
-                    'Herbal / Spice Liqueur, Fruit Liqueur, Fortified Wine, Aromatized Wine, '
-                    'Eau de Vie, Aquavit, Other",\n'
-                    '  "Style": "Specific sub-style (e.g. Straight Bourbon, Rhum Agricole Blanc, '
-                    'Blanco Tequila, Aged Rum, Single Malt Scotch, Mezcal)",\n'
-                    '  "Country": "Country of origin",\n'
-                    '  "Region": "State, province, or sub-region (e.g. Kentucky, Oaxaca, Speyside, Martinique)",\n'
-                    '  "Age": "Age statement — use the number shown (e.g. \\"12 Year\\"), '
-                    '\'NAS\' for aged with no age statement, \'Unaged\' for new-make, '
-                    'or empty string if truly unknown",\n'
-                    '  "ABV": "Alcohol percentage including % sign (e.g. \'43%\', \'57.2%\')",\n'
-                    '  "Producer": "Producer or bottler shown on label",\n'
-                    '  "distillery_name": "Name of the distillery where it was made (may differ from '
-                    'producer for independent bottlings; empty if same as producer or unknown)",\n'
-                    '  "Use": "Cocktail"\n'
-                    '}\n\n'
-                    'Return only the JSON object with no markdown, no explanation.'
-                )}
-            ]
-        }]
-    )
-    text = response_text(msg)
-    m = re.search(r'```(?:json)?\s*([\s\S]*?)\s*```', text)
-    if m:
-        text = m.group(1)
-    try:
-        data = json.loads(text)
-        return jsonify({'success': True, 'data': data})
-    except json.JSONDecodeError:
-        return jsonify({'error': 'Could not parse label', 'raw': text}), 500
+        return bottle_lookup.parse_reply(texts[-1] if texts else ''), links
+    except ValueError:
+        return bottle_lookup.parse_reply(''.join(texts)), links
 
 
-TECH_SHEET_PROMPT = (
-    'You are a spirits expert cataloging a bottle for a home bar inventory from its '
-    'producer tech sheet / spec sheet. Tech sheets list detailed production information.\n\n'
-    'Extract everything available and return ONLY a JSON object with this exact shape '
-    '(use empty string / empty array / omit a key when the info is not present):\n'
-    '{\n'
-    '  "Name": "Full product name",\n'
-    '  "Category": "Closest of: Rum, Whiskey, Gin, Vodka, Tequila, Agave Spirit, Brandy, '
-    'Cognac, Calvados, Amaro / Aperitif, Herbal / Spice Liqueur, Fruit Liqueur, Fortified Wine, '
-    'Aromatized Wine, Eau de Vie, Aquavit, Other (use \'Agave Spirit\' for tequila, mezcal, '
-    'sotol, raicilla, bacanora)",\n'
-    '  "Style": "Specific sub-style (e.g. Straight Bourbon, Rhum Agricole Blanc, Mezcal Joven, Aged Rum)",\n'
-    '  "Country": "Country of origin",\n'
-    '  "Region": "State, province, or sub-region",\n'
-    '  "Age": "Age statement — number shown, \'NAS\' for aged no-statement, \'Unaged\' for new-make, else empty",\n'
-    '  "ABV": "Alcohol percentage including % sign",\n'
-    '  "Producer": "Producer or bottler",\n'
-    '  "distillery_name": "Distillery where it was made if stated (may differ from producer), else empty",\n'
-    '  "Use": "Cocktail",\n'
-    '  "spirit_details": {\n'
-    '    "still_type": ["pot" and/or "column" (lowercase); other still descriptors lowercase-hyphenated],\n'
-    '    "fermentation_materials": ["for rum — any of: molasses, cane-juice, cane-syrup, turbinado, '
-    'piloncillo, dunder, muck; other materials lowercase-hyphenated e.g. cane-vinegar"],\n'
-    '    "agave_species": ["for agave spirits — lowercase-hyphenated species e.g. espadin, blue-weber, '
-    'tobala, tepeztate, arroqueno, madrecuixe, cuishe, tobaziche, jabali, mexicano, cenizo, salmiana"],\n'
-    '    "mash_bill": [{"grain": "corn", "pct": 75}, ...] (for whiskey; pct numeric or null),\n'
-    '    "barrel_type": "e.g. Ex-Bourbon, New American Oak, French Oak",\n'
-    '    "barrel_fill": "one of: First Fill, Second Fill, Third Fill, Refill, New Oak",\n'
-    '    "barrel_duration": "e.g. 18 months, 5 years",\n'
-    '    "barrel_climate": "temperate or tropical",\n'
-    '    "notes": "any other notable production detail (water source, yeast, distillation strength, etc.)"\n'
-    '  },\n'
-    '  "nose": "aroma description if the sheet lists tasting notes, else empty",\n'
-    '  "palate": "palate description if present, else empty",\n'
-    '  "finish": "finish description if present, else empty"\n'
-    '}\n\n'
-    'Only include spirit_details keys that apply to this spirit type and are actually stated. '
-    'Return only the JSON object with no markdown and no explanation.'
-)
+def _lookup_errors(fn):
+    """Turn anything that can go wrong while asking Claude into a sentence for the page."""
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except anthropic.RateLimitError:
+            error, code = 'Lloid is over its Claude limit for the moment. Try again in a minute.', 503
+        except anthropic.APIStatusError as e:
+            app.logger.warning('Bottle lookup failed: %s', e)
+            error, code = f'Claude turned the request down (error {e.status_code}).', 502
+        except anthropic.APIConnectionError:
+            error, code = 'Lloid could not reach Claude. Check the internet connection.', 502
+        except ValueError as e:
+            app.logger.warning('Bottle lookup failed: %s', e)
+            error = str(e) if 'API_KEY' in str(e) else 'Lloid could not make sense of that one.'
+            code = 503 if 'API_KEY' in str(e) else 502
+        return jsonify({'success': False, 'error': error}), code
+    return wrapper
 
 
-@app.route('/inventory/tech-sheet', methods=['POST'])
-def inventory_tech_sheet():
-    if 'file' not in request.files:
-        return jsonify({'error': 'no file'}), 400
-    f = request.files['file']
-    file_bytes = f.read()
-    if not file_bytes:
-        return jsonify({'error': 'empty file'}), 400
-    media_type = f.content_type or 'application/octet-stream'
-    b64 = base64.b64encode(file_bytes).decode('utf-8')
-
-    if media_type == 'application/pdf' or (f.filename or '').lower().endswith('.pdf'):
-        source_block = {'type': 'document',
-                        'source': {'type': 'base64', 'media_type': 'application/pdf', 'data': b64}}
+def _file_block(upload):
+    """A Claude content block for an uploaded photo or PDF, or None when it is neither."""
+    data = upload.read()
+    if not data:
+        return None
+    kind = (upload.content_type or '').split(';')[0].lower()
+    if kind == 'application/pdf' or (upload.filename or '').lower().endswith('.pdf'):
+        kind, block = 'application/pdf', 'document'
+    elif kind in _IMAGE_TYPES:
+        block = 'image'
     else:
-        if not media_type.startswith('image/'):
-            media_type = 'image/jpeg'
-        source_block = {'type': 'image',
-                        'source': {'type': 'base64', 'media_type': media_type, 'data': b64}}
+        return None
+    return {'type': block, 'source': {'type': 'base64', 'media_type': kind,
+                                      'data': base64.b64encode(data).decode('ascii')}}
 
-    try:
-        client = claude_client()
-    except ValueError as e:
-        return jsonify({'error': str(e)}), 503
-    msg = client.messages.create(
-        model=CLAUDE_MODEL,
-        max_tokens=1200,
-        messages=[{
-            'role': 'user',
-            'content': [source_block, {'type': 'text', 'text': TECH_SHEET_PROMPT}],
-        }]
-    )
-    text = response_text(msg)
-    m = re.search(r'```(?:json)?\s*([\s\S]*?)\s*```', text)
-    if m:
-        text = m.group(1)
-    try:
-        data = json.loads(text)
-        return jsonify({'success': True, 'data': data})
-    except json.JSONDecodeError:
-        return jsonify({'error': 'Could not parse tech sheet', 'raw': text}), 500
+
+def _apply_reading(result, reading, known):
+    bottle_lookup.add_reading(result, reading)
+    if reading.get('shelf_match') in known:
+        result['match'] = {'name': reading['shelf_match']}
+    result['barcode'] = result['barcode'] or bottle_lookup.tidy_barcode(reading.get('barcode'))
+
+
+@app.route('/bottles/lookup', methods=['POST'])
+@_lookup_errors
+def bottle_find():
+    """Identify a bottle from any of: image (photo or PDF), barcode, name."""
+    shelf, known   = load_inventory(), known_bottle_names()
+    distilleries   = load_distilleries()
+    result         = bottle_lookup.blank_result()
+    result['barcode'] = bottle_lookup.tidy_barcode(request.form.get('barcode'))
+    name           = request.form.get('name', '').strip()[:200]
+    upload         = request.files.get('image')
+    hint           = ''
+
+    def done():
+        bottle_lookup.finish(result, distilleries, shelf, known)
+        return jsonify({'success': True, **result})
+
+    if result['barcode']:
+        seen = _db.get_barcode(result['barcode'])
+        if seen:
+            if seen['bottle_name'] in known:
+                result['match'] = {'name': seen['bottle_name']}
+            for field, value in {**seen['fields'], 'Name': seen['bottle_name']}.items():
+                if field in bottle_lookup.FIELDS:
+                    bottle_lookup.put(result, field, value, bottle_lookup.LOOKED_UP, 'scanned before')
+            return done()
+        hint = bottle_lookup.barcode_title(result['barcode'])
+
+    if name and not upload:
+        exact, _ = bottle_lookup.match_names(name, known)
+        if exact:
+            result['match'] = {'name': exact}
+            return done()
+
+    content = []
+    if upload:
+        block = _file_block(upload)
+        if not block:
+            return jsonify({'success': False, 'error': 'That file is not a photo or PDF Lloid can read.'}), 400
+        content.append(block)
+    elif not (name or hint):
+        if not request.form.get('barcode'):
+            return jsonify({'success': False, 'error': 'Send a photo, a barcode or a name.'}), 400
+        return done()          # a barcode nobody knows: the page asks for the front label
+
+    task = ('sheet' if request.form.get('kind') == 'sheet' else 'photo') if upload else 'name'
+    cats, styles = _shelf_vocabulary(shelf)
+    content.append({'type': 'text', 'text': bottle_lookup.build_prompt(
+        task, cats, styles, known, name if name and not upload else hint)})
+    reading, _ = _ask_about_bottle(
+        content, schema=bottle_lookup.SHEET_SCHEMA if task == 'sheet' else bottle_lookup.SCHEMA)
+    if not upload:
+        reading['from_label'] = []
+        # What Ian typed, or the database said, still names the bottle if Claude does not know it.
+        full = reading.get('Name') or name or hint
+        source = (bottle_lookup.LABEL if clean(full) == clean(name) else
+                  bottle_lookup.INFERRED if name else bottle_lookup.LOOKED_UP)
+        bottle_lookup.put(result, 'Name', full, source)
+    for part in ('nose', 'palate', 'finish'):
+        if reading.get(part):
+            result[part] = str(reading[part])
+    _apply_reading(result, reading, known)
+
+    # The number may only have been legible to Claude, not to the barcode reader.
+    if upload and result['barcode'] and not hint and not result['fields']['Name']:
+        seen = _db.get_barcode(result['barcode'])
+        title = seen['bottle_name'] if seen else bottle_lookup.barcode_title(result['barcode'])
+        if title:
+            bottle_lookup.put(result, 'Name', title, bottle_lookup.LOOKED_UP)
+            reading, _ = _ask_about_bottle([{'type': 'text', 'text': bottle_lookup.build_prompt(
+                'name', cats, styles, known, title)}])
+            reading['from_label'] = []
+            _apply_reading(result, reading, known)
+    return done()
+
+
+@app.route('/bottles/lookup/more', methods=['POST'])
+@_lookup_errors
+def bottle_find_more():
+    """Search the web for the blanks and guesses in an earlier result. What was read off
+    the label stays as it is."""
+    sent = request.get_json(silent=True) or {}
+    result = bottle_lookup.blank_result()
+    for field in bottle_lookup.FIELDS:
+        source = (sent.get('sources') or {}).get(field)
+        if source in bottle_lookup._RANK:
+            bottle_lookup.put(result, field, (sent.get('fields') or {}).get(field), source,
+                              str((sent.get('why') or {}).get(field) or '')[:120])
+    if not result['fields']['Name']:
+        return jsonify({'success': False, 'error': 'Lloid needs a name to search for.'}), 400
+    details = sent.get('spirit_details')
+    if isinstance(details, dict):
+        result['spirit_details'] = details
+        result['details_source'] = sent.get('details_source') if sent.get('details_source') in bottle_lookup._RANK else ''
+    if isinstance(sent.get('distillery'), dict) and sent['distillery'].get('name'):
+        d = sent['distillery']
+        result['distillery'] = {'id': d.get('id'), 'source': d.get('source'),
+                                **{k: str(d.get(k) or '')[:120] for k in ('name', 'city', 'region', 'country')}}
+    result['barcode'] = bottle_lookup.tidy_barcode(sent.get('barcode'))
+
+    shelf = load_inventory()
+    cats, styles = _shelf_vocabulary(shelf)
+    reading, links = _ask_about_bottle(
+        [{'type': 'text', 'text': bottle_lookup.build_more_prompt(result, cats, styles)}],
+        effort='medium', tools=[{'type': 'web_search_20260318', 'name': 'web_search', 'max_uses': 4}])
+    reading['from_label'] = []
+    bottle_lookup.add_reading(result, reading, bottle_lookup.LOOKED_UP)
+    result['links'] = links[:5]
+    bottle_lookup.finish(result, load_distilleries(), shelf, known_bottle_names())
+    return jsonify({'success': True, **result})
 
 
 @app.route('/inventory/update', methods=['POST'])
@@ -1603,6 +1685,7 @@ def inventory_update():
     if original_name != new_name:
         _db.rename_bottle_note(original_name, new_name)
         _db.rename_bottle_in_leagues(original_name, new_name)
+        _db.rename_barcodes(original_name, new_name)
     return jsonify({'success': True, 'bottle': bottles[idx], 'index': idx})
 
 
@@ -1671,15 +1754,14 @@ def api_distilleries_list():
     return jsonify(distilleries)
 
 
-@app.route('/api/distilleries', methods=['POST'])
-@with_file_lock
-def api_distilleries_create():
-    data = request.get_json(force=True) or {}
+def _create_distillery(data):
+    """Add a distillery and return it. One already on file under the same name is reused."""
     name = data.get('name', '').strip()
-    if not name:
-        return jsonify({'error': 'name required'}), 400
     distilleries = load_distilleries()
-    base_id = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+    for d in distilleries:
+        if clean(d['name']) == clean(name):
+            return d
+    base_id = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-') or 'distillery'
     new_id  = base_id
     existing_ids = {d['id'] for d in distilleries}
     suffix = 1
@@ -1691,7 +1773,16 @@ def api_distilleries_create():
               'country': data.get('country', '').strip()}
     distilleries.append(new_d)
     save_distilleries(distilleries)
-    return jsonify(new_d), 201
+    return new_d
+
+
+@app.route('/api/distilleries', methods=['POST'])
+@with_file_lock
+def api_distilleries_create():
+    data = request.get_json(force=True) or {}
+    if not data.get('name', '').strip():
+        return jsonify({'error': 'name required'}), 400
+    return jsonify(_create_distillery(data)), 201
 
 
 @app.route('/api/distilleries/<dist_id>', methods=['PATCH'])
@@ -2896,6 +2987,8 @@ def api_bottles_merge():
         spirit_details=final_details,
     )
     _db.merge_bottle_in_leagues(keep_name, remove_name, final_name)
+    for old in (keep_name, remove_name):
+        _db.rename_barcodes(old, final_name)
 
     return jsonify({'success': True, 'final_name': final_name})
 
