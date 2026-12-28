@@ -4,12 +4,16 @@ import json
 import uuid
 import re
 import random
+import shutil
 import functools
 import unicodedata
 import base64
+import gzip
+import tempfile
+import threading
 import urllib.request
 from collections import Counter
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 import db as _db
 from flask import (Flask, render_template, request, jsonify, redirect,
@@ -31,6 +35,13 @@ INVENTORY_FILE = DATA_DIR / 'bar_inventory.csv'
 COCKTAILS_FILE = DATA_DIR / 'cocktails.json'
 PANTRY_FILE    = DATA_DIR / 'pantry.json'
 DISTILLERIES_FILE = DATA_DIR / 'distilleries.json'
+
+# Claude model used by Ask Lloid, recipe import, and label / tech-sheet scanning.
+CLAUDE_MODEL = os.environ.get('LLOID_MODEL', 'claude-sonnet-4-6')
+
+# Serialises read-modify-write cycles on the CSV/JSON data files. Flask runs
+# threaded, so two phones saving at once could otherwise drop one change.
+_file_lock = threading.RLock()
 
 INVENTORY_FIELDS = ['Name', 'Category', 'Style', 'Country', 'Region', 'Age', 'ABV', 'Producer', 'Use']
 
@@ -89,21 +100,24 @@ CATEGORY_MAP = {
     'rye whiskey': ['straight rye', 'fat-washed rye'],
     'rye': ['straight rye', 'fat-washed rye'],
     'bourbon': ['straight bourbon'],
-    'whiskey': ['straight rye', 'straight bourbon', 'japanese lended', 'irish blended', 'fat-washed rye'],
+    'whiskey': ['straight rye', 'straight bourbon', 'japanese blended', 'irish blended', 'fat-washed rye'],
     'scotch': ['scotch', 'blended scotch', 'single malt scotch'],
     'irish whiskey': ['irish blended'],
-    'japanese whisky': ['japanese lended'],
+    'japanese whisky': ['japanese blended'],
+    'japanese whiskey': ['japanese blended'],
     'mezcal': ['mezcal'],
     'tequila': ['blanco tequila'],
     'blanco tequila': ['blanco tequila'],
     'reposado tequila': ['reposado tequila'],
     'sotol': ['sotol'],
     'gin': ['gin'],
+    'sloe gin': ['sloe gin'],
     'vodka': ['vodka'],
     'cognac': ['cognac'],
     'calvados': ['calvados'],
     'pisco': ['pisco'],
     'apple brandy': ['apple brandy', 'calvados'],
+    'pear brandy': ['pear brandy', 'poire williams'],
     'brandy': ['cognac', 'calvados', 'apple brandy', 'pisco'],
     'aquavit': ['aquavit'],
     'soju': ['soju'],
@@ -138,9 +152,11 @@ CATEGORY_MAP = {
     'sparkling wine': ['sparkling wine', 'brut champagne', 'champagne'],
     'maraschino': ['maraschino'],
     'maraschino liqueur': ['maraschino'],
-    'yellow chartreuse': ['herbal liqueur'],
-    'green chartreuse': ['herbal liqueur'],
-    'chartreuse': ['herbal liqueur', 'herbal elixir'],
+    # Named products match by bottle name only. They share the style "Herbal
+    # Liqueur", so mapping to the style made Bénédictine satisfy Green Chartreuse.
+    'yellow chartreuse': ['yellow chartreuse'],
+    'green chartreuse': ['green chartreuse'],
+    'chartreuse': ['chartreuse'],
     'elderflower liqueur': ['elderflower liqueur'],
     'st-germain': ['elderflower liqueur'],
     'orange liqueur': ['orange liqueur'],
@@ -151,8 +167,9 @@ CATEGORY_MAP = {
     'allspice dram': ['allspice dram'],
     'suze': ['gentian aperitif'],
     'gentian': ['gentian aperitif', 'gentian amaro'],
-    'benedictine': ['herbal liqueur'],
-    'génépi': ['génépi'],
+    'benedictine': ['benedictine'],
+    'génépi': ['génépi', 'genepy'],
+    'génépy': ['génépi', 'genepy'],
     'crème de cassis': ['crème de cassis'],
     'crème de cacao': ['cacao liqueur'],
     'white crème de cacao': ['cacao liqueur'],
@@ -186,6 +203,50 @@ GEO_MODIFIERS = {
 }
 
 
+@app.template_filter('amount')
+def format_amount(value):
+    """Show measures the way a jigger is marked: 0.75 → ¾, 1 1/2 → 1½."""
+    text = str(value or '').strip()
+    n = None if re.search(r'[–—-]', text) else _parse_amount(text)
+    if not n:
+        return text
+    whole, frac = int(n), n - int(n)
+    for sym, val in _UNICODE_FRACTIONS.items():
+        if abs(frac - val) < 0.005:
+            return f'{whole or ""}{sym}'
+    return str(whole) if frac < 0.005 else text
+
+
+@app.url_defaults
+def _version_static(endpoint, values):
+    """Add ?v=<mtime> to static URLs so phones pick up new CSS/JS straight away."""
+    if endpoint == 'static' and values.get('filename', '').endswith(('.css', '.js')):
+        path = BASE_DIR / 'static' / values['filename']
+        if path.exists():
+            values['v'] = int(path.stat().st_mtime)
+
+
+@app.after_request
+def _compress(response):
+    """Gzip pages, CSS and JS. The cocktail and shelf pages are ~1 MB uncompressed,
+    which is slow over Tailscale or weak Wi-Fi. Streams (Ask Lloid) are left alone."""
+    if (response.status_code != 200 or response.is_streamed and not response.direct_passthrough
+            or 'gzip' not in request.headers.get('Accept-Encoding', '')
+            or response.headers.get('Content-Encoding')
+            or response.mimetype not in ('text/html', 'text/css', 'text/javascript',
+                                         'application/javascript', 'application/json')):
+        return response
+    response.direct_passthrough = False
+    body = response.get_data()
+    if len(body) > 1024:
+        response.set_data(gzip.compress(body, 5))
+        response.headers['Content-Encoding'] = 'gzip'
+        response.headers.add('Vary', 'Accept-Encoding')
+        if response.headers.get('ETag'):
+            response.headers['ETag'] = response.headers['ETag'].rstrip('"') + '-gz"'
+    return response
+
+
 def normalize(s):
     return s.lower().strip() if s else ''
 
@@ -217,6 +278,46 @@ def word_in(needle, haystack):
     if len(n_parts) == 1:
         return n_parts[0] in h.split()   # O(words), no regex
     return n in h                         # phrase containment on cleaned text
+
+
+# Words that mean "this is a spirit or liqueur", so a pantry staple that merely
+# appears in the name ("orange" in "Orange Liqueur") must not satisfy it.
+_ALCOHOL_WORDS = frozenset({
+    'liqueur', 'curacao', 'rum', 'rhum', 'gin', 'vodka', 'bourbon', 'rye', 'whiskey',
+    'whisky', 'scotch', 'tequila', 'mezcal', 'brandy', 'cognac', 'pisco', 'vermouth',
+    'sherry', 'port', 'amaro', 'aperol', 'campari', 'champagne', 'wine',
+})
+# Staples that are whole produce: they cover a cut of themselves ("Lemon Twist")
+# but not products named after them ("Orange Blossom Water", "Lime Cordial").
+_PRODUCE = frozenset({'orange', 'lemon', 'lime', 'cucumber', 'grapefruit', 'egg'})
+_PRODUCE_FORMS = frozenset({
+    'twist', 'wedge', 'wheel', 'slice', 'peel', 'coin', 'zest', 'half', 'white',
+    'yolk', 'ribbon', 'whole', 'fresh', 'long', 'small', 'large', 'thin', 'of',
+})
+# Plain water covers these, but not rose / coconut / tomato water.
+_WATER_WORDS = frozenset({'water', 'chilled', 'cold', 'hot', 'warm', 'boiling', 'filtered', 'still'})
+
+
+def _singular(word):
+    return word[:-1] if len(word) > 3 and word.endswith('s') and not word.endswith('ss') else word
+
+
+def pantry_staple_matches(staple, ing):
+    """True if a pantry staple covers an ingredient. Both must be clean()ed."""
+    if staple == ing:
+        return True
+    words = ing.split()
+    if 'infused' in words or 'washed' in words:
+        return False               # house preparation, never the plain staple
+    if (_ALCOHOL_WORDS & set(words)) - set(staple.split()) and 'bitters' not in words:
+        return False
+    base = _singular(staple)
+    if base in _PRODUCE:
+        singles = {_singular(w) for w in words}
+        return base in singles and singles - {base} <= _PRODUCE_FORMS
+    if staple == 'water':
+        return set(words) <= _WATER_WORDS
+    return word_in(staple, ing) or word_in(ing, staple)
 
 
 def make_availability_checker(inventory, pantry):
@@ -274,7 +375,7 @@ _STYLE_ABV = {
     'blended scotch': 0.43,
     'single malt scotch': 0.46,
     'irish blended': 0.40,
-    'japanese lended': 0.43,
+    'japanese blended': 0.43,
     'rum': 0.40,
     'rhum': 0.40,
     'rhum agricole blanc': 0.50,
@@ -528,6 +629,33 @@ def estimate_cocktail_abv(cocktail, inventory):
 
 # ── Data helpers ──────────────────────────────────────────────────────────────
 
+def _atomic_write(path, write_fn, **open_kwargs):
+    """Write via a temp file + rename so a kill mid-write can't truncate the data."""
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=f'.{path.name}.')
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8', **open_kwargs) as f:
+            write_fn(f)
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def _dump_json(path, data):
+    _atomic_write(path, lambda f: json.dump(data, f, indent=2, ensure_ascii=False))
+
+
+def with_file_lock(fn):
+    """Hold the data-file lock for a whole request (load → modify → save)."""
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        with _file_lock:
+            return fn(*args, **kwargs)
+    return wrapper
+
+
 def load_inventory():
     bottles = []
     if INVENTORY_FILE.exists():
@@ -539,11 +667,23 @@ def load_inventory():
 
 
 def save_inventory(bottles):
-    with open(INVENTORY_FILE, 'w', newline='', encoding='utf-8') as f:
+    def write(f):
         writer = csv.DictWriter(f, fieldnames=INVENTORY_FIELDS)
         writer.writeheader()
         for b in bottles:
             writer.writerow({k: b.get(k, '') for k in INVENTORY_FIELDS})
+    _atomic_write(INVENTORY_FILE, write, newline='')
+
+
+def find_bottle(bottles, name, index=None):
+    """Return the row index of a bottle, trusting its name over its position.
+
+    Row positions go stale as soon as another device adds or removes a bottle,
+    so an index is only used to choose between rows with the same name."""
+    matches = [i for i, b in enumerate(bottles) if b.get('Name') == name]
+    if index in matches:
+        return index
+    return matches[0] if matches else None
 
 
 def load_inventory_with_notes():
@@ -569,11 +709,6 @@ def load_cocktails():
     return []
 
 
-def save_cocktails(cocktails):
-    with open(COCKTAILS_FILE, 'w', encoding='utf-8') as f:
-        json.dump({'cocktails': cocktails}, f, indent=2, ensure_ascii=False)
-
-
 def load_distilleries() -> list:
     """Return all distilleries from distilleries.json, sorted by name."""
     if DISTILLERIES_FILE.exists():
@@ -585,8 +720,7 @@ def load_distilleries() -> list:
 def save_distilleries(distilleries: list):
     """Write the distillery list back to distilleries.json."""
     distilleries = sorted(distilleries, key=lambda d: d.get('name', '').lower())
-    with open(DISTILLERIES_FILE, 'w', encoding='utf-8') as f:
-        json.dump({'distilleries': distilleries}, f, ensure_ascii=False, indent=2)
+    _dump_json(DISTILLERIES_FILE, {'distilleries': distilleries})
 
 
 def load_pantry():
@@ -603,8 +737,7 @@ def load_pantry():
 
 
 def save_pantry(pantry):
-    with open(PANTRY_FILE, 'w', encoding='utf-8') as f:
-        json.dump(pantry, f, indent=2, ensure_ascii=False)
+    _dump_json(PANTRY_FILE, pantry)
 
 
 def slugify(name):
@@ -669,7 +802,7 @@ def check_ingredient_available(ing_name, inventory, pantry=None, is_premium=Fals
         pc = clean(p)
         if pc in std_oos:
             continue
-        if pc == ing or word_in(pc, ing) or word_in(ing, pc):
+        if pantry_staple_matches(pc, ing):
             return True, 'pantry'
 
     # House-made / infused preparations — never auto-match a generic bottle.
@@ -701,12 +834,13 @@ def check_ingredient_available(ing_name, inventory, pantry=None, is_premium=Fals
 
         # Generic beverage words excluded from overlap check — too common to be meaningful
         stop = {'the', 'a', 'an', 'of', 'de', 'du', 'and', 'no', 'n', 'le',
-                'liqueur', 'bitters', 'spirit', 'spirits', 'liquor'}
+                'liqueur', 'bitters', 'spirit', 'spirits', 'liquor', 'creme', 'water'}
 
         # Whether the ingredient specifies "aged" (e.g. "aged rum", "aged jamaican rum").
         # When True, Pass 2 and Pass 3 only match bottles whose Age field is non-empty
         # and not "Unaged" — so unaged bottles (Wray & Nephew, etc.) are excluded.
         _requires_aged = 'aged' in ing.split()
+        _requires_unaged = 'unaged' in ing.split()
 
         def _eligible(bottle):
             use = normalize(bottle.get('Use', ''))
@@ -717,9 +851,11 @@ def check_ingredient_available(ing_name, inventory, pantry=None, is_premium=Fals
 
         def _age_ok(bottle):
             """Return True if the bottle satisfies the aging requirement (if any)."""
+            age_val = (bottle.get('Age') or '').strip().lower()
+            if _requires_unaged:
+                return age_val in ('', 'unaged')
             if not _requires_aged:
                 return True
-            age_val = (bottle.get('Age') or '').strip().lower()
             return bool(age_val) and age_val != 'unaged'
 
         # Pass 1 — Direct name containment (highest priority).
@@ -761,8 +897,9 @@ def check_ingredient_available(ing_name, inventory, pantry=None, is_premium=Fals
             #    restrict to bottles from the right country.
             if cat_styles and _age_ok(bottle):
                 for sc in cat_styles:
-                    if (word_in(sc, bstyle) or word_in(sc, bcat)
-                            or word_in(sc, bname) or word_in(sc, borigin)):
+                    # Origin is deliberately not checked: "champagne" would match a
+                    # Cognac from Grande Champagne.
+                    if word_in(sc, bstyle) or word_in(sc, bcat) or word_in(sc, bname):
                         return True, bottle['Name']
 
             # Overlap — fallback ONLY for ingredients that have no CATEGORY_MAP entry.
@@ -875,7 +1012,7 @@ def inventory_summary_text(inventory):
     premium = []
     for b in inventory:
         use = normalize(b.get('Use', ''))
-        if use == 'neat only':
+        if use == 'neat only' or not b.get('in_stock', True):
             continue
         cat = b.get('Category', 'Other')
         if use == 'premium cocktail':
@@ -891,7 +1028,9 @@ def inventory_summary_text(inventory):
 
 
 def pantry_summary_text(pantry):
-    lines = ['PANTRY STAPLES (always available): ' + ', '.join(pantry.get('standard', []))]
+    out = {normalize(x) for x in pantry.get('standard_out_of_stock', [])}
+    staples = [x for x in pantry.get('standard', []) if normalize(x) not in out]
+    lines = ['PANTRY STAPLES IN STOCK: ' + ', '.join(staples)]
     in_stock = [s['name'] for s in pantry.get('specialty', []) if s.get('in_stock')]
     if in_stock:
         lines.append('HOUSE-MADE IN STOCK: ' + ', '.join(in_stock))
@@ -984,7 +1123,8 @@ def classify_cocktail_spirit(cocktail):
             continue
         name = normalize(ing.get('name', ''))
         for label, keywords, url_key in _SPIRIT_BUCKETS:
-            if any(kw in name for kw in keywords):
+            # Whole words only: "gin" must not match "ginger syrup".
+            if any(word_in(kw, name) for kw in keywords):
                 return label, url_key
     return 'Other', None
 
@@ -1186,10 +1326,15 @@ def _register_custom_spirit_options(spirit_details: dict):
 
 
 @app.route('/inventory/add', methods=['POST'])
+@with_file_lock
 def inventory_add():
     bottles = load_inventory()
     new = {f: request.form.get(f, '').strip() for f in INVENTORY_FIELDS}
-    if new.get('Name'):
+    if any(b.get('Name', '').lower() == new['Name'].lower() for b in bottles):
+        # Notes, stock and rankings are keyed by name, so a second bottle with the
+        # same name would silently share (and overwrite) the first one's.
+        flash(f"\"{new['Name']}\" is already on the shelf. Add a detail such as the vintage or batch to the name.", 'error')
+    elif new.get('Name'):
         _normalise_abv(new)
         bottles.append(new)
         save_inventory(bottles)
@@ -1230,9 +1375,12 @@ def inventory_scan():
         return jsonify({'error': 'empty file'}), 400
     media_type = img_file.content_type or 'image/jpeg'
     img_b64 = base64.b64encode(img_bytes).decode('utf-8')
-    client = anthropic.Anthropic()
+    try:
+        client = claude_client()
+    except ValueError as e:
+        return jsonify({'error': str(e)}), 503
     msg = client.messages.create(
-        model='claude-sonnet-4-6',
+        model=CLAUDE_MODEL,
         max_tokens=600,
         messages=[{
             'role': 'user',
@@ -1266,7 +1414,7 @@ def inventory_scan():
             ]
         }]
     )
-    text = msg.content[0].text.strip()
+    text = response_text(msg)
     m = re.search(r'```(?:json)?\s*([\s\S]*?)\s*```', text)
     if m:
         text = m.group(1)
@@ -1338,16 +1486,19 @@ def inventory_tech_sheet():
         source_block = {'type': 'image',
                         'source': {'type': 'base64', 'media_type': media_type, 'data': b64}}
 
-    client = anthropic.Anthropic()
+    try:
+        client = claude_client()
+    except ValueError as e:
+        return jsonify({'error': str(e)}), 503
     msg = client.messages.create(
-        model='claude-sonnet-4-6',
+        model=CLAUDE_MODEL,
         max_tokens=1200,
         messages=[{
             'role': 'user',
             'content': [source_block, {'type': 'text', 'text': TECH_SHEET_PROMPT}],
         }]
     )
-    text = msg.content[0].text.strip()
+    text = response_text(msg)
     m = re.search(r'```(?:json)?\s*([\s\S]*?)\s*```', text)
     if m:
         text = m.group(1)
@@ -1359,20 +1510,26 @@ def inventory_tech_sheet():
 
 
 @app.route('/inventory/update', methods=['POST'])
+@with_file_lock
 def inventory_update():
     bottles = load_inventory()
-    idx = int(request.form.get('index', -1))
-    if 0 <= idx < len(bottles):
-        original_name = bottles[idx].get('Name', '')
-        bottles[idx] = {f: request.form.get(f, '').strip() for f in INVENTORY_FIELDS}
-        _normalise_abv(bottles[idx])
-        new_name = bottles[idx].get('Name', '')
-        save_inventory(bottles)
-        if original_name and new_name and original_name != new_name:
-            _db.rename_bottle_note(original_name, new_name)
-            _db.rename_bottle_in_leagues(original_name, new_name)
-        return jsonify({'success': True, 'bottle': bottles[idx], 'index': idx})
-    return jsonify({'success': False}), 400
+    original_name = request.form.get('original_name', '')
+    idx = find_bottle(bottles, original_name, request.form.get('index', type=int))
+    if idx is None:
+        return jsonify({'success': False,
+                        'error': 'This bottle was changed on another device. Refresh and try again.'}), 409
+    new_name = request.form.get('Name', '').strip()
+    if not new_name:
+        return jsonify({'success': False, 'error': 'Name is required'}), 400
+    if any(i != idx and b.get('Name', '').lower() == new_name.lower() for i, b in enumerate(bottles)):
+        return jsonify({'success': False, 'error': f'"{new_name}" is already on the shelf.'}), 409
+    bottles[idx] = {f: request.form.get(f, '').strip() for f in INVENTORY_FIELDS}
+    _normalise_abv(bottles[idx])
+    save_inventory(bottles)
+    if original_name != new_name:
+        _db.rename_bottle_note(original_name, new_name)
+        _db.rename_bottle_in_leagues(original_name, new_name)
+    return jsonify({'success': True, 'bottle': bottles[idx], 'index': idx})
 
 
 @app.route('/inventory/toggle', methods=['POST'])
@@ -1410,11 +1567,14 @@ def inventory_note():
 
 
 @app.route('/inventory/delete', methods=['POST'])
+@with_file_lock
 def inventory_delete():
     bottles = load_inventory()
-    idx = int(request.form.get('index', -1))
-    if 0 <= idx < len(bottles):
-        name = bottles[idx].get('Name', '')
+    name = request.form.get('Name', '')
+    idx = find_bottle(bottles, name, request.form.get('index', type=int))
+    if idx is None:
+        flash('That bottle was not found. It may have been changed on another device.', 'error')
+    else:
         bottles.pop(idx)
         save_inventory(bottles)
         _db.delete_bottle_note(name)
@@ -1438,6 +1598,7 @@ def api_distilleries_list():
 
 
 @app.route('/api/distilleries', methods=['POST'])
+@with_file_lock
 def api_distilleries_create():
     data = request.get_json(force=True) or {}
     name = data.get('name', '').strip()
@@ -1460,6 +1621,7 @@ def api_distilleries_create():
 
 
 @app.route('/api/distilleries/<dist_id>', methods=['PATCH'])
+@with_file_lock
 def api_distillery_update(dist_id):
     data = request.get_json(force=True) or {}
     distilleries = load_distilleries()
@@ -1477,6 +1639,7 @@ def api_distillery_update(dist_id):
 
 
 @app.route('/api/distilleries/<dist_id>', methods=['DELETE'])
+@with_file_lock
 def api_distillery_delete(dist_id):
     all_notes = _db.get_all_bottle_notes()
     users = [name for name, note in all_notes.items()
@@ -1775,6 +1938,7 @@ def pantry():
 
 
 @app.route('/pantry/standard/add', methods=['POST'])
+@with_file_lock
 def pantry_standard_add():
     name = request.form.get('name', '').strip()
     if name:
@@ -1791,6 +1955,7 @@ def pantry_standard_add():
 
 
 @app.route('/pantry/standard/delete', methods=['POST'])
+@with_file_lock
 def pantry_standard_delete():
     name = request.form.get('name', '').strip()
     if name:
@@ -1801,6 +1966,7 @@ def pantry_standard_delete():
 
 
 @app.route('/pantry/standard/toggle', methods=['POST'])
+@with_file_lock
 def pantry_standard_toggle():
     name = request.form.get('name', '').strip()
     if not name:
@@ -1819,6 +1985,7 @@ def pantry_standard_toggle():
 
 
 @app.route('/pantry/specialty/add', methods=['POST'])
+@with_file_lock
 def pantry_specialty_add():
     name = request.form.get('name', '').strip()
     if name:
@@ -1840,6 +2007,7 @@ def pantry_specialty_add():
 
 
 @app.route('/pantry/specialty/update', methods=['POST'])
+@with_file_lock
 def pantry_specialty_update():
     item_id = request.form.get('id', '')
     p = load_pantry()
@@ -1856,6 +2024,7 @@ def pantry_specialty_update():
 
 
 @app.route('/pantry/specialty/toggle', methods=['POST'])
+@with_file_lock
 def pantry_specialty_toggle():
     item_id = request.form.get('id', '')
     p = load_pantry()
@@ -1870,6 +2039,7 @@ def pantry_specialty_toggle():
 
 
 @app.route('/pantry/specialty/delete', methods=['POST'])
+@with_file_lock
 def pantry_specialty_delete():
     item_id = request.form.get('id', '')
     p = load_pantry()
@@ -1908,9 +2078,11 @@ def cocktails():
     for c in all_cocktails:
         c['can_make'], c['missing'] = get_makeable_status(c, inventory, pantry, _checker=_check)
         c['feedback'] = all_feedback.get(c['id'], blank_fb)
+        c['spirit_key'] = classify_cocktail_spirit(c)[1] or 'other'
 
-    # Default display order is random; client-side sort button handles A→Z
-    random.shuffle(all_cocktails)
+    # Shuffled, but the same all day, so going back to the list doesn't reorder it.
+    # The client-side sort button handles A→Z.
+    random.Random(date.today().toordinal()).shuffle(all_cocktails)
 
     sources = sorted(set(c.get('source', '') for c in all_cocktails if c.get('source')))
 
@@ -2318,6 +2490,11 @@ def claude_client():
     return anthropic.Anthropic(api_key=key)
 
 
+def response_text(msg):
+    """Text of a Claude response, skipping any non-text blocks."""
+    return ''.join(b.text for b in msg.content if b.type == 'text').strip()
+
+
 def stream_claude(system, messages, max_tokens=2048):
     def generate():
         try:
@@ -2327,9 +2504,12 @@ def stream_claude(system, messages, max_tokens=2048):
             cached_system = [{"type": "text", "text": system,
                               "cache_control": {"type": "ephemeral"}}]
             # Cap conversation history to prevent runaway token growth.
+            # The API requires the first message to be from the user.
             trimmed = messages[-10:]
+            while trimmed and trimmed[0].get('role') != 'user':
+                trimmed = trimmed[1:]
             with client.messages.stream(
-                model='claude-sonnet-4-6',
+                model=CLAUDE_MODEL,
                 max_tokens=max_tokens,
                 system=cached_system,
                 messages=trimmed,
@@ -2410,12 +2590,12 @@ def import_extract():
             content = _IMPORT_USER_PROMPT + "\n\n" + raw_text
 
         resp = client.messages.create(
-            model='claude-sonnet-4-6',
+            model=CLAUDE_MODEL,
             max_tokens=4096,
             system=_IMPORT_SYSTEM,
             messages=[{"role": "user", "content": content}],
         )
-        raw = resp.content[0].text.strip()
+        raw = response_text(resp)
         # Strip markdown fences if the model added them despite instructions
         if raw.startswith('```'):
             raw = re.sub(r'^```[a-z]*\n?', '', raw)
@@ -2609,6 +2789,7 @@ def api_bottle_detail():
 
 
 @app.route('/api/bottles/merge', methods=['POST'])
+@with_file_lock
 def api_bottles_merge():
     data        = request.json or {}
     keep_name   = data.get('keep', '').strip()
@@ -2645,7 +2826,6 @@ def api_bottles_merge():
     final_finish  = _pick('finish',         'notes')
     final_tags    = _pick('flavor_tags',    'tags')
     final_details = _pick('spirit_details', 'details')
-    # in_stock: keep whichever is True; if both differ, prefer the one being kept
     final_stock   = keep_notes.get('in_stock', True)
 
     # Rewrite CSV: drop both, insert merged row in sorted position
@@ -2655,8 +2835,7 @@ def api_bottles_merge():
         len(other_rows)
     )
     other_rows.insert(insert_idx, final_row)
-    import shutil as _shutil
-    _shutil.copy(INVENTORY_FILE, str(INVENTORY_FILE) + '.backup-pre-merge')
+    shutil.copy(INVENTORY_FILE, str(INVENTORY_FILE) + '.backup-pre-merge')
     save_inventory(other_rows)
 
     # Write merged bottle_notes
@@ -2670,6 +2849,7 @@ def api_bottles_merge():
         flavor_tags=final_tags,
         spirit_details=final_details,
     )
+    _db.merge_bottle_in_leagues(keep_name, remove_name, final_name)
 
     return jsonify({'success': True, 'final_name': final_name})
 
@@ -2733,7 +2913,6 @@ BOOKS = [
 
 @app.route('/bookshelf')
 def bookshelf():
-    import os
     books_dir = os.path.join(app.static_folder, 'books')
     books = []
     for b in BOOKS:
@@ -2783,10 +2962,11 @@ def ask_stream():
 
     if mode == 'find':
         cocktails = _db.get_cocktails()
+        check = make_availability_checker(inventory, pantry)
         can_make_lines, near_miss_lines = [], []
         skipped = 0
         for c in cocktails:
-            can_make, missing = get_makeable_status(c, inventory, pantry)
+            can_make, missing = get_makeable_status(c, inventory, pantry, _checker=check)
             ings = ', '.join(i['name'] for i in c.get('ingredients', []))
             if can_make:
                 can_make_lines.append(f"- {c['name']} [{c.get('category', '')}] — {ings}")
@@ -2871,6 +3051,7 @@ def ask_save():
 
 
 if __name__ == '__main__':
-    import os
-    app.run(debug=True, use_reloader=False, host='0.0.0.0',
+    # Debug mode serves an interactive Python console on error pages. Lloid listens
+    # on the whole network, so it stays off unless asked for: LLOID_DEBUG=1.
+    app.run(debug=os.environ.get('LLOID_DEBUG') == '1', use_reloader=False, host='0.0.0.0',
             port=int(os.environ.get('PORT', 5001)), threaded=True)

@@ -9,7 +9,7 @@
       <div class="detail-actions">
         <button class="btn btn-ghost btn-sm" onclick="startRename()">Rename</button>
         <form method="post" action="{{ url_for('list_delete', list_id=lst.id) }}"
-              onsubmit="return confirm('Delete list &quot;{{ lst.name }}&quot;? This cannot be undone.')"
+              data-confirm="Delete list &quot;{{ lst.name }}&quot;? This cannot be undone."
               style="display:inline">
           <button type="submit" class="btn btn-ghost btn-sm btn-danger">Delete List</button>
         </form>

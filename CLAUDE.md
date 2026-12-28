@@ -17,6 +17,8 @@ The server is also scheduled via crontab:
 
 Preview server config is in `.claude/launch.json` (port 5001).
 
+Debug mode is off unless `LLOID_DEBUG=1`: the server listens on the whole network and Werkzeug's debugger can run code. `LLOID_MODEL` overrides the Claude model.
+
 `use_reloader=False` is set intentionally — the Flask reloader causes semaphore leaks when the server is killed by the cron stop script.
 
 ## Architecture
@@ -35,6 +37,8 @@ Data/
   lloid.db            SQLite DB (gitignored — personal data)
 reorder_ingredients.py  One-shot script: reorder recipe ingredients by build tier
 harmonize.py    Bulk-normalizes cocktails.json
+prune_history.py        Drops no-change rows from version history (report only unless --apply)
+tests/test_app.py       `python -m pytest tests` (runs on a temporary copy of the data)
 ```
 
 ## Data model: CSV vs SQLite split
@@ -102,6 +106,8 @@ GEO_MODIFIERS = {'jamaican': 'jamaica', 'cuban': 'cuba', 'barbadian': 'barbados'
 
 Geographic modifier matching uses `Country + ' ' + Region` (not the old `Origin` field).
 
+Pantry staples go through `pantry_staple_matches()`: a staple covers a cut of itself ("Lemon Twist") but not a liqueur, infusion or flavored water that contains its name. Named products (Green Chartreuse, Bénédictine) match by bottle name, never by shared style.
+
 ## Creator token system
 
 `creator_tokens(creator_string)` in `app.py` splits `"A, B and C (Bar, City)"` into individual tokens: `["A (Bar, City)", "B (Bar, City)", "C (Bar, City)"]`. These are stored as pipe-separated values in `data-creator` on cocktail cards, and JS splits on `|` for filter matching.
@@ -148,6 +154,13 @@ conn.close()
 Always end bulk DB scripts with those three lines. `conn.commit()` + `conn.close()` alone is not sufficient — it leaves a 1.5MB+ WAL file that the server's open connection can't reconcile.
 
 ## Key patterns to maintain
+
+- Address a bottle by name, not row number: `find_bottle()` on the server, `bottleForCard()` in `inventory.html`. Row numbers go stale when another device edits the shelf, and `BOTTLES` is sorted while the CSV is not
+- Write CSV/JSON data only through `_atomic_write()` / `_dump_json()`, and put `@with_file_lock` on routes that load, change and save
+- Never put a name inside inline JS quotes ("Ti' Punch" breaks it). Use `data-confirm="..."` on forms, or `onclick='fn({{ value | tojson }})'`
+- `getSpiritDetails()` starts from the stored object so fields the form doesn't show (e.g. `blend_components`) survive an edit
+- Phone layout lives in one block at the end of `style.css` (max-width 760px): bottom tab bar, "More" sheet, sticky search, dialogs as bottom sheets. Inputs stay at 16px there or iOS zooms in
+- Third-party JS is vendored in `static/vendor/`, not loaded from a CDN
 
 - Bottles always sorted alphabetically (`key=lambda b: b.get('Name', '').lower()`)
 - `Use` field values: `Cocktail`, `Premium Cocktail`, `Neat Only`

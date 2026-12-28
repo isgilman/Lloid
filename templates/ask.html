@@ -64,6 +64,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='vendor/marked.umd.js') }}"></script>
 <script>
 const ENDPOINT = '/ask/stream';
 let messages = [];
@@ -221,7 +222,7 @@ function appendMessage(role, text) {
   const container = document.getElementById('chat-messages');
   const div = document.createElement('div');
   div.className = `chat-message chat-message-${role}`;
-  div.innerHTML = `<div class="chat-bubble">${role === 'user' ? escapeHtml(text) : marked.parse(text)}</div>`;
+  div.innerHTML = `<div class="chat-bubble">${role === 'user' ? escapeHtml(text) : renderMarkdown(text)}</div>`;
   container.appendChild(div);
   scrollChat();
 }

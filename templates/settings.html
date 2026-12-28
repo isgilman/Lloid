@@ -94,7 +94,7 @@
           <td class="dist-country">{{ d.country or '—' }}</td>
           <td class="actions">
             <button class="btn btn-ghost btn-xs" onclick="editDist('{{ d.id }}')">Edit</button>
-            <button class="btn btn-ghost btn-xs btn-danger" onclick="deleteDist('{{ d.id }}', '{{ d.name | e }}')">Delete</button>
+            <button class="btn btn-ghost btn-xs btn-danger" onclick='deleteDist({{ d.id | tojson }}, {{ d.name | tojson }})'>Delete</button>
           </td>
         </tr>
         <tr class="settings-list-row-edit" id="dist-edit-{{ d.id }}">
@@ -151,11 +151,11 @@
         <div class="settings-custom-chips">
           {% for opt in opts %}
           <div class="settings-custom-chip" data-so-group="{{ group_key }}" data-so-value="{{ opt.value | e }}">
-            <span class="chip-label" onclick="editSpiritOption('{{ group_key }}', '{{ opt.value | e }}', this)">{{ opt.label }}</span>
+            <span class="chip-label" onclick='editSpiritOption({{ group_key | tojson }}, {{ opt.value | tojson }}, this)'>{{ opt.label }}</span>
             <span class="chip-count text-dim" style="font-size:11px; margin-left:2px">({{ opt.count }})</span>
             <div class="settings-custom-chip-actions">
               <button class="settings-chip-btn del" title="Remove from all bottles"
-                      onclick="deleteSpiritOption('{{ group_key }}', '{{ opt.value | e }}', '{{ opt.label | e }}', this)">&#10005;</button>
+                      onclick='deleteSpiritOption({{ group_key | tojson }}, {{ opt.value | tojson }}, {{ opt.label | tojson }}, this)'>&#10005;</button>
             </div>
           </div>
           {% endfor %}
@@ -188,11 +188,11 @@
         <div class="settings-custom-chips">
           {% for tag in group_entry.tags %}
           <div class="settings-custom-chip" data-ft-value="{{ tag.value | e }}">
-            <span class="chip-label" onclick="editFlavorTag('{{ tag.value | e }}', this)">{{ tag.label }}</span>
+            <span class="chip-label" onclick='editFlavorTag({{ tag.value | tojson }}, this)'>{{ tag.label }}</span>
             <span class="chip-count text-dim" style="font-size:11px; margin-left:2px">({{ tag.count }})</span>
             <div class="settings-custom-chip-actions">
               <button class="settings-chip-btn del" title="Remove from all bottles"
-                      onclick="deleteFlavorTag('{{ tag.value | e }}', '{{ tag.label | e }}', this)">&#10005;</button>
+                      onclick='deleteFlavorTag({{ tag.value | tojson }}, {{ tag.label | tojson }}, this)'>&#10005;</button>
             </div>
           </div>
           {% endfor %}
@@ -311,7 +311,7 @@ async function testNotification() {
 /* ── Distillery editing ── */
 function editDist(id) {
   document.querySelectorAll('.settings-list-row-edit').forEach(function(r) { r.style.display = 'none'; });
-  document.getElementById('dist-edit-' + id).style.display = '';
+  document.getElementById('dist-edit-' + id).style.display = 'table-row';
   document.getElementById('dist-name-' + id).focus();
 }
 function cancelDistEdit(id) {
@@ -466,9 +466,13 @@ function _mergeSearch(side, query) {
   if (!q) { drop.style.display = 'none'; return; }
   const matches = _BOTTLE_NAMES.filter(n => n.toLowerCase().includes(q)).slice(0, 10);
   if (!matches.length) { drop.style.display = 'none'; return; }
-  drop.innerHTML = matches.map(n =>
-    `<div class="distillery-option" onclick="_mergeSelect('${side}', ${JSON.stringify(n)})">${n}</div>`
-  ).join('');
+  drop.replaceChildren(...matches.map(n => {
+    const opt = document.createElement('div');
+    opt.className = 'distillery-option';
+    opt.textContent = n;
+    opt.onclick = () => _mergeSelect(side, n);
+    return opt;
+  }));
   drop.style.display = 'block';
 }
 

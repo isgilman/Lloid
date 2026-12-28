@@ -10,7 +10,7 @@
       <div class="detail-actions">
         <button class="btn btn-ghost btn-sm" onclick="startRename()">Rename</button>
         <form method="post" action="{{ url_for('league_delete', league_id=league.id) }}"
-              onsubmit="return confirm('Delete list &quot;{{ league.name }}&quot;? Rankings will be lost.')"
+              data-confirm="Delete list &quot;{{ league.name }}&quot;? Rankings will be lost."
               style="display:inline">
           <button type="submit" class="btn btn-ghost btn-sm btn-danger">Delete List</button>
         </form>
@@ -57,8 +57,8 @@
           <span class="league-tier-label text-dim">{{ m.tier | title }}</span>
         {% endif %}
       </div>
-      <button class="list-cocktail-remove" style="margin-left:8px"
-              onclick="removeBottle('{{ m.bottle_name }}')" title="Remove from league">&#10005;</button>
+      <button class="list-cocktail-remove"
+              onclick='removeBottle({{ m.bottle_name | tojson }})' title="Remove from league">&#10005;</button>
     </div>
     {% endfor %}
   </div>

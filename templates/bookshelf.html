@@ -142,7 +142,7 @@
       <div class="book-actions">
         {% if book.available %}
           <button class="btn btn-primary btn-sm"
-                  onclick="openPdf('{{ url_for('static', filename='books/' ~ book.filename) }}', '{{ book.title | e }}')">
+                  onclick='openPdf({{ url_for("static", filename="books/" ~ book.filename) | tojson }}, {{ book.title | tojson }})'>
             Open PDF
           </button>
           <a href="{{ url_for('cocktails') }}?source={{ book.source | urlencode }}"

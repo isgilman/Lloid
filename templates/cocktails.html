@@ -8,9 +8,9 @@
       <h1 class="page-title">Cocktails</h1>
       <p class="page-subtitle" id="cocktail-count-label">{{ cocktails | length }} recipes</p>
     </div>
-    <div style="display:flex;gap:8px;align-items:center">
+    <div class="page-header-actions">
       <form method="post" action="{{ url_for('cocktails_sync') }}"
-            onsubmit="return confirm('Sync recipes from cocktails.json?\n\nPersonalised recipes will not be overwritten.')">
+            data-confirm="Sync recipes from cocktails.json?&#10;&#10;Personalised recipes will not be overwritten.">
         <button type="submit" class="btn btn-ghost btn-sm" title="Pull updates from cocktails.json — personalised recipes are protected">&#8635; Sync</button>
       </form>
       <a href="{{ url_for('cocktail_new') }}" class="btn btn-primary">+ New Cocktail</a>
@@ -18,13 +18,14 @@
   </div>
 
   <!-- Filter bar -->
-  <div class="filter-bar">
-    <input type="text" id="cq-search" class="filter-input"
+  <div class="filter-bar filter-bar-sticky">
+    <input type="search" id="cq-search" autocomplete="off" class="filter-input"
            placeholder="Search cocktails, ingredients, or creators…"
            oninput="filterCocktails()">
     <button id="cq-filter-btn" class="filter-toggle" onclick="toggleFilterPanel()">
       Filters<span id="cq-filter-count" class="filter-count" style="display:none">0</span>
     </button>
+    <div class="filter-toggles">
     <button id="cq-sort-btn" class="filter-toggle" onclick="toggleSort()"
             title="Toggle between random and alphabetical order">
       A → Z
@@ -41,6 +42,7 @@
             title="Show only favorited cocktails">
       &#9825; Favorites
     </button>
+    </div>
   </div>
 
   <!-- Expandable filter panel -->
@@ -140,6 +142,7 @@
        data-makeable="{{ 'true' if c.can_make else 'false' }}"
        data-tried="{{ 'true' if c.feedback.tried else 'false' }}"
        data-favorited="{{ 'true' if c.feedback.favorited else 'false' }}"
+       data-spirit="{{ c.spirit_key }}"
        data-method="{{ c.get('method_norm', '') | lower }}"
        data-tags="{{ c.get('tags', []) | join('|') | lower }}"
        data-creator="{{ c.get('creator_tokens', []) | join('|') }}"
@@ -150,10 +153,6 @@
         </span>
         {% if c.can_make %}
           <span class="badge badge-green">Can make</span>
-        {% else %}
-          <span class="badge badge-dim" title="Missing: {{ c.missing | join(', ') }}">
-            &#8722; {{ c.missing | length }} item{% if c.missing | length != 1 %}s{% endif %}
-          </span>
         {% endif %}
       </div>
       <h3 class="cocktail-card-name">{{ c.name }}</h3>
@@ -163,6 +162,9 @@
       <p class="cocktail-card-ings">
         {{ c.get('ingredients', [])[:3] | map(attribute='name') | join(', ') }}{% if c.get('ingredients', []) | length > 3 %}&hellip;{% endif %}
       </p>
+      {% if not c.can_make and c.missing %}
+      <p class="cocktail-card-missing">Need {{ c.missing[:2] | join(', ') }}{% if c.missing | length > 2 %} +{{ c.missing | length - 2 }} more{% endif %}</p>
+      {% endif %}
       <div class="cocktail-card-meta">
         <span>{{ c.get('glass', '') }}</span>
         <span>{{ c.get('method', '') }}</span>
@@ -180,20 +182,4 @@
     <a href="{{ url_for('cocktails_deleted') }}" class="text-dim">View deleted recipes</a>
   </p>
 </div>
-{% endblock %}
-
-{% block scripts %}
-<script>
-  // Pre-check checkboxes from URL params (backward compat)
-  (function () {
-    const p = new URLSearchParams(window.location.search);
-    // ?source=Death+%26+Co.
-    const src = p.get('source');
-    if (src) {
-      const cb = document.querySelector(`[name="cq-source"][value="${CSS.escape ? src : src}"]`);
-      if (cb) { cb.checked = true; document.getElementById('filter-panel').style.display = 'block'; }
-    }
-    // ?filter=makeable handled in app.js DOMContentLoaded
-  })();
-</script>
 {% endblock %}

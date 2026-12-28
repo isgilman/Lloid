@@ -233,3 +233,6 @@ lloid.db-shm
 
 # Claude memory files (personal/session context, not for sharing)
 memory/
+
+# Backups made by prune_history.py
+Data/lloid-backup-*.db

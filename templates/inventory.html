@@ -8,7 +8,7 @@
       <h1 class="page-title">Bottle Shelf</h1>
       <p class="page-subtitle" id="bottle-count-label">{{ bottles | length }} bottles</p>
     </div>
-    <div style="display:flex;gap:8px;align-items:center">
+    <div class="page-header-actions">
       <button class="btn btn-primary" onclick="openAddModal()">+ Add Bottle</button>
     </div>
   </div>
@@ -20,9 +20,12 @@
 </div>
 
   <!-- Filter bar -->
-  <div class="filter-bar">
-    <input type="text" id="inv-search" class="filter-input"
+  <div class="filter-bar filter-bar-sticky">
+    <input type="search" id="inv-search" autocomplete="off" class="filter-input"
            placeholder="Search bottles…" oninput="filterBottles()">
+    <div class="filter-toggles">
+    <button id="inv-instock-btn" class="filter-toggle" onclick="toggleInStockFilter()"
+            title="Show only in-stock bottles">In Stock</button>
     <select id="inv-category" class="filter-select" onchange="filterBottles()">
       <option value="">All categories</option>
       {% for cat in categories %}
@@ -35,8 +38,7 @@
     <select id="inv-distillery" class="filter-select" onchange="filterBottles()" style="display:none">
       <option value="">All distilleries</option>
     </select>
-    <button id="inv-instock-btn" class="filter-toggle" onclick="toggleInStockFilter()"
-            title="Show only in-stock bottles">In Stock</button>
+    </div>
   </div>
 
   <!-- Bottle grid -->
@@ -570,6 +572,10 @@
 <script>
 // ── Data ──────────────────────────────────────────────────────────────────────
 const BOTTLES = {{ bottles | tojson }};
+// Cards carry the CSV row number (_index), which is not the position in BOTTLES
+// (sorted by name), so look bottles up by it rather than indexing the array.
+const BOTTLE_BY_ROW = new Map(BOTTLES.map(b => [b._index, b]));
+const bottleForCard = card => BOTTLE_BY_ROW.get(parseInt(card.dataset.index));
 let ALL_LEAGUES = {{ all_leagues | tojson }};
 const ALL_DISTILLERIES = {{ all_distilleries | tojson }};
 // Custom flavor tags saved globally: { "Group Label": [{value, label}, ...] }
@@ -849,13 +855,12 @@ function filterBottles() {
     const inStock = card.dataset.instock === 'true';
     const cardDistilleries = card.dataset.distilleries || '';
     // Spirit details (barrel, fermentation, mash bill, notes, etc.)
-    const idx = parseInt(card.dataset.index);
-    const sd  = (!isNaN(idx) && BOTTLES[idx] && BOTTLES[idx].spirit_details)
-                  ? BOTTLES[idx].spirit_details : {};
+    const sd = bottleForCard(card)?.spirit_details || {};
     const sdText = [
       (Array.isArray(sd.fermentation_materials) ? sd.fermentation_materials : []).join(' '),
       (Array.isArray(sd.agave_species) ? sd.agave_species : []).join(' '),
       (Array.isArray(sd.mash_bill) ? sd.mash_bill : []).map(function(r) { return r.grain; }).join(' '),
+      (Array.isArray(sd.blend_components) ? sd.blend_components : []).map(blendText).join(' '),
       sd.barrel_type,
       sd.barrel_fill,
       sd.barrel_climate,
@@ -901,8 +906,8 @@ async function quickToggle(btn) {
       card.classList.toggle('bottle-card-oos', !inStock);
       card.dataset.instock = inStock ? 'true' : 'false';
       // Keep local BOTTLES in sync
-      const idx = parseInt(card.dataset.index);
-      if (!isNaN(idx)) BOTTLES[idx].in_stock = inStock;
+      const bottle = bottleForCard(card);
+      if (bottle) bottle.in_stock = inStock;
       filterBottles();
       showToast(inStock ? 'Marked in stock' : 'Marked out of stock', 'success');
     }
@@ -1366,7 +1371,17 @@ function populateSpiritDetails(category, sd) {
 
   // Barrel
   document.getElementById('sd-barrel-type').value     = sd.barrel_type     || '';
-  document.getElementById('sd-barrel-fill').value     = sd.barrel_fill     || '';
+  // Stored values like "first-fill" aren't in the list; add them so that saving
+  // the form doesn't silently blank the field.
+  const fillEl = document.getElementById('sd-barrel-fill');
+  fillEl.querySelectorAll('.stored').forEach(function(o) { o.remove(); });
+  const fill = sd.barrel_fill || '';
+  if (![...fillEl.options].some(function(o) { return o.value === fill; })) {
+    const opt = new Option(fill.replace(/-/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); }), fill);
+    opt.className = 'stored';
+    fillEl.add(opt);
+  }
+  fillEl.value = fill;
   document.getElementById('sd-barrel-duration').value = sd.barrel_duration || '';
   document.querySelectorAll('input[name="sd-barrel-climate"]').forEach(function(r) {
     r.checked = (r.value === (sd.barrel_climate || ''));
@@ -1669,7 +1684,11 @@ function addMashBillRow() {
 
 /** Collect all spirit detail fields into a plain object. */
 function getSpiritDetails() {
-  const sd = {};
+  // Start from what is stored, so fields this form doesn't show (blend components,
+  // or a section hidden for this category) survive an edit.
+  const sd = Object.assign({}, (BOTTLES[_drawerIdx] || {}).spirit_details);
+  ['notes', 'still_type', 'barrel_type', 'barrel_fill', 'barrel_duration',
+   'barrel_climate', 'distilleries'].forEach(function(k) { delete sd[k]; });
 
   // Notes
   const notes = document.getElementById('sd-notes').value.trim();
@@ -1683,6 +1702,7 @@ function getSpiritDetails() {
 
   // Rum: fermentation materials
   if (document.getElementById('sd-rum-section').style.display !== 'none') {
+    delete sd.fermentation_materials;
     const mats = Array.from(
       document.querySelectorAll('#sd-fm-chips input[type=checkbox]:checked')
     ).map(function(cb) { return cb.value; });
@@ -1691,6 +1711,7 @@ function getSpiritDetails() {
 
   // Agave: species
   if (document.getElementById('sd-agave-section').style.display !== 'none') {
+    delete sd.agave_species;
     const species = Array.from(
       document.querySelectorAll('#sd-agave-chips input[type=checkbox]:checked')
     ).map(function(cb) { return cb.value; });
@@ -1699,6 +1720,7 @@ function getSpiritDetails() {
 
   // Whiskey: mash bill
   if (document.getElementById('sd-whiskey-section').style.display !== 'none') {
+    delete sd.mash_bill;
     const rows = [];
     document.querySelectorAll('#sd-mashbill-rows .sd-mashbill-row').forEach(function(row) {
       const grain = row.querySelector('.sd-mashbill-grain').value.trim();
@@ -1725,6 +1747,15 @@ function getSpiritDetails() {
   if (distIds.length) sd.distilleries = distIds;
 
   return sd;
+}
+
+/** One line describing a component of a sourced blend. */
+function blendText(c) {
+  const mash = (c.mash_bill || []).map(function(r) {
+    return r.grain + (r.pct != null ? ' ' + r.pct + '%' : '');
+  }).join(' / ');
+  return [(c.pct != null ? c.pct + '%' : ''), c.age, c.origin, c.style].filter(Boolean).join(' ')
+    + (mash ? ' (' + mash + ')' : '');
 }
 
 /** Populate the view panel spirit-details section. */
@@ -1778,6 +1809,10 @@ function _populateSpiritViewFields(sd) {
     }).join(' / ');
     addField('Mash Bill', mb);
   }
+
+  (sd.blend_components || []).forEach(function(c, i) {
+    addField(i === 0 ? 'Blend' : '\u00a0', blendText(c));
+  });
 
   if (sd.barrel_type)     addField('Barrel Type',    sd.barrel_type);
   if (sd.barrel_fill)     addField('Fill',            sd.barrel_fill);
@@ -1841,6 +1876,7 @@ async function saveDrawer() {
   // Save bottle details
   const detailFd = new FormData();
   detailFd.append('index',    b._index);
+  detailFd.append('original_name', b.Name);
   detailFd.append('Name',     newName);
   detailFd.append('Category', document.getElementById('dr-category').value.trim());
   detailFd.append('Style',    document.getElementById('dr-style').value.trim());
@@ -1886,7 +1922,7 @@ async function saveDrawer() {
       BOTTLES[_drawerIdx].palate         = document.getElementById('dr-palate').value.trim();
       BOTTLES[_drawerIdx].finish         = document.getElementById('dr-finish').value.trim();
       BOTTLES[_drawerIdx].flavor_tags    = getSelectedFlavors();
-      BOTTLES[_drawerIdx].spirit_details = getSpiritDetails();
+      BOTTLES[_drawerIdx].spirit_details = JSON.parse(noteFd.get('spirit_details'));
       BOTTLES[_drawerIdx].distillery_list = getSelectedDistilleryIds().map(function(id) {
         return ALL_DISTILLERIES.find(function(d) { return d.id === id; });
       }).filter(Boolean);
@@ -1895,12 +1931,15 @@ async function saveDrawer() {
       const card = document.querySelector('.bottle-card[data-index="' + b._index + '"]');
       if (card) {
         card.dataset.name     = updated.Name.toLowerCase();
+        card.dataset.style    = (updated.Style || '').toLowerCase();
         card.dataset.category = updated.Category;
         card.dataset.country  = (updated.Country || '').toLowerCase();
         card.dataset.region   = (updated.Region  || '').toLowerCase();
         card.dataset.distilleries = getSelectedDistilleryIds().join('|');
         card.querySelector('.bottle-card-name').textContent = updated.Name;
         card.querySelector('.bottle-card-category').textContent = updated.Category;
+        card.querySelector('.bottle-stock-pill').dataset.name = updated.Name;
+        _refreshCardDetails(card, updated);
         // Refresh flavor tags display
         let tagsEl = card.querySelector('.bottle-card-tags');
         const flavors = BOTTLES[_drawerIdx].flavor_tags;
@@ -1925,11 +1964,31 @@ async function saveDrawer() {
       refreshSpiritFilters();
       showToast('Saved', 'success');
     } else {
-      showToast('Error saving details', 'error');
+      showToast(d1.error || 'Error saving details', 'error');
     }
   } catch(e) {
     showToast('Error saving', 'error');
   }
+}
+
+/** Redraw the style / place / age line, ABV and use badge on a card after an edit. */
+function _refreshCardDetails(card, b) {
+  function span(cls, text) {
+    const el = document.createElement('span');
+    el.className = cls;
+    el.textContent = text;
+    return el;
+  }
+  const place = [b.Country, b.Region].filter(Boolean).join(', ');
+  card.querySelector('.bottle-card-meta').replaceChildren(
+    ...[b.Style && span('', b.Style), place && span('text-dim', place), b.Age && span('text-dim', b.Age)]
+      .filter(Boolean));
+  const footer = card.querySelector('.bottle-card-footer');
+  const elo = footer.querySelector('.elo-chip');
+  const use = b.Use === 'Neat Only' ? span('badge badge-dim', 'Neat Only')
+    : b.Use === 'Premium Cocktail' ? span('badge badge-premium', 'Premium')
+    : span('badge badge-green', 'Cocktail');
+  footer.replaceChildren(...[b.ABV && span('bottle-card-abv', b.ABV), use, elo].filter(Boolean));
 }
 
 // ── Delete ────────────────────────────────────────────────────────────────────
@@ -2065,7 +2124,9 @@ async function createLeagueAndSelect() {
       const rb = document.querySelector('[name="rating-league"][value="' + _selectedLeagueId + '"]');
       if (rb) rb.checked = true;
       document.getElementById('rating-start-btn').disabled = false;
-      showToast('League created', 'success');
+      showToast('List created', 'success');
+    } else {
+      showToast(data.error || 'Could not create that list', 'error');
     }
   } catch(e) {
     showToast('Error creating league', 'error');

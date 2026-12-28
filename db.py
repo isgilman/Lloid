@@ -200,16 +200,19 @@ def get_history(cocktail_id: str, limit: int = 15) -> list:
     """Return recent history entries for a cocktail, newest first."""
     with _connect() as conn:
         rows = conn.execute(
-            "SELECT * FROM cocktail_history WHERE cocktail_id=? "
-            "ORDER BY saved_at DESC LIMIT ?",
-            (cocktail_id, limit)
+            "SELECT * FROM cocktail_history WHERE cocktail_id=? ORDER BY history_id",
+            (cocktail_id,)
         ).fetchall()
+    # Skip saves that changed nothing; repeated syncs left dozens per recipe.
     result = []
     for r in rows:
         entry = dict(r)
         entry['data'] = json.loads(entry['data'])
+        if (result and entry['action'] == 'update' and result[-1]['action'] != 'delete'
+                and entry['data'] == result[-1]['data'] and entry['name'] == result[-1]['name']):
+            continue
         result.append(entry)
-    return result
+    return result[::-1][:limit]
 
 
 def get_deleted_cocktails() -> list:
@@ -469,13 +472,15 @@ def import_cocktails(cocktails: list, overwrite_shared: bool = True) -> dict:
             data = json.dumps(blob, ensure_ascii=False)
 
             existing = conn.execute(
-                "SELECT is_local FROM cocktails WHERE id=?", (cid,)
+                "SELECT is_local, data, name FROM cocktails WHERE id=?", (cid,)
             ).fetchone()
 
             if existing:
                 if existing['is_local']:
                     skipped += 1
                     continue
+                if existing['name'] == name and json.loads(existing['data']) == blob:
+                    continue   # unchanged: don't pile up identical history rows
                 if overwrite_shared:
                     conn.execute(
                         "UPDATE cocktails SET name=?, data=?, updated_at=? WHERE id=?",
@@ -946,11 +951,6 @@ def add_to_league(league_id: str, bottle_name: str,
                 VALUES (?,?,?,0,?)
             """, (league_id, bottle_name, elo, tier))
         conn.commit()
-    row = conn.execute(
-        "SELECT elo_score, match_count, tier FROM league_members "
-        "WHERE league_id=? AND bottle_name=?",
-        (league_id, bottle_name)
-    ).fetchone() if False else None
     return {'league_id': league_id, 'bottle_name': bottle_name,
             'elo_score': elo, 'tier': tier}
 
@@ -990,6 +990,29 @@ def rename_bottle_in_leagues(old_name: str, new_name: str):
         conn.execute(
             "UPDATE elo_matches SET winner=? WHERE winner=?", (new_name, old_name)
         )
+        conn.commit()
+
+
+def merge_bottle_in_leagues(keep_name: str, remove_name: str, final_name: str):
+    """Combine two bottles' rankings when their inventory entries are merged.
+    Where both are in a list, the better-tested score (more matches) wins."""
+    with _connect() as conn:
+        rows = conn.execute(
+            "SELECT * FROM league_members WHERE bottle_name IN (?,?)", (keep_name, remove_name)
+        ).fetchall()
+        best = {}
+        for r in sorted(rows, key=lambda r: (r['match_count'], r['bottle_name'] == keep_name)):
+            best[r['league_id']] = r
+        conn.execute("DELETE FROM league_members WHERE bottle_name IN (?,?)", (keep_name, remove_name))
+        conn.executemany(
+            "INSERT INTO league_members (league_id, bottle_name, elo_score, match_count, tier) "
+            "VALUES (?,?,?,?,?)",
+            [(r['league_id'], final_name, r['elo_score'], r['match_count'], r['tier'])
+             for r in best.values()])
+        for col in ('bottle_a', 'bottle_b', 'winner'):
+            conn.execute(f"UPDATE elo_matches SET {col}=? WHERE {col} IN (?,?)",
+                         (final_name, keep_name, remove_name))
+        conn.execute("DELETE FROM elo_matches WHERE bottle_a = bottle_b")
         conn.commit()
 
 

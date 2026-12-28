@@ -15,9 +15,12 @@
     <div class="pantry-section-header">
       <div>
         <h2 class="pantry-section-title">Pantry Staples</h2>
-        <p class="page-subtitle">Readily available or easily purchased ingredients — juice, sugar, eggs, bitters, soda.</p>
+        <p class="page-subtitle">Readily available or easily purchased ingredients — juice, sugar, eggs, bitters, soda. Tap one to mark it in or out of stock.</p>
       </div>
-      <button class="btn btn-ghost btn-sm" onclick="toggleAddStandard()">+ Add Item</button>
+      <div class="page-header-actions">
+        <button class="btn btn-ghost btn-sm" id="staples-edit-btn" onclick="toggleStaplesEdit()">Edit</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleAddStandard()">+ Add</button>
+      </div>
     </div>
 
     <div class="add-standard-form" id="add-standard-form" style="display:none">
@@ -32,9 +35,8 @@
     <div class="pantry-tags" id="pantry-tags">
       {% for item in pantry.standard %}
       <span class="pantry-tag {% if item | lower in standard_oos %}pantry-tag-oos{% endif %}" id="std-{{ loop.index }}">
-        <button class="pantry-stock-dot" data-name="{{ item }}"
-                title="{% if item | lower in standard_oos %}Out of stock — click to mark available{% else %}In stock — click to mark out of stock{% endif %}">&#9679;</button>
-        {{ item }}
+        <button type="button" class="pantry-tag-toggle" data-name="{{ item }}"
+                aria-pressed="{{ 'false' if item | lower in standard_oos else 'true' }}"><span class="pantry-stock-dot">&#9679;</span>{{ item }}</button>
         <form method="post" action="{{ url_for('pantry_standard_delete') }}" class="inline">
           <input type="hidden" name="name" value="{{ item }}">
           <button type="submit" class="pantry-tag-remove" title="Remove"
@@ -56,6 +58,12 @@
     </div>
 
     {% if pantry.specialty %}
+    <div class="filter-bar">
+      <input type="search" id="specialty-search" class="filter-input" autocomplete="off"
+             placeholder="Search {{ pantry.specialty | length }} house-made items…" oninput="filterSpecialty()">
+      <button type="button" class="filter-toggle" id="specialty-instock-btn"
+              onclick="this.classList.toggle('active'); filterSpecialty()">In stock</button>
+    </div>
     <div class="specialty-grid">
       {% for item in pantry.specialty %}
       <div class="specialty-card {% if item.in_stock %}specialty-card-active{% endif %}" id="card-{{ item.id }}">
@@ -105,7 +113,7 @@
             <form method="post" action="{{ url_for('pantry_specialty_delete') }}" class="inline">
               <input type="hidden" name="id" value="{{ item.id }}">
               <button type="submit" class="btn-icon btn-icon-danger" title="Delete"
-                      onclick="return confirm('Delete &quot;{{ item.name }}&quot;?')">&#10005;</button>
+                      onclick='return confirm({{ ("Delete \"" ~ item.name ~ "\"?") | tojson }})'>&#10005;</button>
             </form>
           </div>
         </div>
@@ -196,25 +204,35 @@ function closeModalIfBg(e, id) {
   if (e.target === e.currentTarget) closeModal(id);
 }
 
-async function toggleStandard(dot) {
-  var name = dot.dataset.name;
+function toggleStaplesEdit() {
+  const on = document.getElementById('pantry-tags').classList.toggle('editing');
+  document.getElementById('staples-edit-btn').textContent = on ? 'Done' : 'Edit';
+}
+
+function filterSpecialty() {
+  const q = normSearch(document.getElementById('specialty-search').value);
+  const stockOnly = document.getElementById('specialty-instock-btn').classList.contains('active');
+  document.querySelectorAll('.specialty-card').forEach(function(card) {
+    const show = normSearch(card.textContent).includes(q)
+      && (!stockOnly || card.classList.contains('specialty-card-active'));
+    card.style.display = show ? '' : 'none';
+  });
+}
+
+async function toggleStandard(btn) {
+  var name = btn.dataset.name;
   var form = new FormData();
   form.append('name', name);
   try {
     var res = await fetch('{{ url_for("pantry_standard_toggle") }}', { method: 'POST', body: form });
     var data = await res.json();
     if (data.success) {
-      var chip = dot.closest('.pantry-tag');
-      if (data.in_stock) {
-        chip.classList.remove('pantry-tag-oos');
-        dot.title = 'In stock — click to mark out of stock';
-      } else {
-        chip.classList.add('pantry-tag-oos');
-        dot.title = 'Out of stock — click to mark available';
-      }
+      btn.closest('.pantry-tag').classList.toggle('pantry-tag-oos', !data.in_stock);
+      btn.setAttribute('aria-pressed', data.in_stock);
+      showToast(name + (data.in_stock ? ' is in stock' : ' is out of stock'), 'success');
     }
   } catch (e) {
-    console.error('Toggle failed', e);
+    showToast('Error updating stock', 'error');
   }
 }
 
@@ -245,13 +263,13 @@ async function toggleStock(id, btn) {
       }
     }
   } catch (e) {
-    console.error('Toggle failed', e);
+    showToast('Error updating stock', 'error');
   }
 }
 
-// Wire up standard pantry stock-dot toggles
-document.querySelectorAll('.pantry-stock-dot').forEach(function(dot) {
-  dot.addEventListener('click', function() { toggleStandard(dot); });
+// Wire up pantry staple toggles
+document.querySelectorAll('.pantry-tag-toggle').forEach(function(btn) {
+  btn.addEventListener('click', function() { toggleStandard(btn); });
 });
 </script>
 {% endblock %}

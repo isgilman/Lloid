@@ -95,7 +95,7 @@
         {% for ing in cocktail.get('ingredients', []) %}
         <li class="ingredient-item {% if not ing.available %}ingredient-missing{% endif %}">
           <div class="ingredient-amount" data-amount="{{ ing.amount }}">
-            {% if ing.amount %}<span class="amount-display">{{ ing.amount }}</span>{% endif %}
+            {% if ing.amount %}<span class="amount-display">{{ ing.amount | amount }}</span>{% endif %}
             {% if ing.unit %}<span class="ingredient-unit">{{ ing.unit }}</span>{% endif %}
           </div>
           <div class="ingredient-name">
@@ -219,7 +219,7 @@
         </div>
         <form method="post"
               action="{{ url_for('cocktail_restore', cocktail_id=cocktail.id, history_id=h.history_id) }}"
-              onsubmit="return confirm('Restore {{ cocktail.name }} to this version?')"
+              data-confirm="Restore {{ cocktail.name }} to this version?"
               style="display:inline">
           <button type="submit" class="btn btn-ghost btn-sm">Restore</button>
         </form>
@@ -232,7 +232,7 @@
   <div class="recipe-footer-actions">
     <a href="{{ url_for('cocktail_edit', cocktail_id=cocktail.id) }}" class="btn btn-ghost btn-sm">Edit</a>
     <form method="post" action="{{ url_for('cocktail_delete', cocktail_id=cocktail.id) }}"
-          onsubmit="return confirm('Delete {{ cocktail.name }}?')" style="display:inline">
+          data-confirm="Delete {{ cocktail.name }}?" style="display:inline">
       <button type="submit" class="btn btn-ghost btn-sm btn-danger">Delete</button>
     </form>
   </div>
@@ -300,7 +300,7 @@
 </div>
 {% endblock %}
 {% block scripts %}
-<script src="https://cdn.jsdelivr.net/npm/nosleep.js@0.12.0/dist/NoSleep.min.js"></script>
+<script src="{{ url_for('static', filename='vendor/NoSleep.min.js') }}"></script>
 <script>
 // ── Add-to-list modal ────────────────────────────────────────────────────────
 const COCKTAIL_ID = '{{ cocktail.id }}';
@@ -591,7 +591,7 @@ document.getElementById('comment-input').addEventListener('keydown', function(e)
 // Tries the native Wake Lock API on page load (iOS 16.4+, Chrome Android).
 // Falls back to NoSleep.js video trick on the first user interaction.
 // No UI — runs automatically in the background.
-const _noSleep = new NoSleep();
+const _noSleep = typeof NoSleep === 'function' ? new NoSleep() : { enable() {} };
 let _nativeLock = null;
 
 if ('wakeLock' in navigator) {
