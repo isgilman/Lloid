@@ -9,6 +9,7 @@
 """
 import json
 import re
+import sqlite3
 from datetime import datetime
 
 import db as _db
@@ -89,8 +90,18 @@ def init(shelf):
     with _db._connect() as conn:
         conn.executescript(_SCHEMA)
     if not _db.get_setting('rankings_seeded'):
+        _backup()
         _seed(shelf)
         _db.set_setting('rankings_seeded', _now())
+
+
+def _backup():
+    """Copy the whole database before the first start with the new rankings. Git ignores the copy."""
+    target = _db.DB_PATH.with_name(f'lloid-backup-{datetime.now():%Y%m%d-%H%M%S}-before-rankings.db')
+    with _db._connect() as conn:
+        copy = sqlite3.connect(str(target))
+        conn.backup(copy)
+        copy.close()
 
 
 def _seed(shelf):

@@ -100,3 +100,10 @@ def test_flavor_tree_is_three_levels(lloid):
     tree = json.loads((lloid.DATA_DIR.parent / 'static' / 'flavor-tree.json').read_text(encoding='utf-8'))
     words = [w for groups in tree.values() for words in groups.values() for w in words]
     assert len(words) == len(set(words)) and len(tree) == 12
+
+
+def test_first_start_backs_up_the_database(lloid, T):
+    copies = list(T._db.DB_PATH.parent.glob('lloid-backup-*-before-rankings.db'))
+    assert len(copies) == 1                                      # and not again on later starts
+    T.init(lloid.load_inventory())
+    assert list(T._db.DB_PATH.parent.glob('lloid-backup-*-before-rankings.db')) == copies

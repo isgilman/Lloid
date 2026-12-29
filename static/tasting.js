@@ -5,7 +5,7 @@ const D = TASTE, HOST = D.host;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const STG = ['Nose', 'Palate', 'Finish'], WORD = ['Not rated', 'A hint', 'Light', 'Medium', 'Strong', 'Huge'];
+const STG = ['Nose', 'Palate', 'Finish'];
 const VER = [['love', 'Love it'], ['like', 'Like it'], ['okay', 'It’s okay'], ['dislike', 'Not for me']];
 const KINDS = ['Rum', 'Whiskey', 'Agave Spirit', 'Gin', 'Brandy', 'Cognac', 'Amaro / Aperitif', 'Vodka', 'Other Spirit'];
 const F = {Name: 'n', Category: 'c', Style: 's', Country: 'o', Region: 'g', Age: 'a', ABV: 'v', Producer: 'p'};
@@ -33,7 +33,7 @@ const DEF = {
   other: [['Sweet', 'Fruity', 'Floral', 'Vegetal', 'Spice'], ['Sweet', 'Bitter', 'Spice', 'Vegetal', 'Salty'], ['Length', 'Warmth', 'Dryness', 'Sweet', 'Bitter']]};
 
 const ic = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
-const BACK = ic('M15 5l-7 7 7 7'), DOWN = ic('M6 9l6 6 6-6'), UP = ic('M6 15l6-6 6 6'), PLUS = ic('M12 5v14M5 12h14'), CAMERA = ic('M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z');
+const BACK = ic('M15 5l-7 7 7 7'), DOWN = ic('M6 9l6 6 6-6'), UP = ic('M6 15l6-6 6 6'), PLUS = ic('M12 5v14M5 12h14'), FILTER = ic('M4 7h16M7 12h10M10 17h4'), CAMERA = ic('M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z');
 const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
 const nice = d => { const [y, m, x] = d.split('-'); return new Date(y, m - 1, x).toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'}); };
 const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'");
@@ -41,7 +41,7 @@ const newId = () => 't' + Date.now().toString(36) + Math.random().toString(36).s
 
 // ── State ────────────────────────────────────────────────────────────────────
 const B = new Map(D.bottles.map(b => [b.n, b])), R = D.rank, T = D.tastings;
-const S = {v: D.view === 'ranks' ? 'ranks' : 'pick', st: [], cur: null, q: '', cat: '', list: '', busy: false};
+const S = {v: D.view === 'ranks' ? 'ranks' : 'pick', st: [], cur: null, q: '', cat: '', list: '', fl: {}, busy: false};
 const found = {};                    // lookup results still open to a closer look, by bottle name
 const DRAFT = 'lloid-tasting-draft'; // a tasting survives a locked phone or a lost connection
 try { S.cur = HOST ? JSON.parse(localStorage.getItem(DRAFT)) : null; } catch (e) { /* no storage */ }
@@ -87,14 +87,53 @@ async function api(url, body) {
   return data;
 }
 
+// ── Filters on a ranking ─────────────────────────────────────────────────────
+// Each group reads the options a bottle has from its details. Any option within a group
+// counts ("Jamaica or Haiti"); every group with a choice must match ("Jamaica" and "Unaged").
+const tidy = s => (s || '').trim();
+const abv = b => parseFloat((/\d+(\.\d+)?/.exec(b.v) || [])[0]) || 0;
+// Youngest age stated, in years. "Blend of 7 year rye (90%)" is 7; "29 months" is under 5.
+const years = b => {
+  const n = [...(b.a || '').matchAll(/(\d+(?:\.\d+)?)(?!\s*%|\d|\.\d)/g)].map(m => +m[1]);
+  return n.length ? Math.min(...n) / (/month/i.test(b.a) ? 12 : 1) : null;
+};
+const unaged = b => /unaged|\bblanco?\b|\bplata\b/i.test(b.s + ' ' + b.a) && !years(b);
+const band = (n, l) => (l.find(x => n < x[0]) || l[l.length - 1])[1];
+const PLACE = [[/^(united states.*|u\.?s\.?a?\.?)$/i, 'USA'], [/multi/i, 'Several countries'], [/^r[ée]union/i, 'Réunion'], [/^trinidad/i, 'Trinidad and Tobago']];
+const TYPES = [['Agricole', /agricole/i], ['Clairin', /clairin/i], ['Cachaça', /cacha/i], ['Charanda', /charanda/i], ['Aguardiente de caña', /ag[ui]*ardiente/i], ['Arrack', /arrack/i], ['High ester', /high ester|grand ar[oô]me/i], ['Pot still', /\bpot\b/i], ['Cane juice', /cane juice/i],
+  ['Bourbon', /bourbon/i], ['Wheated', /wheated/i], ['Rye', /\brye\b/i], ['Wheat whiskey', /wheat whisk/i], ['Scotch', /scotch/i], ['Irish', /irish/i], ['Japanese', /japanese/i], ['Single barrel', /single barrel/i], ['Cask strength', /cask strength/i], ['Cask finished', /finished/i],
+  ['Tequila', /tequila/i], ['Mezcal', /mezcal/i], ['Sotol', /sotol/i], ['Destilado de agave', /d[ei]stilado/i]];
+const styleOf = b => {
+  const hit = TYPES.filter(t => t[1].test(b.s)).map(t => t[0]);
+  // Plain "Aged Rum" says nothing the aging filter doesn't
+  return hit.length ? hit : b.s && !/^(lightly )?(un)?aged|^rh?um$/i.test(b.s) ? [cap(tidy(b.s))] : [];
+};
+const YEARS = [[5, 'Under 5 years'], [10, '5 to 9 years'], [16, '10 to 15 years'], [1e9, '16 years and up']];
+const PROOF = [[43, 'Under 43%'], [50, '43 to 49.9%'], [57, '50 to 56.9%'], [63, '57 to 62.9%'], [1e9, '63% and up']];
+const FILT = {
+  country: ['Country', b => { const o = tidy(b.o); return o ? [(PLACE.find(p => p[0].test(o)) || [0, o])[1]] : []; }],
+  style: ['Style', styleOf],
+  aging: ['Aging', b => unaged(b) ? ['Unaged'] : years(b) || b.c === 'Whiskey' || /\baged|vieux|reposado|a[ñn]ejo/i.test(b.s) ? ['Aged'] : [], ['Unaged', 'Aged']],
+  years: ['Age', b => years(b) ? [band(years(b), YEARS)] : [], YEARS.map(x => x[1])],
+  abv: ['ABV', b => abv(b) ? [band(abv(b), PROOF)] : [], PROOF.map(x => x[1])],
+  region: ['Region', b => { const g = tidy((b.g || '').split(',').pop()); return g ? [g] : []; }],
+  maker: ['Producer', b => tidy(b.p) ? [tidy(b.p)] : []],
+  shelf: ['Bottle', b => [b.own ? 'On the shelf' : 'Not on the shelf'], ['On the shelf', 'Not on the shelf']]
+};
+const picked = () => Object.entries(S.fl).flatMap(([g, l]) => l.map(o => [g, o]));
+const inList = () => D.lists.find(l => l.id === S.list);
+// The chosen spirit's ranking, best first, after the filters. `but` leaves one group out, for its counts.
+const filtered = but => (R[S.cat] || []).filter(n => (!inList() || inList().members.includes(n)) &&
+  Object.entries(S.fl).every(([g, l]) => g === but || !l.length || FILT[g][1](bot(n)).some(o => l.includes(o))));
+
 // ── Pieces ───────────────────────────────────────────────────────────────────
 const back = (t, extra = '') => `<div class="t-row"><button class="t-icon t-back" data-a="back" aria-label="Back">${BACK}</button><div class="t-grow">${t}</div>${extra}</div>`;
 const home = () => HOST ? `<div class="t-seg">${[['pick', 'Taste'], ['log', 'Tastings'], ['ranks', 'Rankings']].map(([v, l]) => `<button data-a="home" data-v="${v}" aria-pressed="${S.v === v}">${l}</button>`).join('')}</div>` : '<h1>Bottle rankings</h1>';
 const chips = (l, on, act = 'flav') => l.map(n => `<button class="t-chip" data-a="${act}" data-v="${esc(n)}" aria-pressed="${!!on(n)}">${esc(cap(n))}</button>`).join('');
-const bitem = (b, act, left = '') => `<button class="t-item" data-a="${act}" data-v="${esc(b.n)}">${left}<span class="t-grow"><b>${esc(b.n)}</b><span class="t-sm t-dim">${esc(meta(b))}</span></span></button>`;
+const bitem = (b, act, left = '', right = '') => `<button class="t-item" data-a="${act}" data-v="${esc(b.n)}">${left}<span class="t-grow"><b>${esc(b.n)}</b><span class="t-sm t-dim">${esc(meta(b))}</span></span>${right}</button>`;
 const verds = v => `<div class="t-verd">${VER.map(([k, l]) => `<button data-a="verd" data-v="${k}" aria-pressed="${k === v}">${l}</button>`).join('')}</div>`;
 const when = t => `${t.old ? 'From your bottle notes, last edited ' : ''}${nice(t.d)}${t.w ? ' at ' + esc(t.w) : ''}`;
-const sl = (a, n) => `<div class="t-sl ${n ? 'on' : ''}" role="slider" tabindex="0" data-k="${a}" aria-label="${a}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${n}" aria-valuetext="${WORD[n]}" style="--c:${AX[a] || '#80553a'}"><i style="width:${n * 20}%"></i>${[1, 2, 3, 4].map(k => `<u style="left:calc(${k * 20}% - 2px)"></u>`).join('')}<span>${a}<em>${WORD[n]}</em></span></div>`;
+const sl = (a, n) => `<div class="t-sl ${n ? 'on' : ''}" role="slider" tabindex="0" data-k="${a}" aria-label="${a}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${n}" aria-valuetext="${n || 'Not rated'}" style="--c:${AX[a] || '#80553a'}"><i style="width:${n * 20}%"></i><span>${a}</span><div class="t-nums" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<b class="${k === n ? 'on' : ''}">${k}</b>`).join('')}</div></div>`;
 function about(b, big) {
   const guesses = Object.keys(F).filter(f => (b.src || {})[f] === 'inferred' && b[F[f]]).map(f => f.toLowerCase());
   return (big ? `<h1>${esc(b.n)}</h1>` : `<b class="t-name">${esc(b.n)}</b>`) +
@@ -106,7 +145,7 @@ function tcard(t) {
     const s = Object.entries(x.s || {});
     if (!s.length && !x.f.length && !x.r) return '';
     return `<p style="font-weight:650;margin:8px 0 6px">${STG[i]}</p>` +
-      (s.length ? `<div class="t-mini">${s.map(([a, n]) => `<span>${esc(a)}</span><div role="img" aria-label="${n} of 5"><i style="width:${n * 20}%;--c:${AX[a] || '#80553a'}"></i></div>`).join('')}</div>` : '') +
+      (s.length ? `<div class="t-mini">${s.map(([a, n]) => `<span>${esc(a)}</span><div role="img" aria-label="${n} of 5"><i style="width:${n * 20}%;--c:${AX[a] || '#80553a'}"></i></div><b aria-hidden="true">${n}</b>`).join('')}</div>` : '') +
       (x.f.length ? `<p class="t-sm" style="margin-top:6px">${esc(cap(x.f.join(', ')))}</p>` : '') + (x.r ? `<p class="t-sm">${esc(x.r)}</p>` : '');
   }).join('');
   return `<div class="t-card"><p class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</p>${parts || (t.c ? '' : '<p style="margin-top:6px">No sliders or flavors this time.</p>')}${t.c ? `<p style="margin-top:10px;white-space:pre-line">${esc(t.c)}</p>` : ''}` +
@@ -216,13 +255,29 @@ const V = {
   },
   log: () => [home(), T.length ? '<div style="height:10px"></div>' + T.map(t => `<button class="t-card" data-a="bottle" data-v="${esc(t.b)}"><b class="t-name">${esc(t.b)}</b><span class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</span><span class="t-sm" style="display:block;margin-top:8px">${esc(cap([...new Set(t.x.flatMap(x => x.f))].slice(0, 7).join(', ')) || (t.c || t.x.map(x => x.r).find(Boolean) || '').replace(/^(.{110}\S*).+$/s, '$1…') || 'No flavors picked')}</span></button>`).join('') : '<p class="t-dim" style="margin-top:20px">Nothing tasted yet. What’ll it be?</p>', ''],
   ranks() {
-    const cats = Object.keys(R).filter(c => R[c].length).sort((a, b) => R[b].length - R[a].length), r = R[S.cat] || [];
-    const lists = D.lists.filter(l => r.some(n => l.members.includes(n)) || (HOST && !l.members.length)), f = lists.find(l => l.id === S.list), l = f ? r.filter(n => f.members.includes(n)) : r;
+    const cats = Object.keys(R).filter(c => R[c].length).sort((a, b) => R[b].length - R[a].length), r = R[S.cat] || [], f = inList(), on = picked(), l = filtered(), some = f || on.length;
+    const off = (g, o, t) => `<button class="t-chip" aria-pressed="true" data-a="unfilt" data-v="${esc(g + '|' + o)}" aria-label="Remove ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`;
     return [home() + `<div class="t-scroll" style="margin-top:10px">${chips(cats, n => n === S.cat, 'cat')}</div>`,
-      `<div class="t-scroll" style="margin-bottom:8px"><button class="t-chip" data-a="list" data-v="" aria-pressed="${!f}">All</button>${lists.map(x => `<button class="t-chip" data-a="list" data-v="${esc(x.id)}" aria-pressed="${x === f}">${esc(x.name)}</button>`).join('')}${HOST ? `<button class="t-chip" data-a="newlist">${PLUS}New list</button>` : ''}</div>
-      <p class="t-sm t-dim">${l.length} ${l.length === 1 ? 'bottle' : 'bottles'}${f ? `, in the same order as ${HOST ? 'your' : 'the'} full ${esc(S.cat.toLowerCase())} ranking${f.auto ? '. Lloid fills this list.' : HOST ? '. Open a bottle to add it to this list.' : ''}` : ''}</p>` +
-      l.map((n, i) => bitem(bot(n), 'bottle', `<span class="t-num">${i + 1}</span>`)).join('') +
-      (HOST && f ? `<button class="t-link" style="margin-top:14px" data-a="droplist">${S.sure === 'list' ? 'Tap again to delete. The bottles keep their ranks.' : 'Delete this list'}</button>` : ''), ''];
+      `<div class="t-wrap" style="margin:3px 0 12px"><button class="t-chip" data-a="filter">${FILTER}Filter</button>${f ? off('list', f.id, f.name) : ''}${on.map(([g, o]) => off(g, o, o)).join('')}${on.length + !!f > 1 ? '<button class="t-link" data-a="clear">Clear all</button>' : ''}</div>
+      <p class="t-sm t-dim">${some ? `${l.length} of ${r.length} bottles, best first` : `${r.length} ${r.length === 1 ? 'bottle' : 'bottles'}, best first`}${f && !f.auto && HOST ? '. Open a bottle to add it to this list or take it off.' : ''}</p>` +
+      (l.length ? l.map((n, i) => bitem(bot(n), 'bottle', `<span class="t-num">${i + 1}</span>`, some ? `<span class="t-sm t-dim">#${r.indexOf(n) + 1} overall</span>` : '')).join('') : `<p style="margin-top:20px">${on.length ? 'No ranked bottle fits all of that. Take a filter off.' : 'No bottles here yet.'}</p>`) +
+      (HOST && f && !f.auto ? `<button class="t-link" style="margin-top:14px" data-a="droplist">${S.sure === 'list' ? 'Tap again to delete. The bottles keep their ranks.' : 'Delete this list'}</button>` : ''), ''];
+  },
+  filter() {
+    const r = (R[S.cat] || []).map(bot), n = filtered().length, mine = D.lists.filter(l => !l.auto || l.id === S.list);
+    const chip = (a, v, t, c, on) => `<button class="t-chip" data-a="${a}" data-v="${esc(v)}" aria-pressed="${on}" ${c || on ? '' : 'disabled'}>${esc(t)}<span class="t-ct">${c}</span></button>`;
+    const groups = Object.entries(FILT).map(([g, [title, get, order]]) => {
+      const all = {}, now = {}, on = S.fl[g] || [];
+      r.forEach(b => get(b).forEach(o => { all[o] = (all[o] || 0) + 1; }));
+      filtered(g).forEach(x => get(bot(x)).forEach(o => { now[o] = (now[o] || 0) + 1; }));
+      const opts = order ? order.filter(o => all[o]) : Object.keys(all).sort((a, b) => all[b] - all[a] || a.localeCompare(b));
+      if (opts.length < 2 && !on.length) return '';
+      const cut = opts.length > 10 && S.more !== g ? opts.filter((o, i) => i < 8 || on.includes(o)) : opts;
+      return `<h2>${title}</h2><div class="t-wrap">${cut.map(o => chip('filt', g + '|' + o, o, now[o] || 0, on.includes(o))).join('')}${cut.length < opts.length ? `<button class="t-link" data-a="morefilt" data-v="${g}">${opts.length - cut.length} more</button>` : ''}</div>`;
+    }).join('');
+    return [back(`<h1>Filter ${esc(S.cat.toLowerCase())}</h1>`, picked().length || S.list ? '<button class="t-link" data-a="clear">Clear all</button>' : ''),
+      groups + (mine.length || HOST ? `<h2>${HOST ? 'Your lists' : 'Lists'}</h2><div class="t-wrap">${mine.map(l => { const c = r.filter(b => l.members.includes(b.n)).length; return `<button class="t-chip" data-a="list" data-v="${esc(l.id)}" aria-pressed="${l.id === S.list}">${esc(l.name)}<span class="t-ct">${c}</span></button>`; }).join('')}${HOST ? `<button class="t-chip" data-a="newlist">${PLUS}New list</button>` : ''}</div>` : ''),
+      `<button class="btn btn-primary t-full" data-a="back">Show ${n} ${n === 1 ? 'bottle' : 'bottles'}</button>`];
   },
   newlist: () => [back('<h1>New list</h1>'), '<input type="text" id="ln" maxlength="60" placeholder="Rums for a Daiquiri" aria-label="List name" autocomplete="off" style="margin-top:12px"><p class="t-sm t-dim" style="margin-top:10px">Then open any ranked bottle to add it.</p>', '<button class="btn btn-primary t-full" data-a="makelist">Create list</button>'],
   duel() {
@@ -352,7 +407,7 @@ async function place(at) {
   const ok = await putAt(d.b, d.r, at, d.log);
   S.busy = false;
   if (!ok) { if (d.h.length) A.undo(); else goBack(); return draw(); }
-  S.b = d.b; S.du = null; S.v = 'ranked'; S.st = ['ranks']; S.cat = bot(d.b).c; S.list = '';
+  S.b = d.b; S.du = null; S.v = 'ranked'; S.st = ['ranks']; S.cat = bot(d.b).c; A.clear();
   draw();
 }
 const snap = d => { const {h, r, ...o} = d; d.h.push(JSON.stringify(o)); };
@@ -445,14 +500,19 @@ const A = {
     } catch (e) { showToast(e.message, 'error'); }
     S.busy = false;
   },
-  cat(c) { S.cat = c; S.list = ''; S.sure = ''; },
-  list(l) { S.list = l; S.sure = ''; },
+  cat(c) { S.cat = c; A.clear(); },
+  list(l) { S.list = S.list === l ? '' : l; S.sure = ''; },
+  filter() { S.more = ''; go('filter'); },
+  filt(v) { const k = v.indexOf('|'), g = v.slice(0, k), o = v.slice(k + 1), l = S.fl[g] || []; S.fl[g] = l.includes(o) ? l.filter(x => x !== o) : [...l, o]; },
+  unfilt(v) { if (v.startsWith('list|')) A.list(S.list); else A.filt(v); },
+  clear() { S.fl = {}; S.list = ''; S.sure = ''; },
+  morefilt(g) { S.more = g; },
   newlist() { go('newlist'); },
   async makelist() {
     const fd = new FormData(); fd.append('name', $('#ln').value.trim());
     const data = await api('/leagues/create', fd);
     if (!data) return false;
-    D.lists.push({id: data.league.id, name: data.league.name, auto: false, members: []}); S.list = data.league.id;
+    D.lists.push({id: data.league.id, name: data.league.name, auto: false, members: []}); S.list = data.league.id; S.fl = {};
     return A.back();
   },
   async droplist() { if (sure('list') && await api(`/leagues/${S.list}/delete`, {})) { D.lists = D.lists.filter(l => l.id !== S.list); S.list = ''; } },
@@ -499,8 +559,8 @@ function setS(el, n) {
   n ? s[a] = n : delete s[a];
   el.classList.toggle('on', !!n);
   el.querySelector('i').style.width = n * 20 + '%';
-  el.querySelector('em').textContent = WORD[n];
-  el.setAttribute('aria-valuenow', n); el.setAttribute('aria-valuetext', WORD[n]);
+  el.querySelectorAll('.t-nums b').forEach((b, k) => b.classList.toggle('on', k + 1 === n));
+  el.setAttribute('aria-valuenow', n); el.setAttribute('aria-valuetext', n || 'Not rated');
   keep();
 }
 const at = (e, el) => { const r = el.getBoundingClientRect(), f = (e.clientX - r.left) / r.width; return f < .03 ? 0 : Math.max(1, Math.min(5, Math.ceil(f * 5))); };

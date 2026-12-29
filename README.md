@@ -63,7 +63,7 @@ Save named collections of cocktails (e.g. "Friday Night", "Tiki Party"). Each li
 ### Taste & Rank
 - **Taste** any bottle, on your shelf or at a bar: photograph the label or type a name and start. Lloid looks up the details meanwhile
 - Up to five sliders each for nose, palate and finish, then flavor families that open up to three levels, then your own notes. Save at any point
-- **Rank** a bottle with quick match-ups. Each answer halves the list, so it takes 7 or 8 taps for 150 bottles. Each spirit has one ranking, and lists such as Jamaican Rum are views of it
+- **Rank** a bottle with quick match-ups. Each answer halves the list, so it takes 7 or 8 taps for 150 bottles. Each spirit has one ranking, and you can filter it by country, style, age, ABV and more, for example to unaged Jamaican rums
 - Bottles you don't own keep their details and can be added to the shelf in one tap. They never count toward Can Make
 
 ### Ask Lloid (AI)
