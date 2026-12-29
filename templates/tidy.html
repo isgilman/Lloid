@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Recipe tidy-up — Lloid{% endblock %}
+
+{% block content %}
+<div class="page-container page-container-narrow">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Recipe tidy-up</h1>
+      <p class="page-subtitle">Recipes get the house wording when you save them. Once a month Lloid also checks all recipes and tasting notes. It backs up first and changes only wording, never an ounce amount.</p>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h2 class="settings-section-title">Last run</h2>
+    {% if not ready %}
+    <p class="page-subtitle">Not started yet. It begins after the first clean-up has been run on the Mac.</p>
+    {% else %}
+    {% if at %}
+    <p class="page-subtitle">{{ at.strftime('%B') }} {{ at.day }}, {{ at.year }}. The next one is due {{ due.strftime('%B') }} {{ due.day }}.</p>
+    {% if state.recipes or state.bottles %}
+    <details style="margin:12px 0"><summary>{{ state.recipes | length }} recipe{{ 's' if state.recipes | length != 1 }} and {{ state.bottles | length }} bottle{{ 's' if state.bottles | length != 1 }} changed</summary>
+      <p class="page-subtitle">{{ (state.recipes + state.bottles) | join(', ') }}</p>
+    </details>
+    {% else %}
+    <p class="page-subtitle">Nothing needed changing.</p>
+    {% endif %}
+    {% endif %}
+    <form method="post" style="margin-top:16px"><button type="submit" class="btn btn-ghost">Run it now</button></form>
+    {% endif %}
+  </div>
+
+  <div class="settings-section">
+    <h2 class="settings-section-title">For you to decide</h2>
+    {% for q in items %}
+    <div style="padding:14px 0;border-top:1px solid var(--border)">
+      <p style="margin:0 0 8px">{{ q.text }}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        {% for id in q.ids %}<a class="btn btn-ghost btn-sm" href="{{ url_for('cocktail_detail', cocktail_id=id) }}">Open {{ names.get(id, id) }}</a>{% endfor %}
+        <form method="post" style="margin:0"><input type="hidden" name="leave" value="{{ q.key }}"><button type="submit" class="btn btn-ghost btn-sm">Leave as is</button></form>
+      </div>
+    </div>
+    {% else %}
+    <p class="page-subtitle">Nothing to look at.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

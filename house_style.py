@@ -14,7 +14,7 @@ _SMALL = {'a', 'an', 'and', 'the', 'of', 'in', 'on', 'at', 'to', 'for', 'or', 'w
 
 
 def plain(text):
-    text = (text or '').replace('’', "'").replace('‘', "'").replace('\u2009', ' ').replace('\u00a0', ' ')
+    text = str(text or '').replace('’', "'").replace('‘', "'").replace('\u2009', ' ').replace('\u00a0', ' ')
     return re.sub(r'\s+', ' ', text).strip()
 
 
@@ -395,6 +395,8 @@ Peach Liqueur <- Massenez Crème de Pêche = Massenez | Massenez Crème de Pích
 Tiki Bitters <- Bittermens 'Elemakule Tiki Bitters = Bittermens 'Elemakule
 Islay Scotch <- Islay Single Malt Scotch
 Lime Twist <- Lime Twists
+Aged St. Lucia Rum <- Aged Saint Lucia Rum
+Chili Bitters <- Chile Bitters
 Walnut Liqueur <- Nux Alpina Walnut Liqueur = Nux Alpina
 Pamplemousse Liqueur <- Combier Pamplemousse Rose Liqueur = Combier
 Swedish Punsch <- Kronan Swedish Punsch = Kronan
