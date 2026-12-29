@@ -1866,73 +1866,44 @@ details[open] .history-toggle::before { transform: rotate(90deg); }
 
 /* ── Feedback bar ─────────────────────────────────────────────────────────── */
 
+/* One row under the recipe: Tried | Like | Dislike | Needs Work | heart. It has to fit a
+   390px phone with everything showing, so the buttons share one outline. */
 .feedback-bar {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 28px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  margin-bottom: 24px;
-  flex-wrap: wrap;
+  border-radius: 999px;
+  overflow: hidden;
 }
+.feedback-rating-group { display: none; }
+.feedback-rating-group.visible { display: flex; flex: 1 1 auto; }
 
-.feedback-tried-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.feedback-tried-btn, .feedback-rating-btn, .feedback-fav-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  background: none;
+  border: 0;
+  color: var(--text-sec);
   font-size: 13.5px;
-  color: var(--text-sec);
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 6px 14px;
-  transition: all var(--transition);
   white-space: nowrap;
+  transition: background var(--transition), color var(--transition);
 }
-.feedback-tried-btn:hover { border-color: var(--border-light); color: var(--text); }
-.feedback-tried-btn.active {
-  background: var(--green-bg);
-  border-color: var(--green);
-  color: var(--green);
+.feedback-tried-btn { padding-left: 16px; }
+.feedback-fav-btn { flex: 0 0 auto; padding-right: 16px; font-size: 18px; line-height: 1; }
+.feedback-rating-btn, .feedback-fav-btn { border-left: 1px solid var(--border); }
+@media (hover: hover) {
+  .feedback-bar button:hover { color: var(--text); background: var(--card-hover); }
 }
-
-.feedback-rating-group {
-  gap: 5px;
-  align-items: center;
-  display: none;
-}
-.feedback-rating-group.visible { display: flex; }
-
-.feedback-rating-btn {
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--text-sec);
-  font-size: 13px;
-  padding: 5px 12px;
-  transition: all var(--transition);
-  white-space: nowrap;
-}
-.feedback-rating-btn:hover { border-color: var(--border-light); color: var(--text); }
-.feedback-rating-btn.active-like    { background: var(--green-bg); border-color: var(--green); color: var(--green); }
-.feedback-rating-btn.active-dislike { background: var(--red-bg); border-color: var(--red); color: var(--red); }
-.feedback-rating-btn.active-needs   { background: rgba(255,180,50,.10); border-color: rgba(255,180,50,.5); color: #ffb432; }
-
-.feedback-fav-btn {
-  margin-left: auto;
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--text-sec);
-  font-size: 16px;
-  line-height: 1;
-  padding: 5px 12px;
-  transition: all var(--transition);
-}
-.feedback-fav-btn:hover { border-color: var(--border-light); color: var(--text); }
-.feedback-fav-btn.active { color: #e6305a; border-color: rgba(230,48,90,.5); background: rgba(230,48,90,.08); }
+.feedback-bar button:focus-visible { outline-offset: -3px; }
+.feedback-bar .active, .feedback-bar .active-like { background: var(--green-bg); color: var(--green); }
+.feedback-bar .active-dislike { background: var(--red-bg); color: var(--red); }
+.feedback-bar .active-needs { background: var(--accent-bg); color: var(--accent-light); }
+.feedback-bar .feedback-fav-btn.active { background: rgba(230,48,90,.12); color: #f0577b; }
 
 
 /* ── Pantry standard item stock toggles ──────────────────────────────────── */
@@ -3480,10 +3451,9 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent-light) !i
   .ingredient-unit { font-size: 13px; }
   .ingredient-notes { font-size: 13.5px; }
   .serving-btn { min-width: 44px; min-height: 36px; font-size: 14px; }
-  .feedback-bar { padding: 10px; gap: 8px; }
-  .feedback-tried-btn, .feedback-rating-btn, .feedback-fav-btn { min-height: 40px; }
-  .feedback-rating-group.visible { order: 3; flex: 1 0 100%; }
-  .feedback-rating-btn { flex: 1; }
+  .feedback-tried-btn, .feedback-rating-btn, .feedback-fav-btn { padding-inline: 8px; }
+  .feedback-tried-btn { padding-left: 12px; }
+  .feedback-fav-btn { padding-right: 12px; }
 
   /* Home and recipe drawings */
   .rail { margin-inline: -16px; padding-inline: 16px; }
