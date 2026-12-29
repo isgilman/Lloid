@@ -51,3 +51,9 @@ def test_new_cards_start_out_of_stock_and_never_replace_one(tmp_path):
     assert got == {'Ginger Syrup': ('my way', True), 'Cumin Syrup': ('book way', False)}
     C.apply(conn, tmp_path, p, F.NOTE)
     assert not F.plan(conn, tmp_path, {**fixes(), 'new': new})[0]['files']
+
+
+def test_a_recipe_only_fills_an_empty_card(tmp_path):
+    f = {'recipe': 'wash it'}
+    assert F.fix(card('a', ''), f)[0]['recipe'] == 'wash it'
+    assert F.fix(card('a', 'my way'), f)[0]['recipe'] == 'my way'

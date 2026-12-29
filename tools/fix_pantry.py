@@ -34,6 +34,8 @@ def tidy(text):
 def fix(card, f):
     """(the corrected card, the words that were not found)"""
     new, lost = {**card, 'recipe': tidy(card['recipe'])}, []
+    if not new['recipe']:
+        new['recipe'] = f.get('recipe', '')  # for a card with no recipe, never over one
     for old, to in f.get('edits', []):
         if new['recipe'].count(old) == 1 and not (to and to in new['recipe'] and old in to):
             new['recipe'] = new['recipe'].replace(old, to)
