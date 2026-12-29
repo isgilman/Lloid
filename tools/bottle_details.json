@@ -1,0 +1,3602 @@
+{
+ "csv": [
+  {
+   "bottle": "Fiesta en la Montaña",
+   "field": "Region",
+   "old": "Jalisco (Región Sur)",
+   "new": "Jalisco",
+   "why": "State only",
+   "source": ""
+  },
+  {
+   "bottle": "Pechotierra Ensamble",
+   "field": "Style",
+   "old": "Distilado de Maguey",
+   "new": "Destilado de Maguey",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Por Siempre Sotol",
+   "field": "ABV",
+   "old": "40%",
+   "new": "45%",
+   "why": "Strength",
+   "source": "https://mezcalreviews.com/mezcal/sotol-por-siempre"
+  },
+  {
+   "bottle": "Por Siempre Sotol",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "why": "Joven, unaged",
+   "source": "https://mezcalreviews.com/mezcal/sotol-por-siempre"
+  },
+  {
+   "bottle": "Por Siempre Sotol",
+   "field": "Producer",
+   "old": "",
+   "new": "Compañía Elaboradora de Sotol",
+   "why": "Producer was blank",
+   "source": ""
+  },
+  {
+   "bottle": "Tequila Ocho Plata",
+   "field": "Style",
+   "old": "Blanco tequila",
+   "new": "Blanco Tequila",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Amaro Sfumato Rabarbaro",
+   "field": "Region",
+   "old": "Piedmont",
+   "new": "Trentino-Alto Adige",
+   "why": "Cappelletti is in Aldeno, near Trento",
+   "source": "https://alpenz.com/product-sfumato.html"
+  },
+  {
+   "bottle": "Amaro di Angostura",
+   "field": "Country",
+   "old": "Trinidad",
+   "new": "Trinidad and Tobago",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Amaro di Angostura",
+   "field": "Region",
+   "old": "",
+   "new": "Port of Spain",
+   "why": "From its distillery, Angostura",
+   "source": ""
+  },
+  {
+   "bottle": "Branca Menta",
+   "field": "Region",
+   "old": "Milan",
+   "new": "Lombardy",
+   "why": "Milan is the city",
+   "source": ""
+  },
+  {
+   "bottle": "China-China",
+   "field": "Country",
+   "old": "USA",
+   "new": "France",
+   "why": "Made by Bigallet in Isère, France",
+   "source": ""
+  },
+  {
+   "bottle": "Fernet Branca",
+   "field": "Region",
+   "old": "Milan",
+   "new": "Lombardy",
+   "why": "Milan is the city",
+   "source": ""
+  },
+  {
+   "bottle": "Très Pomme de Christian Drouin",
+   "field": "Age",
+   "old": "2 years",
+   "new": "2",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "00 Cyril Zangs Cider Eau De Vie",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "why": "Not barrel aged",
+   "source": "https://astorwines.com/item/34675"
+  },
+  {
+   "bottle": "00 Cyril Zangs Cider Eau De Vie",
+   "field": "Producer",
+   "old": "",
+   "new": "Cyril Zangs",
+   "why": "Producer was blank",
+   "source": ""
+  },
+  {
+   "bottle": "00 Cyril Zangs Cider Eau De Vie",
+   "field": "Style",
+   "old": "Calvados",
+   "new": "Apple Eau de Vie",
+   "why": "Never barrel aged, so not Calvados",
+   "source": "https://astorwines.com/item/34675"
+  },
+  {
+   "bottle": "Chinola Passion Fruit",
+   "field": "ABV",
+   "old": "20%",
+   "new": "21%",
+   "why": "Strength",
+   "source": "https://www.diffordsguide.com/beer-wine-spirits/7379/chinola-passion-fruit-liqueur"
+  },
+  {
+   "bottle": "Luxardo Maraschino",
+   "field": "Style",
+   "old": "Cherry liqueur",
+   "new": "Cherry Liqueur",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Midori Melon",
+   "field": "Producer",
+   "old": "",
+   "new": "Suntory",
+   "why": "Producer was blank",
+   "source": ""
+  },
+  {
+   "bottle": "Rothman & Winter Orchard Apricot",
+   "field": "ABV",
+   "old": "22%",
+   "new": "24%",
+   "why": "Strength",
+   "source": "https://alpenz.com/product-orchard_apricot.html"
+  },
+  {
+   "bottle": "Rothman & Winter Orchard Apricot",
+   "field": "Region",
+   "old": "",
+   "new": "Upper Austria",
+   "why": "Made by Purkhart in Upper Austria",
+   "source": "https://alpenz.com/product-orchard_apricot.html"
+  },
+  {
+   "bottle": "Tempus Fugit Crème de Noyaux",
+   "field": "Producer",
+   "old": "",
+   "new": "Tempus Fugit",
+   "why": "Producer was blank",
+   "source": ""
+  },
+  {
+   "bottle": "Oxford Botanic Garden Physic Gin",
+   "field": "Producer",
+   "old": "Oxford Botanic Garden",
+   "new": "Oxford Artisan Distillery",
+   "why": "The gin is a brand; its linked distillery is the maker",
+   "source": ""
+  },
+  {
+   "bottle": "Ancho Reyes Verde Chile Poblano Liqueur",
+   "field": "Producer",
+   "old": "",
+   "new": "Ancho Reyes",
+   "why": "Producer was blank",
+   "source": ""
+  },
+  {
+   "bottle": "Ancho Reyes Verde Chile Poblano Liqueur",
+   "field": "Style",
+   "old": "Chile liqueur",
+   "new": "Chile Liqueur",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Chartreuse Elixir 1605",
+   "field": "ABV",
+   "old": "69%",
+   "new": "56%",
+   "why": "69% belongs to the Élixir Végétal, a different product",
+   "source": "https://www.diffordsguide.com/beer-wine-spirits/2896/chartreuse-1605-liqueur-delixir"
+  },
+  {
+   "bottle": "Eastern Kille Genepy L’epicca",
+   "field": "Producer",
+   "old": "",
+   "new": "Eastern Kille",
+   "why": "Producer was blank",
+   "source": ""
+  },
+  {
+   "bottle": "Giffard Crème de Cacao",
+   "field": "Producer",
+   "old": "",
+   "new": "Giffard",
+   "why": "Producer was blank",
+   "source": ""
+  },
+  {
+   "bottle": "St. Elizabeth Allspice Dram",
+   "field": "Country",
+   "old": "Jamaica",
+   "new": "Austria",
+   "why": "Listed by the importer under Austria, from Jamaican rum",
+   "source": "https://www.alpenz.com/product-allspice.html"
+  },
+  {
+   "bottle": "Zirbenz Stone Pine Liqueur",
+   "field": "ABV",
+   "old": "40%",
+   "new": "35%",
+   "why": "Strength",
+   "source": "https://alpenz.com/product-zirbenz.html"
+  },
+  {
+   "bottle": "Zirbenz Stone Pine Liqueur",
+   "field": "Producer",
+   "old": "Zirbenz",
+   "new": "Josef Hofer",
+   "why": "Maker per the importer",
+   "source": "https://alpenz.com/product-zirbenz.html"
+  },
+  {
+   "bottle": "Zirbenz Stone Pine Liqueur",
+   "field": "Region",
+   "old": "Tyrol",
+   "new": "Styria",
+   "why": "Made in Styria",
+   "source": "https://alpenz.com/product-zirbenz.html"
+  },
+  {
+   "bottle": "Seoul Night",
+   "field": "Style",
+   "old": "Cane Spirit",
+   "new": "Plum Spirit",
+   "why": "Distilled from Korean plums",
+   "source": "https://www.lcbo.com/en/seoul-night-plum-spirit-29725"
+  },
+  {
+   "bottle": "Aficianados Group XXX/Six MLMMW7 2010",
+   "field": "Age",
+   "old": "NAS",
+   "new": "9",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/14075/aficianados-group-xxxsix-mlmmw7/"
+  },
+  {
+   "bottle": "Aficionados Grand Arôme",
+   "field": "Region",
+   "old": "",
+   "new": "La Trinité",
+   "why": "From its distillery, Distillerie Le Galion",
+   "source": ""
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #1 (Cañamazo) 2022",
+   "field": "Region",
+   "old": "",
+   "new": "Oaxaca",
+   "why": "From its distillery, Alambique Serrano (Cañada)",
+   "source": ""
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #2 (Venado Temazate) 2022",
+   "field": "Region",
+   "old": "",
+   "new": "Oaxaca",
+   "why": "From its distillery, Alambique Serrano (Cañada)",
+   "source": ""
+  },
+  {
+   "bottle": "Allegheny Distilling Hidden Harbor White Rum",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "why": "Sold unaged",
+   "source": "https://rumx.com/en/rums/13138/allegheny-distilling-hidden-harbor-white-rum/"
+  },
+  {
+   "bottle": "Allegheny Distilling Hidden Harbor White Rum",
+   "field": "Region",
+   "old": "",
+   "new": "Pennsylvania",
+   "why": "Made in Pittsburgh",
+   "source": "https://americanrumreport.com/allegheny-distilling-maggies-farm-rum"
+  },
+  {
+   "bottle": "Allegheny Distilling Hidden Harbor White Rum",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "It is unaged",
+   "source": "https://rumx.com/en/rums/13138/allegheny-distilling-hidden-harbor-white-rum/"
+  },
+  {
+   "bottle": "Appleton Estate 30 Years",
+   "field": "Region",
+   "old": "",
+   "new": "St. Elizabeth",
+   "why": "From its distillery, Appleton Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Appleton Estate Rare Casks 12 Years",
+   "field": "Region",
+   "old": "",
+   "new": "St. Elizabeth",
+   "why": "From its distillery, Appleton Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Appleton Estate Reserve Blend",
+   "field": "Region",
+   "old": "",
+   "new": "St. Elizabeth",
+   "why": "From its distillery, Appleton Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Appleton Estate Signature Blend",
+   "field": "Region",
+   "old": "",
+   "new": "St. Elizabeth",
+   "why": "From its distillery, Appleton Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Asta Morris South Pacific Rasta Morris 2009",
+   "field": "Age",
+   "old": "11 years",
+   "new": "11",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Asta Morris South Pacific Rasta Morris 2009",
+   "field": "Region",
+   "old": "",
+   "new": "Lautoka",
+   "why": "From its distillery, South Pacific Distillers",
+   "source": ""
+  },
+  {
+   "bottle": "Bacardi Carta Blanca",
+   "field": "Region",
+   "old": "",
+   "new": "Cataño",
+   "why": "From its distillery, Bacardí Puerto Rico",
+   "source": ""
+  },
+  {
+   "bottle": "Barbancourt Rhum vieux Réserve du Domaine",
+   "field": "Age",
+   "old": "",
+   "new": "15",
+   "why": "Réserve du Domaine is the 15 year old",
+   "source": "https://www.whisky.fr/en/barbancourt-15-ans-reserve-du-domaine-65107.html"
+  },
+  {
+   "bottle": "Barbancourt Rhum vieux Réserve du Domaine",
+   "field": "Region",
+   "old": "",
+   "new": "Port-au-Prince",
+   "why": "From its distillery, Barbancourt",
+   "source": ""
+  },
+  {
+   "bottle": "Barrell Rum Private Release (Barrell Craft Spirits)",
+   "field": "Producer",
+   "old": "Barrell Rum",
+   "new": "Barrell Craft Spirits",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Beenleigh Transcontinental Rum Line Australia #35 2015",
+   "field": "Age",
+   "old": "NAS",
+   "new": "4",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/564/tcrl-beenleigh-australia-35/"
+  },
+  {
+   "bottle": "Beenleigh Transcontinental Rum Line Australia #35 2015",
+   "field": "Region",
+   "old": "",
+   "new": "Queensland",
+   "why": "From its distillery, Beenleigh Artisan Distillers",
+   "source": ""
+  },
+  {
+   "bottle": "Camazotz Oaxacan Rum",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "why": "Sold unaged",
+   "source": "https://www.rum-x.com/rums/13753/camazotz-oaxacan-rum"
+  },
+  {
+   "bottle": "Camazotz Oaxacan Rum",
+   "field": "Producer",
+   "old": "Camazotz Oaxacan Rum",
+   "new": "Camazotz",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Camazotz Oaxacan Rum",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "It is unaged",
+   "source": "https://www.rum-x.com/rums/13753/camazotz-oaxacan-rum"
+  },
+  {
+   "bottle": "Cambridge Jamaica Pure Single Rum 2010 STC❤️E",
+   "field": "Age",
+   "old": "12 Year",
+   "new": "12",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Caroni La Maison & Velier High Proof Trinidad Rum (US) HTR 2000",
+   "field": "Age",
+   "old": "NAS",
+   "new": "17",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/2167/la-maison-velier-caroni-high-proof-trinidad-rum-us-htr/"
+  },
+  {
+   "bottle": "Caroni La Maison & Velier High Proof Trinidad Rum (US) HTR 2000",
+   "field": "Region",
+   "old": "",
+   "new": "Couva",
+   "why": "From its distillery, Caroni Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Cañada Alambique Serrano \"Cartier 30\"",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "why": "Sold unaged",
+   "source": "https://rumx.com/en/rums/20850/canada-alambique-serrano-cartier-30/"
+  },
+  {
+   "bottle": "Cañada Alambique Serrano \"Cartier 30\"",
+   "field": "Region",
+   "old": "",
+   "new": "Oaxaca",
+   "why": "From its distillery, Alambique Serrano (Cañada)",
+   "source": ""
+  },
+  {
+   "bottle": "Cañada Alambique Serrano \"Cartier 30\"",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "It is unaged",
+   "source": "https://rumx.com/en/rums/20850/canada-alambique-serrano-cartier-30/"
+  },
+  {
+   "bottle": "Cañada Alambique Serrano Zona Verde",
+   "field": "Region",
+   "old": "",
+   "new": "Oaxaca",
+   "why": "From its distillery, Alambique Serrano (Cañada)",
+   "source": ""
+  },
+  {
+   "bottle": "Chalong Bay Overproof 2022",
+   "field": "Region",
+   "old": "",
+   "new": "Phuket",
+   "why": "From its distillery, Chalong Bay Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Chalong Bay Overproof 2022",
+   "field": "Style",
+   "old": "Unaged rum",
+   "new": "Unaged Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Chalong Bay The Spirit Of Phuket Pure Series 2018",
+   "field": "Region",
+   "old": "",
+   "new": "Phuket",
+   "why": "From its distillery, Chalong Bay Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Clairin Le Rocher 2017",
+   "field": "Region",
+   "old": "",
+   "new": "Pignon",
+   "why": "From its distillery, Distillerie Le Rocher (Clairin)",
+   "source": ""
+  },
+  {
+   "bottle": "Clairin Pignon",
+   "field": "Region",
+   "old": "",
+   "new": "Pignon",
+   "why": "From its distillery, Distillerie Malas Auguste (Clairin Pignon)",
+   "source": ""
+  },
+  {
+   "bottle": "Clairin Sajous (Aged: 28 months) 2017",
+   "field": "Age",
+   "old": "NAS",
+   "new": "28 months",
+   "why": "The age is in the name",
+   "source": ""
+  },
+  {
+   "bottle": "Clairin Sajous (Aged: 28 months) 2017",
+   "field": "Region",
+   "old": "",
+   "new": "Saint-Michel-de-l'Attalaye",
+   "why": "From its distillery, Clairin Sajous",
+   "source": ""
+  },
+  {
+   "bottle": "Clairin Sonson 2018",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "Sold unaged",
+   "source": "https://rumx.com/en/rums/9288/velier-sonson-pierre-gilles-clairin-sonson/"
+  },
+  {
+   "bottle": "Clairin Sonson 2018",
+   "field": "Region",
+   "old": "",
+   "new": "Cabaret",
+   "why": "From its distillery, Sonson Pierre Gilles (Clairin Sonson)",
+   "source": ""
+  },
+  {
+   "bottle": "Clairin Vaval Cavaillon 2018",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "Sold unaged",
+   "source": "https://rumx.com/en/rums/795/velier-arawaks-clairin-vaval-cavaillon/"
+  },
+  {
+   "bottle": "Clairin Vaval Cavaillon 2018",
+   "field": "Region",
+   "old": "",
+   "new": "Cavaillon",
+   "why": "From its distillery, Distillerie Arawaks",
+   "source": ""
+  },
+  {
+   "bottle": "Clément Rhum Agricole",
+   "field": "Region",
+   "old": "",
+   "new": "Le François",
+   "why": "From its distillery, Habitation Clément",
+   "source": ""
+  },
+  {
+   "bottle": "Compania Licorera Flor de Caña 4 Años Extra Seco",
+   "field": "Age",
+   "old": "",
+   "new": "4",
+   "why": "The age is in the name",
+   "source": ""
+  },
+  {
+   "bottle": "Compania Licorera Flor de Caña 4 Años Extra Seco",
+   "field": "Producer",
+   "old": "Compania Licorera",
+   "new": "Compañía Licorera de Nicaragua",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Compania Licorera Flor de Caña 4 Años Extra Seco",
+   "field": "Region",
+   "old": "",
+   "new": "Chichigalpa",
+   "why": "From its distillery, Compañía Licorera de Nicaragua",
+   "source": ""
+  },
+  {
+   "bottle": "Compania Licorera Flor de Caña 7 Años Gran Reserva",
+   "field": "Age",
+   "old": "",
+   "new": "7",
+   "why": "The age is in the name",
+   "source": ""
+  },
+  {
+   "bottle": "Compania Licorera Flor de Caña 7 Años Gran Reserva",
+   "field": "Producer",
+   "old": "Compania Licorera",
+   "new": "Compañía Licorera de Nicaragua",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Compania Licorera Flor de Caña 7 Años Gran Reserva",
+   "field": "Region",
+   "old": "",
+   "new": "Chichigalpa",
+   "why": "From its distillery, Compañía Licorera de Nicaragua",
+   "source": ""
+  },
+  {
+   "bottle": "Coppercraft Distillery Coppercraft Distillery Small Batch RUM",
+   "field": "Region",
+   "old": "",
+   "new": "Michigan",
+   "why": "Made in Michigan",
+   "source": ""
+  },
+  {
+   "bottle": "Dead Reckoning Australia Killik",
+   "field": "Producer",
+   "old": "Dead Rechoning",
+   "new": "Dead Reckoning",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Demerara Distillers Ltd El Dorado Cask Strength Single Still Port Mourant PM 2009",
+   "field": "Region",
+   "old": "",
+   "new": "Demerara",
+   "why": "From its distillery, Demerara Distillers Limited",
+   "source": ""
+  },
+  {
+   "bottle": "Demerara Distillers Ltd El Dorado High Ester Blend LBI/DHE 2012",
+   "field": "Age",
+   "old": "NAS",
+   "new": "11",
+   "why": "Age from Rum X",
+   "source": "https://www.rum-x.com/rums/18892/ddl-el-dorado-high-ester-blend-lbidhe/"
+  },
+  {
+   "bottle": "Demerara Distillers Ltd El Dorado High Ester Blend LBI/DHE 2012",
+   "field": "Region",
+   "old": "",
+   "new": "Demerara",
+   "why": "From its distillery, Demerara Distillers Limited",
+   "source": ""
+  },
+  {
+   "bottle": "Doorly's 8",
+   "field": "Region",
+   "old": "",
+   "new": "Christ Church",
+   "why": "From its distillery, Foursquare Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Doorly's 8",
+   "field": "Style",
+   "old": "Aged",
+   "new": "Aged Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Eastern Kille Aged Rum",
+   "field": "Region",
+   "old": "",
+   "new": "Michigan",
+   "why": "Made in Michigan",
+   "source": ""
+  },
+  {
+   "bottle": "El Amparo Rum Ron Equatorial",
+   "field": "Region",
+   "old": "Jipijapa, Manabi",
+   "new": "Manabí",
+   "why": "Province only",
+   "source": ""
+  },
+  {
+   "bottle": "El Amparo Rum Ron Equatorial",
+   "field": "Style",
+   "old": "Aguardiente de caña",
+   "new": "Aguardiente de Caña",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Epris Rolling Fork Spirits Rolling Fork Single Cask 2011",
+   "field": "Age",
+   "old": "NAS",
+   "new": "12",
+   "why": "Age from Rum X",
+   "source": "https://www.rum-x.com/rums/19862/rolling-fork-spirits-epris-rolling-fork-single-cask"
+  },
+  {
+   "bottle": "Ferroni Rhum Cabo Verde Reposé en Dame-Jeanne No. 11",
+   "field": "Region",
+   "old": "Cabo Verde",
+   "new": "",
+   "why": "The field repeated the country",
+   "source": ""
+  },
+  {
+   "bottle": "Ferroni Rhum Cabo Verde Reposé en Dame-Jeanne No. 11",
+   "field": "Style",
+   "old": "Unaged cane juice rum",
+   "new": "Unaged Cane Juice Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Fine Spirits Rum of the World 2018",
+   "field": "Age",
+   "old": "NAS",
+   "new": "3",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/9677/fine-spirits-rum-of-the-world/"
+  },
+  {
+   "bottle": "Five & 20 Spirits Hamilton 86 Demerara River",
+   "field": "Region",
+   "old": "",
+   "new": "Demerara",
+   "why": "From its distillery, Demerara Distillers Limited",
+   "source": ""
+  },
+  {
+   "bottle": "Foursquare & Hampden Probitas",
+   "field": "Producer",
+   "old": "",
+   "new": "Foursquare",
+   "why": "Producer was blank",
+   "source": ""
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XIII 2008",
+   "field": "Age",
+   "old": "NAS",
+   "new": "12",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/3352/foursquare-exceptional-cask-selection-xiii/"
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XIII 2008",
+   "field": "Region",
+   "old": "",
+   "new": "Christ Church",
+   "why": "From its distillery, Foursquare Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XVIII Indelible",
+   "field": "Age",
+   "old": "",
+   "new": "11",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/11117/foursquare-exceptional-cask-selection-xviii-indelible/"
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XVIII Indelible",
+   "field": "Region",
+   "old": "",
+   "new": "Christ Church",
+   "why": "From its distillery, Foursquare Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XX Isonomy 2005",
+   "field": "Age",
+   "old": "NAS",
+   "new": "17",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/11722/foursquare-exceptional-cask-selection-xx-isonomy/"
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XX Isonomy 2005",
+   "field": "Region",
+   "old": "",
+   "new": "Christ Church",
+   "why": "From its distillery, Foursquare Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Foursquare R.L. Seale’s Finest Barbados Rum",
+   "field": "Region",
+   "old": "",
+   "new": "Christ Church",
+   "why": "From its distillery, Foursquare Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Foursquare The Real McCoy 5 Years",
+   "field": "Region",
+   "old": "",
+   "new": "Christ Church",
+   "why": "From its distillery, Foursquare Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Goslings Black Seal Rum",
+   "field": "Region",
+   "old": "",
+   "new": "Hamilton",
+   "why": "From its distillery, Gosling's Rum",
+   "source": ""
+  },
+  {
+   "bottle": "Hamilton 151 Demerara Overproof",
+   "field": "Producer",
+   "old": "Ed Hamilton",
+   "new": "Hamilton Rum",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Hamilton 151 Demerara Overproof",
+   "field": "Region",
+   "old": "",
+   "new": "Demerara",
+   "why": "From its distillery, Demerara Distillers Limited",
+   "source": ""
+  },
+  {
+   "bottle": "Hamilton Beachbum Berry’s Zombie Blend",
+   "field": "Country",
+   "old": "Multi-country Blend",
+   "new": "Multi-Country",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Hamilton Beachbum Berry’s Zombie Blend",
+   "field": "Producer",
+   "old": "",
+   "new": "Hamilton Rum",
+   "why": "Producer was blank",
+   "source": ""
+  },
+  {
+   "bottle": "Hamilton Jamaican Pot Still Black Rum",
+   "field": "Region",
+   "old": "",
+   "new": "St. Catherine",
+   "why": "From its distillery, Worthy Park Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection <>H 2022",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "All eight are unaged",
+   "source": "https://rumx.com/en/rums/14414/hampden-8-marks-collection-h/"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection <>H 2022",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection <>H 2022",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "All eight are unaged",
+   "source": "https://rumx.com/en/rums/14414/hampden-8-marks-collection-h/"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection C<>H 2022",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "All eight are unaged",
+   "source": "https://www.rum-x.com/rums/14416/hampden-8-marks-collection-ch"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection C<>H 2022",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection C<>H 2022",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "All eight are unaged",
+   "source": "https://www.rum-x.com/rums/14416/hampden-8-marks-collection-ch"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection DOK 2022",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "All eight are unaged",
+   "source": "https://www.rum-x.com/rums/14416/hampden-8-marks-collection-ch"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection DOK 2022",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection DOK 2022",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "All eight are unaged",
+   "source": "https://www.rum-x.com/rums/14416/hampden-8-marks-collection-ch"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection HGML 2022",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "All eight are unaged",
+   "source": "https://rumx.com/en/rums/14415/hampden-8-marks-collection-hgml/"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection HGML 2022",
+   "field": "Producer",
+   "old": "Hampden",
+   "new": "Hampden Estate",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection HGML 2022",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection HGML 2022",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "All eight are unaged",
+   "source": "https://rumx.com/en/rums/14415/hampden-8-marks-collection-hgml/"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection HLCF 2022",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "All eight are unaged",
+   "source": "https://rumx.com/en/rums/14413/hampden-8-marks-collection-hlcf/"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection HLCF 2022",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection HLCF 2022",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "All eight are unaged",
+   "source": "https://rumx.com/en/rums/14413/hampden-8-marks-collection-hlcf/"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection LFCH 2022",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "All eight are unaged",
+   "source": "https://www.rum-x.com/rums/14416/hampden-8-marks-collection-ch"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection LFCH 2022",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection LFCH 2022",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "All eight are unaged",
+   "source": "https://www.rum-x.com/rums/14416/hampden-8-marks-collection-ch"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection LROK 2022",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "All eight are unaged",
+   "source": "https://www.rum-x.com/rums/14416/hampden-8-marks-collection-ch"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection LROK 2022",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection LROK 2022",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "All eight are unaged",
+   "source": "https://www.rum-x.com/rums/14416/hampden-8-marks-collection-ch"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection OWH 2022",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "All eight are unaged",
+   "source": "https://www.rum-x.com/rums/14416/hampden-8-marks-collection-ch"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection OWH 2022",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection OWH 2022",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "All eight are unaged",
+   "source": "https://www.rum-x.com/rums/14416/hampden-8-marks-collection-ch"
+  },
+  {
+   "bottle": "Hampden Great House (Distillery Edition 2021)",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden Great House (Distillery Edition 2022)",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden Habitation Velier White LROK 2018",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "A white rum, bottled unaged",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden Habitation Velier White LROK 2018",
+   "field": "Producer",
+   "old": "Hampden",
+   "new": "Hampden Estate",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden Habitation Velier White LROK 2018",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden Habitation Velier White LROK 2018",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "It is unaged",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden Holmes Cay Jamaica C<>H 2007",
+   "field": "Age",
+   "old": "NAS",
+   "new": "15",
+   "why": "15 years old",
+   "source": "https://www.spiritradar.com/rum-db/holmes-cay-2007-hampden-ch-jamaica-single-cask-15yo-65.9-percent-750ml/"
+  },
+  {
+   "bottle": "Hampden Holmes Cay Jamaica C<>H 2007",
+   "field": "Producer",
+   "old": "Hampden",
+   "new": "Hampden Estate",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden Holmes Cay Jamaica C<>H 2007",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden Pure Single Jamaican Rum Overproof",
+   "field": "Age",
+   "old": "8 years",
+   "new": "8",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden Velier Trelawny Endemic Birds (Euphonia) LROK 2010",
+   "field": "Age",
+   "old": "NAS",
+   "new": "10",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/8263/velier-hampden-trelawny-endemic-birds-euphonia-lrok/"
+  },
+  {
+   "bottle": "Hampden Velier Trelawny Endemic Birds (Euphonia) LROK 2010",
+   "field": "Producer",
+   "old": "Hampden",
+   "new": "Hampden Estate",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden Velier Trelawny Endemic Birds (Euphonia) LROK 2010",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Havana Club 7 Años Añejo",
+   "field": "Age",
+   "old": "",
+   "new": "7",
+   "why": "The age is in the name",
+   "source": ""
+  },
+  {
+   "bottle": "Havana Club 7 Años Añejo",
+   "field": "Region",
+   "old": "",
+   "new": "Mayabeque",
+   "why": "From its distillery, Cuba Ron S.A. (Havana Club)",
+   "source": ""
+  },
+  {
+   "bottle": "Havana Club Añejo 3 Años",
+   "field": "Age",
+   "old": "",
+   "new": "3",
+   "why": "The age is in the name",
+   "source": ""
+  },
+  {
+   "bottle": "Havana Club Añejo 3 Años",
+   "field": "Region",
+   "old": "",
+   "new": "Mayabeque",
+   "why": "From its distillery, Cuba Ron S.A. (Havana Club)",
+   "source": ""
+  },
+  {
+   "bottle": "Havana Club Especial",
+   "field": "Region",
+   "old": "",
+   "new": "Mayabeque",
+   "why": "From its distillery, Cuba Ron S.A. (Havana Club)",
+   "source": ""
+  },
+  {
+   "bottle": "Havana Club Selección de Maestros",
+   "field": "Region",
+   "old": "",
+   "new": "Mayabeque",
+   "why": "From its distillery, Cuba Ron S.A. (Havana Club)",
+   "source": ""
+  },
+  {
+   "bottle": "Holmes Cay Single Origin Edition Fiji Rum",
+   "field": "Region",
+   "old": "",
+   "new": "Lautoka",
+   "why": "From its distillery, South Pacific Distillers",
+   "source": ""
+  },
+  {
+   "bottle": "Isautier Agent Double Fusion Rhum Blanc de Dégustation",
+   "field": "Country",
+   "old": "France",
+   "new": "Réunion",
+   "why": "Isautier is on Réunion",
+   "source": ""
+  },
+  {
+   "bottle": "Isautier Agent Double Fusion Rhum Blanc de Dégustation",
+   "field": "Region",
+   "old": "Île de la Réunion",
+   "new": "Saint-Pierre",
+   "why": "Isautier is in Saint-Pierre",
+   "source": ""
+  },
+  {
+   "bottle": "Isautier Agent Double Fusion Rhum Blanc de Dégustation",
+   "field": "Style",
+   "old": "Unaged rum",
+   "new": "Unaged Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Isautier Velier Hors d’âge Agricole 2005",
+   "field": "Age",
+   "old": "16 years",
+   "new": "16",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Isautier Velier Hors d’âge Agricole 2005",
+   "field": "Region",
+   "old": "",
+   "new": "Saint-Pierre",
+   "why": "From its distillery, Distillerie Isautier",
+   "source": ""
+  },
+  {
+   "bottle": "Las Cabras Zafra Master Reserve 21",
+   "field": "Age",
+   "old": "",
+   "new": "21",
+   "why": "The age is in the name",
+   "source": ""
+  },
+  {
+   "bottle": "Las Cabras Zafra Master Reserve 21",
+   "field": "Region",
+   "old": "",
+   "new": "Herrera",
+   "why": "From its distillery, Las Cabras Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Long Pond Habitation Velier Selected for the USA STC❤️E 2007",
+   "field": "Age",
+   "old": "NAS",
+   "new": "15",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/distilleries/long-pond/"
+  },
+  {
+   "bottle": "Long Pond Habitation Velier Selected for the USA STC❤️E 2007",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Long Pond Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Long Pond Holmes Cay Jamaica ITP 2007 ITP",
+   "field": "Age",
+   "old": "NAS",
+   "new": "15",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/16676/holmes-cay-long-pond-itp/"
+  },
+  {
+   "bottle": "Long Pond Holmes Cay Jamaica ITP 2007 ITP",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Long Pond Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Long Pond Maison Ferrand Plantation Jamaica (Astor Select) STC❤️E 1995",
+   "field": "Age",
+   "old": "NAS",
+   "new": "28",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/23656/long-pond-plantation-jamaica-astor-select-stce/"
+  },
+  {
+   "bottle": "Long Pond Maison Ferrand Plantation Jamaica (Astor Select) STC❤️E 1995",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Long Pond Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Long Pond STC❤️E (2018)",
+   "field": "Style",
+   "old": "High ester rum",
+   "new": "High Ester Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Longueteau Rhum Blanc 62",
+   "field": "Region",
+   "old": "",
+   "new": "Capesterre-Belle-Eau",
+   "why": "From its distillery, Distillerie Longueteau",
+   "source": ""
+  },
+  {
+   "bottle": "Longueteau Sélection Parcellaire No. 9 Canne Rouge 2018",
+   "field": "Region",
+   "old": "",
+   "new": "Capesterre-Belle-Eau",
+   "why": "From its distillery, Distillerie Longueteau",
+   "source": ""
+  },
+  {
+   "bottle": "MHOBA Select Reserve French Cask Rum 2019",
+   "field": "Region",
+   "old": "",
+   "new": "Mpumalanga",
+   "why": "From its distillery, MHOBA Rum Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Maggie's Farm 50/50 Dark",
+   "field": "Style",
+   "old": "Aged",
+   "new": "Aged Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Mhoba Habitation Velier",
+   "field": "Producer",
+   "old": "Mhoba",
+   "new": "MHOBA",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Mhoba Habitation Velier",
+   "field": "Region",
+   "old": "KwaZulu-Natal",
+   "new": "Mpumalanga",
+   "why": "Mhoba is in Mpumalanga",
+   "source": "https://www.whisky.fr/en/cc/itineraires/brands/i-mhoba"
+  },
+  {
+   "bottle": "Monymusk Habitation Velier Monymusk Jamaica Single Rum MMW 2015",
+   "field": "Age",
+   "old": "7 years",
+   "new": "7",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Monymusk Habitation Velier Monymusk Jamaica Single Rum MMW 2015",
+   "field": "Region",
+   "old": "",
+   "new": "Clarendon",
+   "why": "From its distillery, Monymusk Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Neisson Blanc",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "why": "Blanc, so unaged",
+   "source": ""
+  },
+  {
+   "bottle": "Neisson Blanc",
+   "field": "Region",
+   "old": "",
+   "new": "Le Carbet",
+   "why": "From its distillery, Distillerie Neisson",
+   "source": ""
+  },
+  {
+   "bottle": "Neisson Rhum Élévé Sous Bois",
+   "field": "Region",
+   "old": "",
+   "new": "Le Carbet",
+   "why": "From its distillery, Distillerie Neisson",
+   "source": ""
+  },
+  {
+   "bottle": "New Holland Freshwater Rum Amber Rum",
+   "field": "Country",
+   "old": "",
+   "new": "USA",
+   "why": "New Holland is in Holland, Michigan",
+   "source": "https://americanrumreport.com/new-holland-artisan-spirits"
+  },
+  {
+   "bottle": "New Holland Freshwater Rum Amber Rum",
+   "field": "Region",
+   "old": "",
+   "new": "Michigan",
+   "why": "Made in Michigan",
+   "source": ""
+  },
+  {
+   "bottle": "Novo Fogo Novo Fogo Silver Cachaça Bar Strength",
+   "field": "Region",
+   "old": "",
+   "new": "Paraná",
+   "why": "From its distillery, Novo Fogo Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "O Reizinho Raising Glasses Folklore Series #15: Ethereal 2021",
+   "field": "Age",
+   "old": "NAS",
+   "new": "3",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/bottlers/raising-glasses/"
+  },
+  {
+   "bottle": "O Reizinho That Boutique-Y Rum Company",
+   "field": "Age",
+   "old": "",
+   "new": "3",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/6897/that-boutique-y-rum-company-o-reizinho-none/"
+  },
+  {
+   "bottle": "Papalin Jamaica High Ester Rum",
+   "field": "Age",
+   "old": "5 years",
+   "new": "5",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Papalin Jamaica High Ester Rum",
+   "field": "Style",
+   "old": "High ester rum",
+   "new": "High Ester Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Poisson Père Labat Single Plot: Les Mangles",
+   "field": "Producer",
+   "old": "Poisson",
+   "new": "Distillerie Poisson",
+   "why": "Père Labat is made by Distillerie Poisson",
+   "source": "https://rumauctioneer.com/learn/explore-rum/distilleries/poisson"
+  },
+  {
+   "bottle": "Poisson Père Labat Single Plot: Les Mangles",
+   "field": "Region",
+   "old": "",
+   "new": "Marie-Galante",
+   "why": "Poisson is on Marie-Galante",
+   "source": "https://rumauctioneer.com/learn/explore-rum/distilleries/poisson"
+  },
+  {
+   "bottle": "Port Mourant 1423 World Class Spirits S.B.S Single Origin Rum PM 2021",
+   "field": "Region",
+   "old": "",
+   "new": "Demerara",
+   "why": "From its distillery, Demerara Distillers Limited",
+   "source": ""
+  },
+  {
+   "bottle": "Port Mourant 1423 World Class Spirits S.B.S Single Origin Rum PM 2021",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "It is unaged",
+   "source": "https://www.rum-x.com/rums/13227/port-mourant-sbs-single-origin-rum-pm"
+  },
+  {
+   "bottle": "Privateer Rum Distillery The Queen's Share Single Cask",
+   "field": "Region",
+   "old": "",
+   "new": "Massachusetts",
+   "why": "From its distillery, Privateer Rum",
+   "source": ""
+  },
+  {
+   "bottle": "Père Labat 59",
+   "field": "Producer",
+   "old": "Distillerie Bielle",
+   "new": "Distillerie Poisson",
+   "why": "Père Labat is made by Distillerie Poisson, not Bielle",
+   "source": "https://rumauctioneer.com/learn/explore-rum/distilleries/poisson"
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #13: Union",
+   "field": "Country",
+   "old": "Réunion Island",
+   "new": "Réunion",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #13: Union",
+   "field": "Region",
+   "old": "Réunion Island",
+   "new": "Saint-Louis",
+   "why": "Savanna is in Saint-Louis; the field repeated the country",
+   "source": ""
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #3: The Moongazer",
+   "field": "Age",
+   "old": "9 years",
+   "new": "9",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Renaissance Raising Glasses Single Rum (Clouded Leopard) 2019",
+   "field": "Age",
+   "old": "NAS",
+   "new": "5",
+   "why": "5 years old",
+   "source": "https://raisingglasses.com/product/cloudedleopard/"
+  },
+  {
+   "bottle": "Renegade Cuvée Dunfermline (Single Farm)",
+   "field": "Producer",
+   "old": "Renegade",
+   "new": "Renegade Rum",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Rhum Barbancourt 3 Stars",
+   "field": "Region",
+   "old": "",
+   "new": "Port-au-Prince",
+   "why": "From its distillery, Barbancourt",
+   "source": ""
+  },
+  {
+   "bottle": "Rhum J.M Blanc",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "why": "Blanc, so unaged",
+   "source": ""
+  },
+  {
+   "bottle": "Rhum J.M Blanc",
+   "field": "Region",
+   "old": "",
+   "new": "Macouba",
+   "why": "From its distillery, Distillerie J.M.",
+   "source": ""
+  },
+  {
+   "bottle": "Rhum J.M Terroir Volcanique 2021",
+   "field": "Region",
+   "old": "",
+   "new": "Macouba",
+   "why": "From its distillery, Distillerie J.M.",
+   "source": ""
+  },
+  {
+   "bottle": "Rhum J.M VSOP",
+   "field": "Region",
+   "old": "",
+   "new": "Macouba",
+   "why": "From its distillery, Distillerie J.M.",
+   "source": ""
+  },
+  {
+   "bottle": "River Antoine Royal Grenadian Rum",
+   "field": "Region",
+   "old": "",
+   "new": "Saint Patrick",
+   "why": "From its distillery, River Antoine Estate Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Rum Fire",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "From its distillery, Hampden Estate",
+   "source": ""
+  },
+  {
+   "bottle": "S.B.S Origin: Ecuador Malacatos 2022",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "Sold unaged",
+   "source": "https://www.rum-x.com/rums/15546/1423-world-class-spirits-sbs-ecuador-malacatos"
+  },
+  {
+   "bottle": "S.B.S Origin: Ecuador Malacatos 2022",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "It is unaged",
+   "source": "https://www.rum-x.com/rums/15546/1423-world-class-spirits-sbs-ecuador-malacatos"
+  },
+  {
+   "bottle": "Saint James Rhum Vieux Agricole",
+   "field": "Age",
+   "old": "NAS",
+   "new": "3",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/297/saint-james-vieux-agricole/"
+  },
+  {
+   "bottle": "Saint James Rhum Vieux Agricole",
+   "field": "Region",
+   "old": "",
+   "new": "Sainte-Marie",
+   "why": "From its distillery, Distillerie Saint James",
+   "source": ""
+  },
+  {
+   "bottle": "Saint Lucia Distillers Chairman‘s Reserve Original",
+   "field": "Region",
+   "old": "",
+   "new": "Roseau Valley",
+   "why": "From its distillery, Saint Lucia Distillers",
+   "source": ""
+  },
+  {
+   "bottle": "Santa Teresa 1796 Antiguo de Solera",
+   "field": "Region",
+   "old": "",
+   "new": "Aragua",
+   "why": "From its distillery, Hacienda Santa Teresa",
+   "source": ""
+  },
+  {
+   "bottle": "Savanna HERR Habitation Velier",
+   "field": "ABV",
+   "old": "62%",
+   "new": "62.5%",
+   "why": "Strength",
+   "source": "https://astorwines.com/item/53966"
+  },
+  {
+   "bottle": "Savanna HERR Habitation Velier",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "why": "Sold unaged",
+   "source": "https://rumx.com/en/rums/130/habitation-velier-savanna-white-herr/"
+  },
+  {
+   "bottle": "Savanna HERR Habitation Velier",
+   "field": "Region",
+   "old": "",
+   "new": "Saint-Louis",
+   "why": "From its distillery, Savanna Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Savanna Holmes Cay Réunion Island Grand Arôme Rum No. 3",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "why": "Sold unaged",
+   "source": "https://www.rum-x.com/rums/16555/holmes-cay-savanna-reunion-island-grand-arome-rum-no-3/"
+  },
+  {
+   "bottle": "Savanna Holmes Cay Réunion Island Grand Arôme Rum No. 3",
+   "field": "Region",
+   "old": "",
+   "new": "Saint-Louis",
+   "why": "From its distillery, Savanna Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Savanna Old Brothers 74.8 - Excellence Rhum 2019",
+   "field": "Region",
+   "old": "",
+   "new": "Saint-Louis",
+   "why": "From its distillery, Savanna Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Savanna Raising Glasses Union Folklore Series #13 2017",
+   "field": "Age",
+   "old": "NAS",
+   "new": "6",
+   "why": "6 years old",
+   "source": "https://raisingglasses.com/product/union/"
+  },
+  {
+   "bottle": "Savanna Raising Glasses Union Folklore Series #13 2017",
+   "field": "Region",
+   "old": "",
+   "new": "Saint-Louis",
+   "why": "From its distillery, Savanna Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Smith & Cross",
+   "field": "Region",
+   "old": "",
+   "new": "Trelawny",
+   "why": "Mostly Hampden rum",
+   "source": "https://thelonecaner.com/r0394"
+  },
+  {
+   "bottle": "Smith & Cross",
+   "field": "Style",
+   "old": "Aged",
+   "new": "Aged Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "South Pacific La Maison Du Whisky Rhum Fiji Flag Series (Collection Antipodes) 2001",
+   "field": "Age",
+   "old": "12",
+   "new": "21",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/13440/la-maison-du-whisky-south-pacific-rhum-fidji-flag-series-collection-antipodes/"
+  },
+  {
+   "bottle": "South Pacific La Maison Du Whisky Rhum Fiji Flag Series (Collection Antipodes) 2001",
+   "field": "Region",
+   "old": "",
+   "new": "Lautoka",
+   "why": "From its distillery, South Pacific Distillers",
+   "source": ""
+  },
+  {
+   "bottle": "South Pacific S.B.S. Fiji 2009",
+   "field": "Age",
+   "old": "11 years",
+   "new": "11",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "South Pacific S.B.S. Fiji 2009",
+   "field": "Region",
+   "old": "",
+   "new": "Lautoka",
+   "why": "From its distillery, South Pacific Distillers",
+   "source": ""
+  },
+  {
+   "bottle": "South Pacific S.B.S. Fiji 2009",
+   "field": "Style",
+   "old": "Aged rum",
+   "new": "Aged Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "South Pacific Transcontinental Rum Line Fiji 2014",
+   "field": "Age",
+   "old": "4 years",
+   "new": "4",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "South Pacific Transcontinental Rum Line Fiji 2014",
+   "field": "Region",
+   "old": "",
+   "new": "Lautoka",
+   "why": "From its distillery, South Pacific Distillers",
+   "source": ""
+  },
+  {
+   "bottle": "T.D.L. La Maison Du Whisky Rum Trinidad (Flag Series) 2002",
+   "field": "Age",
+   "old": "15 years",
+   "new": "20",
+   "why": "Age from Rum X",
+   "source": "https://rumx.com/en/rums/16226/la-maison-du-whisky-tdl-rum-trinidad-flag-series/"
+  },
+  {
+   "bottle": "Ten To One Caribbean White Rum",
+   "field": "Country",
+   "old": "Multicountry blend",
+   "new": "Multi-Country",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "The Colors of Rum Itineraries Collection: Trinidad 2010",
+   "field": "Age",
+   "old": "14 years",
+   "new": "14",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "The Colors of Rum Itineraries Collection: Trinidad 2010",
+   "field": "Producer",
+   "old": "The Colours of Rum",
+   "new": "The Colors of Rum",
+   "why": "Spelled the same as in the bottle name",
+   "source": ""
+  },
+  {
+   "bottle": "The Nectar The Nectar Of The Daily Drams Uitvlugt 1998",
+   "field": "Age",
+   "old": "18 years",
+   "new": "18",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "The Nectar The Nectar Of The Daily Drams Uitvlugt 1998",
+   "field": "Region",
+   "old": "",
+   "new": "Demerara",
+   "why": "From its distillery, Uitvlugt Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "The Real McCoy 3",
+   "field": "Region",
+   "old": "",
+   "new": "Christ Church",
+   "why": "From its distillery, Foursquare Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "The Rums of México – \"Caldo\"",
+   "field": "Region",
+   "old": "Tlaltetela, Veracruz",
+   "new": "Veracruz",
+   "why": "State only",
+   "source": ""
+  },
+  {
+   "bottle": "The Rums of México – \"Caldo\"",
+   "field": "Style",
+   "old": "Agiardiente de caña",
+   "new": "Aguardiente de Caña",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "The Rums of México – Melaza Con Muck",
+   "field": "Style",
+   "old": "High ester rum",
+   "new": "High Ester Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Tosba artisanal mezcal distillery Dakabend Blanco",
+   "field": "Style",
+   "old": "Aguardiente de caña",
+   "new": "Aguardiente de Caña",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Travellers Compagnie des Indes Belize 2005",
+   "field": "Age",
+   "old": "11 years",
+   "new": "11",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Travellers Compagnie des Indes Belize 2005",
+   "field": "Region",
+   "old": "",
+   "new": "Belize City",
+   "why": "From its distillery, Travellers Liquors",
+   "source": ""
+  },
+  {
+   "bottle": "Velier Beenleigh Alex Webb Edition (Magnum) 2015",
+   "field": "Age",
+   "old": "8 yr",
+   "new": "8",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Warehouse #1 Overproof Rum NYE/WK",
+   "field": "Region",
+   "old": "Jamaica",
+   "new": "Clarendon",
+   "why": "New Yarmouth is in Clarendon; the field repeated the country",
+   "source": "https://rumx.com/en/rums/10891/warehouse-1-new-yarmouth-overproof-white-rum-nyewk/"
+  },
+  {
+   "bottle": "Warehouse #1 Overproof Rum NYE/WK",
+   "field": "Style",
+   "old": "High ester rum",
+   "new": "High Ester Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "West Indies Maison Ferrand Plantation Barbados 5 Years",
+   "field": "Producer",
+   "old": "West Indies",
+   "new": "Maison Ferrand",
+   "why": "\"West Indies\" was a cut-off distillery name; Ferrand bottles Plantation",
+   "source": ""
+  },
+  {
+   "bottle": "West Indies Maison Ferrand Plantation Barbados 5 Years",
+   "field": "Region",
+   "old": "",
+   "new": "St. Michael",
+   "why": "From its distillery, West Indies Rum Distillery (WIRD)",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park 109",
+   "field": "Region",
+   "old": "Saint Elizabeth",
+   "new": "St. Catherine",
+   "why": "Worthy Park is in St. Catherine",
+   "source": "https://www.skurnik.com/?p=345766"
+  },
+  {
+   "bottle": "Worthy Park 109",
+   "field": "Style",
+   "old": "Aged",
+   "new": "Aged Rum",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Aficianados Group XXX/Five Saint Catherine Jamaica 2018",
+   "field": "Producer",
+   "old": "Worthy Park",
+   "new": "Worthy Park Estate",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Aficianados Group XXX/Five Saint Catherine Jamaica 2018",
+   "field": "Region",
+   "old": "",
+   "new": "St. Catherine",
+   "why": "From its distillery, Worthy Park Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Doctor Bird Jamaica Rum",
+   "field": "Producer",
+   "old": "Worthy Park",
+   "new": "Worthy Park Estate",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Doctor Bird Jamaica Rum",
+   "field": "Region",
+   "old": "",
+   "new": "St. Catherine",
+   "why": "From its distillery, Worthy Park Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Overproof",
+   "field": "Region",
+   "old": "",
+   "new": "St. Catherine",
+   "why": "From its distillery, Worthy Park Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Rum-Bar Silver",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "why": "Rum-Bar Silver is the unaged one",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Rum-Bar Silver",
+   "field": "Producer",
+   "old": "Worthy Park",
+   "new": "Worthy Park Estate",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Rum-Bar Silver",
+   "field": "Region",
+   "old": "",
+   "new": "St. Catherine",
+   "why": "From its distillery, Worthy Park Estate",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Rum-Bar Silver",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Unaged Rum",
+   "why": "It is unaged",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Single Barrel Series: Skurnik 9th Floor Selection",
+   "field": "Producer",
+   "old": "Worthy Park",
+   "new": "Worthy Park Estate",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Single Barrel Series: Skurnik 9th Floor Selection",
+   "field": "Region",
+   "old": "Saint Catherine Parish",
+   "new": "St. Catherine",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Single Barrel Series: Skurnik 9th Floor Selection",
+   "field": "Style",
+   "old": "High ester rum",
+   "new": "Unaged Cane Juice Rum",
+   "why": "Unaged, 100% cane juice",
+   "source": "https://www.skurnik.com/sku/cane-juice-rum-single-barrel-series-worthy-park/"
+  },
+  {
+   "bottle": "Wray & Nephew White Overproof",
+   "field": "Region",
+   "old": "",
+   "new": "Clarendon",
+   "why": "From its distillery, New Yarmouth Distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Bardstown Bourbon Collaborative Series: Foursquare",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Blended Straight Whiskey",
+   "why": "90% rye, so not a bourbon",
+   "source": "https://breakingbourbon.com/review/bardstown-bourbon-company-collaborative-series-foursquare"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: Bourbon Pursuit",
+   "field": "ABV",
+   "old": "",
+   "new": "62%",
+   "why": "124 proof",
+   "source": "https://www.bardstownbourbon.com/products/bourbon-pursuit/"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: Bourbon Pursuit",
+   "field": "Producer",
+   "old": "Bardstown",
+   "new": "Bardstown Bourbon Company",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: Bourbon Pursuit",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Blended Whiskey",
+   "why": "63% Canadian corn whisky, so not a straight bourbon",
+   "source": "https://www.bardstownbourbon.com/products/bourbon-pursuit/"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: West Virginia Great Barrel Co.",
+   "field": "ABV",
+   "old": "",
+   "new": "55%",
+   "why": "110 proof",
+   "source": "https://breakingbourbon.com/review/bardstown-bourbon-company-west-virginia-great-barrel-co"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: West Virginia Great Barrel Co.",
+   "field": "Producer",
+   "old": "Bardstown",
+   "new": "Bardstown Bourbon Company",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: West Virginia Great Barrel Co.",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Blended Rye Whiskey",
+   "why": "A rye blend, not a bourbon",
+   "source": "https://breakingbourbon.com/review/bardstown-bourbon-company-west-virginia-great-barrel-co"
+  },
+  {
+   "bottle": "Bardstown Discovery #10",
+   "field": "ABV",
+   "old": "",
+   "new": "57.12%",
+   "why": "114.24 proof",
+   "source": "https://www.bardstownbourbon.com/discovery-series/"
+  },
+  {
+   "bottle": "Bardstown Discovery #10",
+   "field": "Producer",
+   "old": "Bardstown",
+   "new": "Bardstown Bourbon Company",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Bardstown Discovery #11",
+   "field": "ABV",
+   "old": "",
+   "new": "59.05%",
+   "why": "118.1 proof",
+   "source": "https://www.bardstownbourbon.com/discovery-series/"
+  },
+  {
+   "bottle": "Bardstown Discovery #11",
+   "field": "Producer",
+   "old": "Bardstown",
+   "new": "Bardstown Bourbon Company",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Bardstown Discovery #9",
+   "field": "ABV",
+   "old": "",
+   "new": "56.25%",
+   "why": "112.5 proof",
+   "source": "https://seelbachs.com/products/bardstown-bourbon-company-discovery-series-9-112-5-proof"
+  },
+  {
+   "bottle": "Bardstown Discovery #9",
+   "field": "Producer",
+   "old": "Bardstown",
+   "new": "Bardstown Bourbon Company",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Bardstown Origin Series Bourbon",
+   "field": "ABV",
+   "old": "",
+   "new": "48%",
+   "why": "From the producer",
+   "source": "https://www.bardstownbourbon.com/estate-distilled-bourbon/"
+  },
+  {
+   "bottle": "Bardstown Origin Series Bourbon",
+   "field": "Age",
+   "old": "",
+   "new": "6",
+   "why": "From the producer",
+   "source": "https://www.bardstownbourbon.com/estate-distilled-bourbon/"
+  },
+  {
+   "bottle": "Bardstown Origin Series Bourbon",
+   "field": "Producer",
+   "old": "Bardstown",
+   "new": "Bardstown Bourbon Company",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Bardstown Origin Series Rye",
+   "field": "ABV",
+   "old": "",
+   "new": "48%",
+   "why": "From the producer",
+   "source": "https://www.bardstownbourbon.com/estate-distilled-bourbon/"
+  },
+  {
+   "bottle": "Bardstown Origin Series Rye",
+   "field": "Age",
+   "old": "",
+   "new": "6",
+   "why": "From the producer",
+   "source": "https://www.bardstownbourbon.com/estate-distilled-bourbon/"
+  },
+  {
+   "bottle": "Bardstown Origin Series Rye",
+   "field": "Producer",
+   "old": "Bardstown",
+   "new": "Bardstown Bourbon Company",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Bardstown Origin Series Wheated Bottled-In-Bond",
+   "field": "ABV",
+   "old": "",
+   "new": "50%",
+   "why": "From the producer",
+   "source": "https://www.bardstownbourbon.com/estate-distilled-bourbon/"
+  },
+  {
+   "bottle": "Bardstown Origin Series Wheated Bottled-In-Bond",
+   "field": "Age",
+   "old": "",
+   "new": "6",
+   "why": "From the producer",
+   "source": "https://www.bardstownbourbon.com/estate-distilled-bourbon/"
+  },
+  {
+   "bottle": "Bardstown Origin Series Wheated Bottled-In-Bond",
+   "field": "Producer",
+   "old": "Bardstown",
+   "new": "Bardstown Bourbon Company",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Barrell Seagrass",
+   "field": "Country",
+   "old": "United States",
+   "new": "USA",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Barrell Whiskey Triple Rum Cask Finish",
+   "field": "Country",
+   "old": "United States",
+   "new": "USA",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Bernheim Original Barrel Proof",
+   "field": "Producer",
+   "old": "Bernheim",
+   "new": "Heaven Hill",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Bomberger's Declaration Kentucky Straight Bourbon",
+   "field": "ABV",
+   "old": "",
+   "new": "54%",
+   "why": "108 proof",
+   "source": "https://thewhiskeywash.com/whiskey-reviews/review-bombergers-declaration-kentucky-straight-bourbon-2026-review-2026/"
+  },
+  {
+   "bottle": "Buzzard's Roost Char #1 Bourbon",
+   "field": "ABV",
+   "old": "",
+   "new": "52.5%",
+   "why": "105 proof",
+   "source": "https://distiller.com/spirits/buzzard-s-roost-char-1-straight-bourbon"
+  },
+  {
+   "bottle": "Buzzard's Roost Char #1 Bourbon",
+   "field": "Producer",
+   "old": "Buzzard's",
+   "new": "Buzzard's Roost",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "E. H. Taylor Single Barrel Bottled-In-Bond 12 Year",
+   "field": "ABV",
+   "old": "",
+   "new": "50%",
+   "why": "Bottled in bond is always 50%",
+   "source": ""
+  },
+  {
+   "bottle": "E. H. Taylor Single Barrel Bottled-In-Bond 12 Year",
+   "field": "Producer",
+   "old": "E.",
+   "new": "Buffalo Trace",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Elijah Craig Barrel Proof Y324",
+   "field": "ABV",
+   "old": "66.0%",
+   "new": "66%",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Elijah Craig Barrel Proof Y324",
+   "field": "Producer",
+   "old": "Elijah",
+   "new": "Heaven Hill",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Elijah Craig Straight Rye",
+   "field": "Style",
+   "old": "Straight Rye",
+   "new": "Straight Rye Whiskey",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Found North Cask Strength Whisky T8KE-04",
+   "field": "ABV",
+   "old": "55.40%",
+   "new": "55.4%",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Granor Hopper Single Barrel Cask Strength Straight Rye Whiskey",
+   "field": "Age",
+   "old": "4 Year",
+   "new": "4",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Granor Hopper Single Barrel Cask Strength Straight Rye Whiskey",
+   "field": "Country",
+   "old": "United States",
+   "new": "USA",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Granor Hopper Single Barrel Cask Strength Straight Rye Whiskey",
+   "field": "Producer",
+   "old": "Granor Farms",
+   "new": "Granor Farm",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Heaven Hill Select Stock Barrel Proof",
+   "field": "Producer",
+   "old": "Heaven",
+   "new": "Heaven Hill",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Holladay Soft Red Winter Wheat Bottled-In-Bond",
+   "field": "ABV",
+   "old": "",
+   "new": "50%",
+   "why": "Bottled in bond is always 50%",
+   "source": ""
+  },
+  {
+   "bottle": "Holladay Soft Red Winter Wheat Bottled-In-Bond",
+   "field": "Age",
+   "old": "",
+   "new": "6",
+   "why": "6 years old",
+   "source": "https://breakingbourbon.com/review/ben-holladay-soft-red-wheat-bottled-in-bond-bourbon"
+  },
+  {
+   "bottle": "Holladay Soft Red Winter Wheat Bottled-In-Bond",
+   "field": "Producer",
+   "old": "Holladay",
+   "new": "Holladay Distillery",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Holladay Soft Red Winter Wheat Bottled-In-Bond",
+   "field": "Region",
+   "old": "Kentucky",
+   "new": "Missouri",
+   "why": "Holladay is in Weston, Missouri",
+   "source": "https://breakingbourbon.com/review/ben-holladay-soft-red-wheat-bottled-in-bond-bourbon"
+  },
+  {
+   "bottle": "Jack Daniel's Single Barrel Barrel Proof Rye",
+   "field": "Country",
+   "old": "United States",
+   "new": "USA",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Larceny Barrel Proof Bourbon",
+   "field": "Producer",
+   "old": "Larceny",
+   "new": "Heaven Hill",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Linkumpinch Kentucky Straight Bourbon Whiskey (Justin's House of Bourbon \"Stay Wheated\")",
+   "field": "Producer",
+   "old": "Linkumpinch",
+   "new": "Dueling Grounds Distillery",
+   "why": "Linkumpinch is the brand; Dueling Grounds makes it",
+   "source": "https://seelbachs.com/products/dueling-grounds-distillery-linkumpinch-bottled-in-bond-bourbon"
+  },
+  {
+   "bottle": "Michter's 10 Year Kentucky Straight Bourbon",
+   "field": "ABV",
+   "old": "",
+   "new": "47.2%",
+   "why": "94.4 proof",
+   "source": "https://michters.com/10-year-kentucky-straight-bourbon/"
+  },
+  {
+   "bottle": "Michter's US 1 Kentucky Straight Bourbon",
+   "field": "ABV",
+   "old": "",
+   "new": "45.7%",
+   "why": "91.4 proof",
+   "source": "https://distiller.com/spirits/michter-s-us-1-small-batch-bourbon"
+  },
+  {
+   "bottle": "Old Forester 100",
+   "field": "Producer",
+   "old": "",
+   "new": "Old Forester",
+   "why": "Producer was blank",
+   "source": ""
+  },
+  {
+   "bottle": "Old Forester 117 Series: Scotch Cask Finish",
+   "field": "ABV",
+   "old": "",
+   "new": "46.5%",
+   "why": "93 proof",
+   "source": "https://breakingbourbon.com/review/old-forester-117-series-scotch-cask-finish"
+  },
+  {
+   "bottle": "Old Forester 117 Series: Scotch Cask Finish",
+   "field": "Producer",
+   "old": "Old",
+   "new": "Old Forester",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Old Forester Birthday Bourbon 2023",
+   "field": "ABV",
+   "old": "",
+   "new": "48%",
+   "why": "96 proof",
+   "source": "https://breakingbourbon.com/review/old-forester-2023-birthday-bourbon"
+  },
+  {
+   "bottle": "Old Forester Birthday Bourbon 2023",
+   "field": "Age",
+   "old": "",
+   "new": "12",
+   "why": "12 years old",
+   "source": "https://breakingbourbon.com/review/old-forester-2023-birthday-bourbon"
+  },
+  {
+   "bottle": "Old Forester Birthday Bourbon 2023",
+   "field": "Producer",
+   "old": "Old",
+   "new": "Old Forester",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Old Forester President's Choice",
+   "field": "Producer",
+   "old": "Old",
+   "new": "Old Forester",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Old Forester Single Barrel 100 Proof",
+   "field": "ABV",
+   "old": "",
+   "new": "50%",
+   "why": "100 proof is in the name",
+   "source": ""
+  },
+  {
+   "bottle": "Old Forester Single Barrel 100 Proof",
+   "field": "Producer",
+   "old": "Old",
+   "new": "Old Forester",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Bourbon",
+   "field": "Producer",
+   "old": "Old",
+   "new": "Old Forester",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Rye",
+   "field": "Producer",
+   "old": "Old",
+   "new": "Old Forester",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Old Man Winter Bourbon",
+   "field": "Producer",
+   "old": "Preservation (mostly) with some Very Old St. Nick blended in",
+   "new": "Preservation Distillery",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Peerless \"Saloon\" Single Barrel Bourbon",
+   "field": "Producer",
+   "old": "Peerless",
+   "new": "Kentucky Peerless Distilling",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Peerless \"Vintage Gumball\" Single Barrel Rye",
+   "field": "Producer",
+   "old": "Peerless",
+   "new": "Kentucky Peerless Distilling",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Peerless Double Oak Bourbon",
+   "field": "Producer",
+   "old": "Peerless",
+   "new": "Kentucky Peerless Distilling",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Peerless Double Oak Rye",
+   "field": "Producer",
+   "old": "Peerless",
+   "new": "Kentucky Peerless Distilling",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Bourbon",
+   "field": "Producer",
+   "old": "Peerless",
+   "new": "Kentucky Peerless Distilling",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Rye",
+   "field": "Producer",
+   "old": "Peerless",
+   "new": "Kentucky Peerless Distilling",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Peerless Single Barrel Straight Rye “Pineapple Upside-Down Cake”",
+   "field": "ABV",
+   "old": "55.10%",
+   "new": "55.1%",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Peerless Single Barrel Straight Rye “Pineapple Upside-Down Cake”",
+   "field": "Producer",
+   "old": "Peerless Distilling",
+   "new": "Kentucky Peerless Distilling",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Rare Perfection 15 Years Old",
+   "field": "ABV",
+   "old": "",
+   "new": "59.85%",
+   "why": "119.7 proof",
+   "source": "https://www.breakingbourbon.com/review/rare-perfection-15-year-cask-strength"
+  },
+  {
+   "bottle": "Rare Perfection 15 Years Old",
+   "field": "Country",
+   "old": "USA",
+   "new": "Canada",
+   "why": "A Canadian whisky",
+   "source": "https://www.breakingbourbon.com/review/rare-perfection-15-year-cask-strength"
+  },
+  {
+   "bottle": "Rare Perfection 15 Years Old",
+   "field": "Producer",
+   "old": "Rare",
+   "new": "Preservation Distillery",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Rare Perfection 15 Years Old",
+   "field": "Region",
+   "old": "Kentucky",
+   "new": "",
+   "why": "A Canadian whisky, so Kentucky is wrong",
+   "source": "https://www.breakingbourbon.com/review/rare-perfection-15-year-cask-strength"
+  },
+  {
+   "bottle": "Rare Perfection 15 Years Old",
+   "field": "Style",
+   "old": "Wheated Bourbon",
+   "new": "Canadian Whisky",
+   "why": "A Canadian whisky",
+   "source": "https://www.breakingbourbon.com/review/rare-perfection-15-year-cask-strength"
+  },
+  {
+   "bottle": "Redwood Empire Emerald Giant Cask Strength Rye Whiskey",
+   "field": "Age",
+   "old": "4 years",
+   "new": "4",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Redwood Empire Emerald Giant Cask Strength Rye Whiskey",
+   "field": "Country",
+   "old": "United States",
+   "new": "USA",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Redwood Empire Emerald Giant Cask Strength Rye Whiskey",
+   "field": "Region",
+   "old": "Sonoma County, California",
+   "new": "California",
+   "why": "State only",
+   "source": ""
+  },
+  {
+   "bottle": "Rittenhouse Bottled-In-Bond Straight Rye Whisky",
+   "field": "Producer",
+   "old": "Rittenhouse Bottled",
+   "new": "Heaven Hill",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Rittenhouse Bottled-In-Bond Straight Rye Whisky 25 Years",
+   "field": "ABV",
+   "old": "",
+   "new": "50%",
+   "why": "100 proof",
+   "source": "https://distiller.com/spirits/rittenhouse-25-year-old-rye"
+  },
+  {
+   "bottle": "Rittenhouse Bottled-In-Bond Straight Rye Whisky 25 Years",
+   "field": "Producer",
+   "old": "Rittenhouse",
+   "new": "Heaven Hill",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Stellum Rye",
+   "field": "Style",
+   "old": "Straight Rye",
+   "new": "Straight Rye Whiskey",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Still Austin Straight Bourbon Whiskey “The Musician”",
+   "field": "Age",
+   "old": "2 years",
+   "new": "2",
+   "why": "One format",
+   "source": ""
+  },
+  {
+   "bottle": "Still Austin Straight Bourbon Whiskey “The Musician”",
+   "field": "Country",
+   "old": "United States",
+   "new": "USA",
+   "why": "One spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Very Old St. Nick Ancient Cask Bourbon Whiskey \"Imaculata\"",
+   "field": "Producer",
+   "old": "Very",
+   "new": "Preservation Distillery",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Very Old St. Nick Ancient Cask Rye Whiskey \"Faith + Conviction\"",
+   "field": "Producer",
+   "old": "Very",
+   "new": "Preservation Distillery",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Very Old St. Nick Cask Strength Summer Rye Whiskey",
+   "field": "Producer",
+   "old": "Very",
+   "new": "Preservation Distillery",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Whistlepig Piggy Back 6 Year Rye",
+   "field": "Producer",
+   "old": "M",
+   "new": "WhistlePig",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Whistlepig Piggy Back 6 Year Rye",
+   "field": "Region",
+   "old": "",
+   "new": "Vermont",
+   "why": "WhistlePig is in Vermont; the rye is from Canada",
+   "source": ""
+  },
+  {
+   "bottle": "Wilderness Trail Small Batch Bottled-In-Bond (North of Bourbon Store Pick)",
+   "field": "ABV",
+   "old": "",
+   "new": "50%",
+   "why": "Bottled in bond is always 50%",
+   "source": ""
+  },
+  {
+   "bottle": "Wilderness Trail Small Batch Bottled-In-Bond (North of Bourbon Store Pick)",
+   "field": "Producer",
+   "old": "Wilderness",
+   "new": "Wilderness Trail Distillery",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Willet Straight Rye Whiskey",
+   "field": "Producer",
+   "old": "Willet",
+   "new": "Willett Distillery",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  },
+  {
+   "bottle": "Willett Rye Barrel No. 97 \"Bourbon Bonanza Benefit 2018\"",
+   "field": "Producer",
+   "old": "Willett",
+   "new": "Willett Distillery",
+   "why": "Producer was cut off or shortened",
+   "source": ""
+  }
+ ],
+ "details": [
+  {
+   "bottle": "Amaro Nonino Quintessentia",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "nonino"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "Amaro di Angostura",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "angostura"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "Christian Drouin Calvados Sélection",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "christian-drouin"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "Allegheny Distilling Hidden Harbor White Rum",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "maggies-farm"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "Appleton Estate 30 Years",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "pot",
+    "column"
+   ],
+   "why": "Appleton blends pot and column still rum",
+   "source": ""
+  },
+  {
+   "bottle": "Appleton Estate Rare Casks 12 Years",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "pot",
+    "column"
+   ],
+   "why": "Appleton blends pot and column still rum",
+   "source": ""
+  },
+  {
+   "bottle": "Appleton Estate Reserve Blend",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "pot",
+    "column"
+   ],
+   "why": "Appleton blends pot and column still rum",
+   "source": ""
+  },
+  {
+   "bottle": "Appleton Estate Signature Blend",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "pot",
+    "column"
+   ],
+   "why": "Appleton blends pot and column still rum",
+   "source": ""
+  },
+  {
+   "bottle": "Hampden Habitation Velier White LROK 2018",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "hampden-estate"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "Isautier Agent Double Fusion Rhum Blanc de Dégustation",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "molasses",
+    "cane-juice"
+   ],
+   "why": "Its own notes say so",
+   "source": ""
+  },
+  {
+   "bottle": "Isautier Agent Double Fusion Rhum Blanc de Dégustation",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "column"
+   ],
+   "why": "Its own notes say so",
+   "source": ""
+  },
+  {
+   "bottle": "MHOBA Select Reserve French Cask Rum 2019",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "cane-juice"
+   ],
+   "why": "Its own notes say fresh cane juice",
+   "source": ""
+  },
+  {
+   "bottle": "Maggie's Farm 50/50 Dark",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "maggies-farm"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "Neisson Blanc",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "column"
+   ],
+   "why": "Neisson uses a column still",
+   "source": ""
+  },
+  {
+   "bottle": "Neisson Rhum Élévé Sous Bois",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "column"
+   ],
+   "why": "Neisson uses a column still",
+   "source": ""
+  },
+  {
+   "bottle": "O Reizinho Raising Glasses Folklore Series #15: Ethereal 2021",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Madeira",
+   "why": "Aged in Madeira casks",
+   "source": "https://raisingglasses.com/product/ethereal/"
+  },
+  {
+   "bottle": "O Reizinho Raising Glasses Folklore Series #15: Ethereal 2021",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "o-reizinho-distillery"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "O Reizinho That Boutique-Y Rum Company",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "o-reizinho-distillery"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "Poisson Père Labat Single Plot: Les Mangles",
+   "key": "distilleries",
+   "old": [
+    "bielle"
+   ],
+   "new": [
+    "poisson"
+   ],
+   "why": "Made by Distillerie Poisson, not Bielle",
+   "source": "https://rumauctioneer.com/learn/explore-rum/distilleries/poisson"
+  },
+  {
+   "bottle": "Père Labat 59",
+   "key": "distilleries",
+   "old": [
+    "bielle"
+   ],
+   "new": [
+    "poisson"
+   ],
+   "why": "Made by Distillerie Poisson, not Bielle",
+   "source": "https://rumauctioneer.com/learn/explore-rum/distilleries/poisson"
+  },
+  {
+   "bottle": "S.B.S Origin: Ecuador Malacatos 2022",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": null,
+   "why": "Sold unaged",
+   "source": "https://www.rum-x.com/rums/15546/1423-world-class-spirits-sbs-ecuador-malacatos"
+  },
+  {
+   "bottle": "Saint Lucia Distillers Chairman‘s Reserve Original",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "pot",
+    "column"
+   ],
+   "why": "Chairman's Reserve blends pot and column still rum",
+   "source": ""
+  },
+  {
+   "bottle": "Smith & Cross",
+   "key": "distilleries",
+   "old": [
+    "new-yarmouth"
+   ],
+   "new": [
+    "hampden-estate"
+   ],
+   "why": "Mostly Hampden rum, blended by Scheer",
+   "source": "https://thelonecaner.com/r0394"
+  },
+  {
+   "bottle": "South Pacific La Maison Du Whisky Rhum Fiji Flag Series (Collection Antipodes) 2001",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "south-pacific-distillers"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "T.D.L. La Maison Du Whisky Rum Trinidad (Flag Series) 2002",
+   "key": "distilleries",
+   "old": [
+    "angostura"
+   ],
+   "new": [
+    "trinidad-distillers-limited-tdl"
+   ],
+   "why": "T.D.L. has its own entry",
+   "source": ""
+  },
+  {
+   "bottle": "The Rums of México – \"Caldo\"",
+   "key": "fermentation_materials",
+   "old": [
+    "molasses"
+   ],
+   "new": [
+    "cane-juice"
+   ],
+   "why": "Its own notes say fresh cane juice",
+   "source": ""
+  },
+  {
+   "bottle": "Worthy Park Single Barrel Series: Skurnik 9th Floor Selection",
+   "key": "fermentation_materials",
+   "old": [
+    "molasses",
+    "dunder",
+    "muck"
+   ],
+   "new": [
+    "cane-juice"
+   ],
+   "why": "100% cane juice",
+   "source": "https://www.skurnik.com/sku/cane-juice-rum-single-barrel-series-worthy-park/"
+  },
+  {
+   "bottle": "Bardstown Bourbon Collaborative Series: Foursquare",
+   "key": "blend_components",
+   "old": null,
+   "new": [
+    {
+     "pct": 90,
+     "age": "7 years",
+     "origin": "Indiana",
+     "style": "Straight Rye Whiskey",
+     "mash_bill": [
+      {
+       "grain": "rye",
+       "pct": 51
+      },
+      {
+       "grain": "corn",
+       "pct": 45
+      },
+      {
+       "grain": "malted barley",
+       "pct": 4
+      }
+     ]
+    },
+    {
+     "pct": 10,
+     "age": "17 years",
+     "origin": "Tennessee",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 84
+      },
+      {
+       "grain": "rye",
+       "pct": 8
+      },
+      {
+       "grain": "malted barley",
+       "pct": 8
+      }
+     ]
+    }
+   ],
+   "why": "Published blend",
+   "source": "https://breakingbourbon.com/review/bardstown-bourbon-company-collaborative-series-foursquare"
+  },
+  {
+   "bottle": "Bardstown Bourbon Origin Series Bottled-In-Bond",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "bardstown-bourbon"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: Bourbon Pursuit",
+   "key": "blend_components",
+   "old": null,
+   "new": [
+    {
+     "pct": 63,
+     "age": "16 years",
+     "origin": "Ontario",
+     "style": "Canadian Corn Whisky",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 100
+      }
+     ]
+    },
+    {
+     "pct": 25,
+     "age": "5 years",
+     "origin": "Kentucky",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 75
+      },
+      {
+       "grain": "rye",
+       "pct": 21
+      },
+      {
+       "grain": "malted barley",
+       "pct": 4
+      }
+     ]
+    },
+    {
+     "pct": 12,
+     "age": "17 years",
+     "origin": "Tennessee",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 84
+      },
+      {
+       "grain": "rye",
+       "pct": 8
+      },
+      {
+       "grain": "malted barley",
+       "pct": 8
+      }
+     ]
+    }
+   ],
+   "why": "Blend published by the producer",
+   "source": "https://www.bardstownbourbon.com/products/bourbon-pursuit/"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: Bourbon Pursuit",
+   "key": "distilleries",
+   "old": [
+    "mgp"
+   ],
+   "new": [
+    "bardstown-bourbon"
+   ],
+   "why": "The blend includes Bardstown's own bourbon, not MGP",
+   "source": "https://www.bardstownbourbon.com/products/bourbon-pursuit/"
+  },
+  {
+   "bottle": "Bardstown Origin Series Bourbon",
+   "key": "mash_bill",
+   "old": null,
+   "new": [
+    {
+     "grain": "corn",
+     "pct": 60
+    },
+    {
+     "grain": "rye",
+     "pct": 36
+    },
+    {
+     "grain": "malted barley",
+     "pct": 4
+    }
+   ],
+   "why": "From the producer",
+   "source": "https://www.bardstownbourbon.com/estate-distilled-bourbon/"
+  },
+  {
+   "bottle": "Bardstown Origin Series Rye",
+   "key": "mash_bill",
+   "old": null,
+   "new": [
+    {
+     "grain": "rye",
+     "pct": 95
+    },
+    {
+     "grain": "malted barley",
+     "pct": 5
+    }
+   ],
+   "why": "From the producer",
+   "source": "https://www.bardstownbourbon.com/estate-distilled-bourbon/"
+  },
+  {
+   "bottle": "Elijah Craig Straight Rye",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "heaven-hill"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "Holladay Soft Red Winter Wheat Bottled-In-Bond",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "holladay"
+   ],
+   "why": "Holladay has its own distillery",
+   "source": "https://breakingbourbon.com/review/ben-holladay-soft-red-wheat-bottled-in-bond-bourbon"
+  },
+  {
+   "bottle": "Linkumpinch Kentucky Straight Bourbon Whiskey (Justin's House of Bourbon \"Stay Wheated\")",
+   "key": "distilleries",
+   "old": [
+    "mgp"
+   ],
+   "new": [
+    "dueling-grounds"
+   ],
+   "why": "Distilled by Dueling Grounds, not MGP",
+   "source": "https://seelbachs.com/products/dueling-grounds-distillery-linkumpinch-bottled-in-bond-bourbon"
+  },
+  {
+   "bottle": "Linkumpinch Kentucky Straight Bourbon Whiskey (Justin's House of Bourbon \"Stay Wheated\")",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "corn",
+     "pct": 68
+    },
+    {
+     "grain": "wheat",
+     "pct": 20
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12
+    }
+   ],
+   "new": [
+    {
+     "grain": "corn",
+     "pct": 66
+    },
+    {
+     "grain": "wheat",
+     "pct": 22
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12
+    }
+   ],
+   "why": "The distillery's wheated recipe",
+   "source": "https://seelbachs.com/products/dueling-grounds-distillery-linkumpinch-bottled-in-bond-bourbon"
+  },
+  {
+   "bottle": "Rare Perfection 15 Years Old",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "corn",
+     "pct": 68
+    },
+    {
+     "grain": "wheat",
+     "pct": 20
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12
+    }
+   ],
+   "new": null,
+   "why": "The recipe is undisclosed; the one stored matched Heaven Hill's wheated bourbon",
+   "source": "https://www.breakingbourbon.com/review/rare-perfection-15-year-cask-strength"
+  },
+  {
+   "bottle": "Russell's Reserve 10 Year Bourbon",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "wild-turkey"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "Suntory Toki",
+   "key": "distilleries",
+   "old": null,
+   "new": [
+    "suntory"
+   ],
+   "why": "Link to the distillery was missing",
+   "source": ""
+  },
+  {
+   "bottle": "Whistlepig Piggy Back 6 Year Rye",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "corn",
+     "pct": 0
+    },
+    {
+     "grain": "wheat",
+     "pct": 0
+    },
+    {
+     "grain": "malted barley",
+     "pct": 0
+    },
+    {
+     "grain": "rye",
+     "pct": 100
+    }
+   ],
+   "new": [
+    {
+     "grain": "rye",
+     "pct": 100
+    }
+   ],
+   "why": "Dropped three grains listed at 0%",
+   "source": ""
+  }
+ ],
+ "notes": [
+  {
+   "bottle": "MHOBA Select Reserve French Cask Rum 2019",
+   "old": "MHOBA Distillery, KwaZulu-Natal.",
+   "new": "MHOBA Distillery, Mpumalanga.",
+   "why": "Mhoba is in Mpumalanga",
+   "source": "https://www.whisky.fr/en/cc/itineraires/brands/i-mhoba"
+  },
+  {
+   "bottle": "Chartreuse Elixir 1605",
+   "old": "71% ABV",
+   "new": "56% ABV",
+   "why": "Strength",
+   "source": "https://www.diffordsguide.com/beer-wine-spirits/2896/chartreuse-1605-liqueur-delixir"
+  },
+  {
+   "bottle": "Eastern Kille Genepy L’epicca",
+   "old": "Eastern Kille Distillery, Detroit, Michigan.",
+   "new": "Eastern Kille Distillery, Michigan.",
+   "why": "Not a Detroit distillery",
+   "source": ""
+  },
+  {
+   "bottle": "Zirbenz Stone Pine Liqueur",
+   "old": "Rainer Vötter, Tyrol, Austria.",
+   "new": "Josef Hofer, Styria, Austria.",
+   "why": "Maker and region",
+   "source": "https://alpenz.com/product-zirbenz.html"
+  },
+  {
+   "bottle": "Dry Curaçao",
+   "old": "Marie Brizard (or similar).",
+   "new": "Maison Ferrand.",
+   "why": "The bottle is Ferrand's",
+   "source": ""
+  },
+  {
+   "bottle": "Seoul Night",
+   "old": "Soju-based spirit. Likely a flavored or premium soju-style product from Seoul.",
+   "new": "Double-distilled from Korean plums, with juniper berries.",
+   "why": "What it is made from",
+   "source": "https://www.lcbo.com/en/seoul-night-plum-spirit-29725"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: Bourbon Pursuit",
+   "old": "whiskey sourced from undisclosed Tennessee and/or Indiana (likely MGP) distilleries, finished at Bardstown Bourbon Company",
+   "new": "a blend of Ontario, Kentucky and Tennessee whiskies",
+   "why": "Blend published by the producer",
+   "source": "https://www.bardstownbourbon.com/products/bourbon-pursuit/"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: West Virginia Great Barrel Co.",
+   "old": "whiskey sourced from undisclosed Tennessee and/or Indiana (likely MGP) distilleries, finished at Bardstown Bourbon Company",
+   "new": "6 year Indiana rye and 12 year Ontario whisky, finished in toasted cherry oak",
+   "why": "Published blend",
+   "source": "https://breakingbourbon.com/review/bardstown-bourbon-company-west-virginia-great-barrel-co"
+  },
+  {
+   "bottle": "Holladay Soft Red Winter Wheat Bottled-In-Bond",
+   "old": "Holladay is produced at McCormick Distilling; distillery relationship uncertain",
+   "new": "Holladay Distillery, Weston, Missouri, owned by McCormick Distilling",
+   "why": "Distillery confirmed",
+   "source": "https://breakingbourbon.com/review/ben-holladay-soft-red-wheat-bottled-in-bond-bourbon"
+  },
+  {
+   "bottle": "Linkumpinch Kentucky Straight Bourbon Whiskey (Justin's House of Bourbon \"Stay Wheated\")",
+   "old": "Sourced from MGP Ingredients, Lawrenceburg, Indiana",
+   "new": "Distilled by Dueling Grounds, Franklin, Kentucky",
+   "why": "Not MGP",
+   "source": "https://seelbachs.com/products/dueling-grounds-distillery-linkumpinch-bottled-in-bond-bourbon"
+  },
+  {
+   "bottle": "Rare Perfection 15 Years Old",
+   "old": "Sourced from undisclosed Canadian and Kentucky distilleries",
+   "new": "Sourced from an undisclosed Canadian distillery",
+   "why": "Canadian whisky",
+   "source": "https://www.breakingbourbon.com/review/rare-perfection-15-year-cask-strength"
+  }
+ ],
+ "distilleries": {
+  "edit": [
+   {
+    "id": "clairin-sonson",
+    "field": "region",
+    "old": "Saint-Michel de l'Attalaye",
+    "new": "Cabaret"
+   },
+   {
+    "id": "clairin-le-rocher",
+    "field": "region",
+    "old": "Léogâne",
+    "new": "Pignon"
+   },
+   {
+    "id": "demarara-distillers-limited",
+    "field": "name",
+    "old": "Demarara Distillers Limited",
+    "new": "Demerara Distillers Limited"
+   },
+   {
+    "id": "demarara-distillers-limited",
+    "field": "region",
+    "old": "Demarara",
+    "new": "Demerara"
+   },
+   {
+    "id": "uitvlugt-distillery",
+    "field": "region",
+    "old": "Demarara",
+    "new": "Demerara"
+   },
+   {
+    "id": "angostura",
+    "field": "country",
+    "old": "Trinidad",
+    "new": "Trinidad and Tobago"
+   },
+   {
+    "id": "caroni",
+    "field": "country",
+    "old": "Trinidad",
+    "new": "Trinidad and Tobago"
+   },
+   {
+    "id": "casa-tarasco",
+    "field": "region",
+    "old": "Michoacan",
+    "new": "Michoacán"
+   },
+   {
+    "id": "carlos-baque-zorrilla",
+    "field": "region",
+    "old": "Manabi",
+    "new": "Manabí"
+   },
+   {
+    "id": "ignacio-mart-nez",
+    "field": "region",
+    "old": "San Dionosio Ocotepec",
+    "new": "San Dionisio Ocotepec, Oaxaca"
+   },
+   {
+    "id": "christian-drouin",
+    "field": "region",
+    "old": "",
+    "new": "Normandy"
+   },
+   {
+    "id": "distillerie-le-galion",
+    "field": "region",
+    "old": "",
+    "new": "La Trinité"
+   },
+   {
+    "id": "south-pacific-distillers",
+    "field": "region",
+    "old": "",
+    "new": "Lautoka"
+   }
+  ],
+  "add": [
+   {
+    "id": "dueling-grounds",
+    "name": "Dueling Grounds Distillery",
+    "region": "Franklin, Kentucky",
+    "country": "USA"
+   },
+   {
+    "id": "holladay",
+    "name": "Holladay Distillery",
+    "region": "Weston, Missouri",
+    "country": "USA"
+   },
+   {
+    "id": "poisson",
+    "name": "Distillerie Poisson (Père Labat)",
+    "region": "Marie-Galante",
+    "country": "Guadeloupe"
+   }
+  ]
+ }
+}
