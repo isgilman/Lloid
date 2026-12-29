@@ -1,0 +1,55 @@
+{
+  "links": {"ward-8-pro": "ward-8"},
+  "recipes": [
+    {
+      "id": "killdevil-punch-pro",
+      "pro_of": "killdevil-punch",
+      "name": "Kill-Devil Punch (Pro)",
+      "category": "Classic",
+      "source": "Originals",
+      "glass": "Flute",
+      "method": "Stirred",
+      "created_at": "2026-12-28",
+      "tags": ["punch"],
+      "ingredients": [
+        {"name": "Saline Solution", "amount": "5", "unit": "drops", "notes": ""},
+        {"name": "Sugar", "amount": "45", "unit": "g", "notes": "white, in place of the 12 cubes"},
+        {"name": "Lime Juice", "amount": "4½", "unit": "oz", "notes": "to clarify"},
+        {"name": "Pineapple Juice", "amount": "4½", "unit": "oz", "notes": "strained, to clarify"},
+        {"name": "Raspberries", "amount": "22", "unit": "", "notes": "to clarify"},
+        {"name": "Agar Powder", "amount": "0.9", "unit": "g", "notes": ""},
+        {"name": "Water", "amount": "5", "unit": "oz", "notes": "3 for the agar, about 2 to top up"},
+        {"name": "Aged Rum", "amount": "6", "unit": "oz", "notes": "Appleton Estate"},
+        {"name": "Champagne", "amount": "3", "unit": "oz", "notes": "very cold"}
+      ],
+      "prep": "Clarify (same day; lime fades within hours)\n1. Crush the raspberries into the lime and pineapple juice and press through a fine strainer. You want about 12 oz (350 ml), at room temperature.\n2. Whisk the agar into 3 oz (90 ml) cold water. Boil, then simmer 2 minutes, covered so the water stays in.\n3. Off the heat, whisk in the juice in a thin stream. Set over ice, without stirring, until it gels.\n4. Break the gel up gently with a whisk. Drain through several layers of real cheesecloth, squeezing lightly. If it comes through cloudy, finish with a coffee filter.\n5. Measure 10 oz (300 ml) of clear juice.\n\nMix and chill\n1. Dissolve the sugar and saline in the clear juice, then add the rum.\n2. Stir with ice until very cold, then strain into a measuring jug.\n3. Top up with ice water to 22 oz (650 ml). This puts back the water that the club soda used to bring.\n4. Chill in the freezer until almost freezing, about 30 minutes.\n\nCarbonate\n1. Pour into a clean 1-liter plastic soda bottle, no more than three-quarters full. Never use glass, and never connect a tank without a regulator.\n2. Squeeze out the air, fit the carbonation cap, and set the regulator to 45 psi or less.\n3. Keep the bottle upright while the gas is connected, and shake hard for 30 seconds.\n4. Disconnect, rest at least 1 minute, then open very slowly. Do this 3 times in all, and keep it ice cold.",
+      "instructions": "Pour 3½ oz of the cold carbonated punch gently down the side of a chilled flute. Top with ½ oz champagne. Garnish with 2 raspberries. Serve without ice.",
+      "garnish": "2 raspberries per glass",
+      "notes": "Makes 6. Phil Ward's punch from Death & Co. with the same rum, lime, pineapple and champagne, reworked by Claude and not tasted yet. Pour from the bottle, not a bowl: a bowl and a block of ice knock the bubbles out. Clear juice tastes thinner than fresh, so if it seems sharp, add 5 g sugar before carbonating."
+    },
+    {
+      "id": "jungle-bird-pro",
+      "pro_of": "jungle-bird-nomad",
+      "name": "Jungle Bird (Pro)",
+      "category": "Classic",
+      "source": "Originals",
+      "glass": "Rocks",
+      "method": "Shaken",
+      "premium": true,
+      "created_at": "2026-12-28",
+      "tags": ["tiki", "funky"],
+      "ingredients": [
+        {"name": "Saline Solution", "amount": "5", "unit": "drops", "notes": ""},
+        {"name": "Citric Acid", "amount": "1", "unit": "g", "notes": "for the pineapple"},
+        {"name": "Malic Acid", "amount": "0.6", "unit": "g", "notes": "for the pineapple"},
+        {"name": "Pineapple Juice", "amount": "1", "unit": "oz", "notes": "acid-adjusted to lime strength"},
+        {"name": "Campari", "amount": "¾", "unit": "oz", "notes": ""},
+        {"name": "Aged Jamaican Rum", "amount": "2", "unit": "oz", "notes": ""}
+      ],
+      "prep": "Acid-adjust the pineapple\nStir 3.2 g citric acid and 2 g malic acid into 100 ml strained fresh pineapple juice until clear of crystals. That makes 3 drinks. For one drink, use 1 g citric and 0.6 g malic in 1 oz (30 ml).",
+      "instructions": "Shake with ice. Double strain into a rocks glass over a large cube. Garnish with pineapple fronds.",
+      "garnish": "Pineapple fronds",
+      "notes": "From Ian's note on the regular recipe: adjusted pineapple takes the place of both the lime and the pineapple. At 1 oz it is slightly more tart than the regular; go down to ¾ oz for less. A barspoon of amaro or coffee liqueur is a good riff."
+    }
+  ]
+}

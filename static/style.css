@@ -3546,3 +3546,12 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent-light) !i
   }
   .bottle-drawer-footer { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
 }
+
+/* ── Pro versions ─────────────────────────────────────────────────────────── */
+.version-switch { display: inline-flex; margin: 0 0 18px; padding: 4px; gap: 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.version-switch a { min-width: 92px; padding: 9px 20px; border-radius: 999px; text-align: center; font-weight: 700; font-size: 15px; color: var(--text-sec); text-decoration: none; }
+.version-switch a.active { background: var(--accent); color: var(--on-accent); }
+.untested-note { margin: 0 0 18px; padding: 10px 14px; border-radius: var(--radius); background: var(--accent-bg); color: var(--text-sec); font-size: 14px; }
+.untested-note strong { color: var(--accent-light); }
+.detail-prep { white-space: pre-line; }
+.pro-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--accent-bg2); color: var(--accent-light); font: 700 11px/1.5 var(--font-body); vertical-align: middle; }

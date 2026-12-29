@@ -23,6 +23,7 @@
   {% for t in cur_tags %}{% if t not in style_tag_values %}{% set _ = extra_tags.append(t) %}{% endif %}{% endfor %}
 
   <form method="post" class="cocktail-form" id="cocktail-form">
+    <input type="hidden" name="pro_of" value="{{ (cocktail or prefill).get('pro_of', '') }}">
 
     <!-- ── Details ──────────────────────────────────────────────────────── -->
     <div class="form-section">
@@ -252,6 +253,11 @@
     <!-- ── Method & Notes ───────────────────────────────────────────────── -->
     <div class="form-section">
       <h2 class="form-section-title">Method &amp; Notes</h2>
+      <div class="form-group">
+        <label class="form-label">Make ahead <span class="form-hint">— optional: clarifying, acid-adjusting, carbonating</span></label>
+        <textarea name="prep" class="form-input form-textarea" rows="3"
+                  placeholder="Anything done before the drink is ordered…">{{ (cocktail or prefill).get('prep', '') }}</textarea>
+      </div>
       <div class="form-group">
         <label class="form-label">Instructions</label>
         <textarea name="instructions" class="form-input form-textarea" rows="4"
