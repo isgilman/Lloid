@@ -18,7 +18,7 @@ def taste(client, name, tid='tasting-1', **kw):
 def test_tasting_away_from_the_shelf(lloid, client, T):
     shelf = len(lloid.load_inventory())
     r = taste(client, 'Bar Rum 9', verdict='love', place='A bar', fields={'Country': 'Jamaica', 'barcode': '5000267024011'})
-    assert r.get_json() == {'success': True, 'bottle': 'Bar Rum 9'}
+    assert r.get_json() == {'success': True, 'bottle': 'Bar Rum 9', 'tags': None}
     assert len(lloid.load_inventory()) == shelf                  # so Can Make is unchanged
     assert 'Bar Rum 9' in lloid.known_bottle_names()             # so a lookup finds it again
     assert taste(client, 'bar rum 9').get_json()['bottle'] == 'Bar Rum 9'
@@ -111,9 +111,38 @@ def test_first_start_backs_up_the_database(lloid, T):
 
 def test_shelf_tags_show_on_the_tasting_page(lloid, client, T):
     name = lloid.load_inventory()[0]['Name']
-    lloid._db.set_bottle_note(name, flavor_tags=['spicy-heat', 'dark-chocolate', 'briny', 'value'])
+    lloid._db.set_bottle_note(name, spirit_details={'distilleries': ['hampden-estate']}, flavor_tags=['spicy-heat', 'dark-chocolate', 'briny', 'value'])
     page = client.get('/taste').get_data(as_text=True)
     data = json.JSONDecoder().raw_decode(page[page.index('const TASTE = ') + 14:])[0]
     assert data['tags'][name] == ['spicy', 'dark chocolate', 'brine']
+    assert next(b for b in data['bottles'] if b['n'] == name)['dis'] == 'Hampden Estate'
     assert any(t['b'] == name for t in data['tastings'])          # listed even without written notes
     assert lloid._db.get_all_bottle_notes()[name]['flavor_tags'][0] == 'spicy-heat'    # stored tags untouched
+
+
+def test_tasting_flavors_become_shelf_tags(lloid, client, T):
+    name, note = lloid.load_inventory()[1]['Name'], lloid._db
+    note.set_bottle_note(name, nose='Old words', flavor_tags=['briny'])
+    dated = note.get_all_bottle_notes()[name]['updated_at']
+
+    def save(*flavors):
+        return client.post('/tastings/save', json={'id': 'tags-test-1', 'date': '2026-12-28', 'bottle': {'Name': name},
+                                                   'stages': [{'f': list(flavors)}, {}, {}]}).get_json()['tags']
+    tags = lambda: note.get_bottle_note(name)['flavor_tags']
+    assert save('salty', 'spicy', 'dried figs', 'dry', 'Pine sap') == ['brine', 'spicy', 'dried figs', 'pine sap']
+    assert tags() == ['briny', 'spicy-heat', 'fig', 'pine-sap']          # one spelling, no near-doubles
+    note.set_bottle_note(name, flavor_tags=['briny', 'fig'])             # taken off on the Shelf page
+    save('salty', 'spicy', 'dried figs', 'banana')
+    assert tags() == ['briny', 'fig', 'banana']                          # an edit doesn't bring it back
+    assert note.get_all_bottle_notes()[name]['updated_at'] >= dated
+    page = client.get('/taste').get_data(as_text=True)
+    data = json.JSONDecoder().raw_decode(page[page.index('const TASTE = ') + 14:])[0]
+    assert len([t for t in data['tastings'] if t['b'] == name]) == 2     # the old words and this tasting
+    note.set_bottle_note(name, nose='')
+    page = client.get('/taste').get_data(as_text=True)
+    data = json.JSONDecoder().raw_decode(page[page.index('const TASTE = ') + 14:])[0]
+    assert len([t for t in data['tastings'] if t['b'] == name]) == 1     # tags alone don't make a second one
+    T.delete('tags-test-1')
+
+    taste(client, 'Bar Rum Tags', tid='tags-test-2')
+    assert client.post('/bottles/tried/shelve', json={'name': 'Bar Rum Tags'}).get_json()['tags'] == ['banana']

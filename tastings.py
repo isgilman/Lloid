@@ -13,6 +13,7 @@ import sqlite3
 from datetime import datetime
 
 import db as _db
+import house_style
 
 VERDICTS = ('love', 'like', 'okay', 'dislike')
 STAGES   = ('nose', 'palate', 'finish')
@@ -99,6 +100,24 @@ def tag_words(tags):
     return list(dict.fromkeys(words))
 
 
+def add_shelf_tags(name, words):
+    """Add flavors picked in a tasting to a shelf bottle's tags. Never takes one away."""
+    now = _db.get_bottle_note(name)['flavor_tags']
+    new = [t for t in dict.fromkeys(house_style.shelf_tag(w) for w in words) if t and t not in now]
+    if new:
+        with _db._connect() as conn:       # leaves updated_at alone: it dates the written notes
+            row = conn.execute("UPDATE bottle_notes SET flavor_tags=? WHERE bottle_name=?",
+                               (json.dumps(now + new, ensure_ascii=False), name)).rowcount
+            conn.commit()
+        if not row:
+            _db.set_bottle_note(name, flavor_tags=new)
+    return tag_words(now + new)
+
+
+def flavors_of(name):
+    return [f for t in everything() if t['b'] == name for x in t['x'] for f in x['f']]
+
+
 # ── Set-up ────────────────────────────────────────────────────────────────────
 
 def init(shelf):
@@ -109,6 +128,10 @@ def init(shelf):
         _backup()
         _seed(shelf)
         _db.set_setting('rankings_seeded', _now())
+    if not _db.get_setting('tasting_tags_added'):       # tastings saved before their flavors became shelf tags
+        for b in shelf:
+            add_shelf_tags(b['Name'], flavors_of(b['Name']))
+        _db.set_setting('tasting_tags_added', _now())
 
 
 def _backup():

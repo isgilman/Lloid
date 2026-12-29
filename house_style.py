@@ -661,6 +661,16 @@ def note_text(text):
     return ', '.join(x[:1].upper() + x[1:].lower() if x.lower() == x or x.istitle() or x[1:].islower() else x[:1].upper() + x[1:] for x in fixed)
 
 
+def shelf_tag(word):
+    """The shelf page's tag for one flavor word, or '' for a word such as "dry" that isn't a flavor."""
+    w = plain(str(word)).lower()
+    w = _NOTE_WORDS.get(w, w)
+    if w in _NOT_FLAVORS:
+        return ''
+    tag = _WORD_TAG.get(w, w.replace(' ', '-'))
+    return _TAG_MERGE.get(tag, tag)
+
+
 def bottle_tags(current, notes, known):
     """Tags from the written notes when all of them are lists; otherwise the current tags, merged.
 

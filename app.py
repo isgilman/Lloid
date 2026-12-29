@@ -1554,6 +1554,7 @@ def inventory_add():
             _db.set_bottle_note(new['Name'], **note_kwargs)
             _register_custom_spirit_options(spirit_details)
         _tastings.drop_tried(new['Name'])
+        _tastings.add_shelf_tags(new['Name'], _tastings.flavors_of(new['Name']))
         flash(f"Added \"{new['Name']}\" to inventory.", 'success')
     return redirect(url_for('inventory'))
 
@@ -2076,11 +2077,16 @@ def _stage_words(text):
 
 def _taste_page(view):
     bottles = all_bottles()
+    notes, houses = _db.get_all_bottle_notes(), {d['id']: d['name'] for d in load_distilleries()}
+
+    def distillery(b):
+        details = (notes.get(b['Name']) if b['on_shelf'] else b) or {}
+        return ', '.join(houses.get(d, d) for d in (details.get('spirit_details') or {}).get('distilleries') or [])
     data = {
         'view': view, 'host': is_host(),
         'bottles': [{'n': b['Name'], 'c': b.get('Category') or 'Other Spirit', 's': b.get('Style', ''),
                      'o': b.get('Country', ''), 'g': b.get('Region', ''), 'a': b.get('Age', ''),
-                     'v': b.get('ABV', ''), 'p': b.get('Producer', ''), 'own': b['on_shelf'],
+                     'v': b.get('ABV', ''), 'p': b.get('Producer', ''), 'own': b['on_shelf'], 'dis': distillery(b),
                      'src': b.get('sources') or {}} for b in bottles],
         'rank': _tastings.orders(), 'lists': _tastings.lists(bottles),
         'verdicts': _tastings.verdicts() if is_host() else {}, 'tastings': [], 'axes': {}, 'tags': {}, 'words': [],
@@ -2090,14 +2096,17 @@ def _taste_page(view):
         # Tasting notes are Ian's own; guests only see the rankings.
         data['axes'] = json.loads(_db.get_setting('tasting_sliders', '{}'))
         names = {b['Name'] for b in bottles}
-        notes = {n: note for n, note in _db.get_all_bottle_notes().items() if n in names}
+        notes = {n: note for n, note in notes.items() if n in names}
         data['tags'] = {n: words for n, note in notes.items() if (words := _tastings.tag_words(note['flavor_tags']))}
         data['words'] = _tastings.tag_words(
             t['value'] for tags in json.loads(_db.get_setting('custom_flavor_tags', '{}')).values() for t in tags)
+        saved = _tastings.everything()
+        tasted = {t['b'] for t in saved}
         old = [{'id': 'note:' + n, 'b': n, 'd': note['updated_at'][:10], 'w': '', 'v': '', 'c': '', 'old': True,
                 'x': [_stage_words(note[s]) for s in _tastings.STAGES]}
-               for n, note in notes.items() if n in data['tags'] or any(note[s] for s in _tastings.STAGES)]
-        data['tastings'] = _tastings.everything() + sorted(old, key=lambda t: t['d'], reverse=True)
+               for n, note in notes.items()
+               if any(note[s] for s in _tastings.STAGES) or (n in data['tags'] and n not in tasted)]
+        data['tastings'] = saved + sorted(old, key=lambda t: t['d'], reverse=True)
     return render_template('taste.html', data=data)
 
 
@@ -2155,8 +2164,13 @@ def tasting_save():
          'comment': str(data.get('comment') or '').strip()[:4000],
          'verdict': data.get('verdict') if data.get('verdict') in _tastings.VERDICTS else '',
          'stages': _tastings.clean_stages(data.get('stages'))}
+    before = next((x for x in _tastings.everything() if x['id'] == tid), {'x': []})
     _tastings.save(t)
-    return jsonify({'success': True, 'bottle': t['bottle']})
+    had, tags = {f for x in before['x'] for f in x['f']}, None
+    if any(b['Name'] == t['bottle'] for b in load_inventory()):
+        # On an edit only the new flavors count, so a tag taken off on the Shelf page stays off.
+        tags = _tastings.add_shelf_tags(t['bottle'], [f for x in t['stages'] for f in x['f'] if f not in had])
+    return jsonify({'success': True, 'bottle': t['bottle'], 'tags': tags})
 
 
 @app.route('/tastings/delete', methods=['POST'])
@@ -2228,7 +2242,7 @@ def tried_shelve():
         if details:
             _register_custom_spirit_options(details)
     _tastings.drop_tried(row['Name'])
-    return jsonify({'success': True})
+    return jsonify({'success': True, 'tags': _tastings.add_shelf_tags(row['Name'], _tastings.flavors_of(row['Name']))})
 
 
 @app.route('/rankings/place', methods=['POST'])

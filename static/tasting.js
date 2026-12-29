@@ -131,14 +131,27 @@ const filtered = but => (R[S.cat] || []).filter(n => (!inList() || inList().memb
 const back = (t, extra = '') => `<div class="t-row"><button class="t-icon t-back" data-a="back" aria-label="Back">${BACK}</button><div class="t-grow">${t}</div>${extra}</div>`;
 const home = () => HOST ? `<div class="t-seg">${[['pick', 'Taste'], ['log', 'Tastings'], ['ranks', 'Rankings']].map(([v, l]) => `<button data-a="home" data-v="${v}" aria-pressed="${S.v === v}">${l}</button>`).join('')}</div>` : '<h1>Bottle rankings</h1>';
 const chips = (l, on, act = 'flav') => l.map(n => `<button class="t-chip" data-a="${act}" data-v="${esc(n)}" aria-pressed="${!!on(n)}">${esc(cap(n))}</button>`).join('');
-const bitem = (b, act, left = '', right = '') => `<button class="t-item" data-a="${act}" data-v="${esc(b.n)}">${left}<span class="t-grow"><b>${esc(b.n)}</b><span class="t-sm t-dim">${esc(meta(b))}</span></span>${right}</button>`;
+const bitem = (b, act, left = '', right = '', under = '') => `<button class="t-item" data-a="${act}" data-v="${esc(b.n)}">${left}<span class="t-grow"><b>${esc(b.n)}</b><span class="t-sm t-dim">${esc(meta(b))}</span>${under}</span>${right}</button>`;
 const verds = v => `<div class="t-verd">${VER.map(([k, l]) => `<button data-a="verd" data-v="${k}" aria-pressed="${k === v}">${l}</button>`).join('')}</div>`;
+// Flavor words as small labels, tinted and ordered by family
+const FAMS = Object.keys(D.tree), famAt = w => (FAMS.indexOf(famOf[w]) + 99) % 99;
+const labels = l => `<div class="t-wrap t-tags">${[...l].sort((a, b) => famAt(a) - famAt(b)).map(w => `<span style="--l:${(FAM[famOf[w]] || [0, 'var(--text)'])[1]}">${esc(cap(w))}</span>`).join('')}</div>`;
+// What a tasting's flavors are: the shelf tags for old notes, the picked flavors for new ones
+const tagsOf = t => [...new Set(t.old && D.tags[t.b] ? D.tags[t.b] : t.x.flatMap(x => x.f))];
+const bottleTags = n => D.tags[n] || [...new Set(T.filter(t => t.b === n).flatMap(t => t.x.flatMap(x => x.f)))];
+const some = (l, n) => l.length > n ? labels(l.slice(0, n)).replace(/<\/div>$/, `<span>+${l.length - n}</span></div>`) : labels(l);
 const when = t => `${t.old ? 'From your bottle notes, last edited ' : ''}${nice(t.d)}${t.w ? ' at ' + esc(t.w) : ''}`;
 const sl = (a, n) => `<div class="t-sl ${n ? 'on' : ''}" role="slider" tabindex="0" data-k="${a}" aria-label="${a}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${n}" aria-valuetext="${n || 'Not rated'}" style="--c:${AX[a] || '#80553a'}"><i style="width:${n * 20}%"></i><span>${a}</span><div class="t-nums" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<b class="${k === n ? 'on' : ''}">${k}</b>`).join('')}</div></div>`;
+// The bottle's details as a small table: value first in size, label above it
+function facts(b) {
+  const age = b.a && b.a !== 'NAS' ? (/^[\d.]+$/.test(b.a) ? b.a + ' years' : b.a) : '', same = b.dis && norm(b.dis).includes(norm(b.p));
+  const rows = [['Style', b.s || b.c], ['Country', b.o, b.g], ['ABV', b.v], ['Age', age], ['Distillery', b.dis, '', 1], ['Producer', same ? '' : b.p, '', 1]].filter(x => x[1]);
+  return `<dl class="t-facts">${rows.map(([l, v, sub, wide]) => `<div${wide ? ' class="wide"' : ''}><dt>${l}</dt><dd>${esc(v)}${sub && sub !== v ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('')}</dl>`;
+}
 function about(b, big) {
   const guesses = Object.keys(F).filter(f => (b.src || {})[f] === 'inferred' && b[F[f]]).map(f => f.toLowerCase());
   return (big ? `<h1>${esc(b.n)}</h1>` : `<b class="t-name">${esc(b.n)}</b>`) +
-    `<p class="t-dim" style="margin-top:4px">${esc([meta(b), b.g, b.p].filter(Boolean).join(', '))}</p>` +
+    facts(b) +
     `<p class="t-sm" style="margin-top:6px">${b.own ? 'On your shelf' : 'Not on your shelf'}${guesses.length ? `. <span class="t-guess">Lloid guessed the ${guesses.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</span>` : ''}</p>`;
 }
 function tcard(t) {
@@ -147,10 +160,9 @@ function tcard(t) {
     if (!s.length && !x.f.length && !x.r) return '';
     return `<p style="font-weight:650;margin:8px 0 6px">${STG[i]}</p>` +
       (s.length ? `<div class="t-mini">${s.map(([a, n]) => `<span>${esc(a)}</span><div role="img" aria-label="${n} of 5"><i style="width:${n * 20}%;--c:${AX[a] || '#80553a'}"></i></div><b aria-hidden="true">${n}</b>`).join('')}</div>` : '') +
-      (x.f.length ? `<p class="t-sm" style="margin-top:6px">${esc(cap(x.f.join(', ')))}</p>` : '') + (x.r ? `<p class="t-sm">${esc(x.r)}</p>` : '');
+      (x.f.length ? labels(x.f) : '') + (x.r ? `<p class="t-sm">${esc(x.r)}</p>` : '');
   }).join('');
-  const tags = t.old ? D.tags[t.b] || [] : [];
-  return `<div class="t-card"><p class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</p>${parts || (t.c || tags.length ? '' : '<p style="margin-top:6px">No sliders or flavors this time.</p>')}${t.c ? `<p style="margin-top:10px;white-space:pre-line">${esc(t.c)}</p>` : ''}${tags.length ? `<p style="font-weight:650;margin:12px 0 8px">Tags</p><div class="t-wrap t-tags">${tags.map(w => `<span>${esc(cap(w))}</span>`).join('')}</div>` : ''}` +
+  return `<div class="t-card"><p class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</p>${parts || (t.c ? '' : '<p style="margin-top:6px">No sliders or flavors this time.</p>')}${t.c ? `<p style="margin-top:10px;white-space:pre-line">${esc(t.c)}</p>` : ''}` +
     (t.old || S.v === 'saved' ? '' : `<div class="t-row" style="margin-top:6px"><button class="t-link" data-a="edit" data-v="${t.id}">Edit</button><button class="t-link" data-a="del" data-v="${t.id}">${S.sure === t.id ? 'Tap again to delete' : 'Delete'}</button></div>`) + '</div>';
 }
 // Where a ranked bottle stands in its spirit and in each named list
@@ -168,7 +180,7 @@ function results() {
   const q = norm(S.q.trim());
   if (!q) {
     const rec = [...new Set(T.map(t => t.b))].filter(n => B.has(n)).slice(0, 6);
-    return rec.length ? '<h2>Recent</h2>' + rec.map(n => bitem(bot(n), 'start')).join('') : '';
+    return rec.length ? '<h2>Recent</h2>' + rec.map(n => { const l = tagsOf(T.find(t => t.b === n)); return bitem(bot(n), 'start', '', '', l.length ? some(l, 5) : ''); }).join('') : '';
   }
   const w = q.split(/\s+/), hit = [...B.values()].filter(b => { const h = norm([b.n, b.o, b.s, b.p].join(' ')); return w.every(x => h.includes(x)); });
   const known = [...B.keys()].some(n => norm(n) === q);
@@ -200,7 +212,8 @@ function flavors() {
 function news() {
   const c = S.cur, near = (c.near || []).filter(n => n !== c.b);
   if (c.look === 'wait') return `<p class="t-note" role="status">${c.b ? 'Looking up this bottle.' : 'Reading the label.'} Go ahead and taste.</p>`;
-  return (c.say ? `<div class="t-note" role="status">${esc(c.say)}</div>` : '') +
+  return (c.full ? `<div class="t-note" role="status">Filled in from ${c.full === 'old' ? 'your bottle notes' : 'your tasting on ' + nice(c.full)}. Change what’s different this time. <button class="t-link" data-a="empty">Start blank</button></div>` : '') +
+    (c.say ? `<div class="t-note" role="status">${esc(c.say)}</div>` : '') +
     (near.length ? `<div class="t-note">Is it one of these?<div class="t-wrap">${near.map(n => `<button class="t-chip" data-a="is" data-v="${esc(n)}">${esc(n)}</button>`).join('')}<button class="t-chip" data-a="isnt">No</button></div></div>` : '') +
     (c.askKind ? `<div class="t-note">What kind of spirit is it?<div class="t-wrap">${KINDS.map(k => `<button class="t-chip" data-a="kind" data-v="${k}">${k}</button>`).join('')}</div></div>` : '');
 }
@@ -241,12 +254,12 @@ const V = {
       ${b.own ? '' : `<button class="btn" data-a="own" data-v="${esc(b.n)}">Add to my shelf</button><button class="btn" data-a="details" data-v="${esc(b.n)}">Check the details</button>`}<button class="btn" data-a="home" data-v="log">Done</button></div>`, ''];
   },
   bottle() {
-    const b = bot(S.b), pl = places(b), ts = T.filter(t => t.b === b.n), mine = D.lists.filter(l => !l.auto);
+    const b = bot(S.b), pl = places(b), ts = T.filter(t => t.b === b.n && !(t.old && t.x.every(x => !x.f.length && !x.r))), tags = bottleTags(b.n), mine = D.lists.filter(l => !l.auto);
     return [back(''), about(b, 1) + (HOST ? `<div class="t-stack" style="margin:16px 0"><div class="t-row"><button class="btn btn-primary t-grow" data-a="start" data-v="${esc(b.n)}">${ts.length ? 'Taste again' : 'Taste'}</button><button class="btn t-grow" data-a="rank" data-v="${esc(b.n)}">${pl.length ? 'Rank again' : 'Rank it'}</button></div>
       ${b.own ? `<a class="btn" href="/inventory?open=${encodeURIComponent(b.n)}">Open on the shelf</a>` : `<div class="t-row"><button class="btn t-grow" data-a="own" data-v="${esc(b.n)}">Add to my shelf</button><button class="btn t-grow" data-a="details" data-v="${esc(b.n)}">Edit details</button></div>`}</div>` : '') +
+      (HOST ? `${tags.length ? `<h2>Tags</h2>${labels(tags)}` : ''}<h2>Tastings</h2>${ts.map(tcard).join('') || '<p class="t-dim">No tastings yet.</p>'}` : '') +
       (pl.length ? `<h2>Where it ranks</h2>${pchips(pl)}` : '') +
-      (HOST && pl.length ? `${mine.length ? `<h2>Your lists</h2><div class="t-wrap">${mine.map(l => `<button class="t-chip" data-a="member" data-v="${esc(l.id)}" aria-pressed="${l.members.includes(b.n)}">${esc(l.name)}</button>`).join('')}</div>` : ''}<button class="t-link" style="margin-top:8px" data-a="unrank">${S.sure === 'unrank' ? 'Tap again to take it out of the rankings' : 'Take out of the rankings'}</button>` : '') +
-      (HOST ? `<h2>Tastings</h2>${ts.map(tcard).join('') || '<p class="t-dim">No tastings yet.</p>'}` : ''), ''];
+      (HOST && pl.length ? `${!mine.length ? '' : S.lists === b.n ? `<h2>Your lists</h2><p class="t-sm t-dim" style="margin-bottom:10px">Tap a list to put this bottle on it or take it off.</p><div class="t-wrap">${mine.map(l => { const on = l.members.includes(b.n); return `<button class="t-chip" data-a="member" data-v="${esc(l.id)}" aria-pressed="${on}">${on ? '✓' : PLUS} ${esc(l.name)}</button>`; }).join('')}</div>` : `<button class="t-link" style="margin-top:8px;display:block" data-a="lists">Change which of your lists it’s on</button>`}<button class="t-link" style="margin-top:8px" data-a="unrank">${S.sure === 'unrank' ? 'Tap again to take it out of the rankings' : 'Take out of the rankings'}</button>` : ''), ''];
   },
   details() {
     const b = bot(S.b), src = b.src || {};
@@ -255,7 +268,7 @@ const V = {
       `<button class="btn t-full" style="margin-top:18px" data-a="more" ${S.busy ? 'disabled' : ''}>${S.busy ? 'Searching the web…' : 'Search the web for what’s missing'}</button>`,
       `<button class="btn btn-primary t-full" data-a="fix" ${S.busy ? 'disabled' : ''}>Save details</button>`];
   },
-  log: () => [home(), T.length ? '<div style="height:10px"></div>' + T.map(t => `<button class="t-card" data-a="bottle" data-v="${esc(t.b)}"><b class="t-name">${esc(t.b)}</b><span class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</span><span class="t-sm" style="display:block;margin-top:8px">${esc(cap([...new Set([...(t.old ? D.tags[t.b] || [] : []), ...t.x.flatMap(x => x.f)])].slice(0, 7).join(', ')) || (t.c || t.x.map(x => x.r).find(Boolean) || '').replace(/^(.{110}\S*).+$/s, '$1…') || 'No flavors picked')}</span></button>`).join('') : '<p class="t-dim" style="margin-top:20px">Nothing tasted yet. What’ll it be?</p>', ''],
+  log: () => [home(), T.length ? '<div style="height:10px"></div>' + T.map(t => `<button class="t-card" data-a="bottle" data-v="${esc(t.b)}"><b class="t-name">${esc(t.b)}</b><span class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</span>${tagsOf(t).length ? some(tagsOf(t), 8) : '<span class="t-sm t-dim" style="display:block;margin-top:8px">No tags</span>'}</button>`).join('') : '<p class="t-dim" style="margin-top:20px">Nothing tasted yet. What’ll it be?</p>', ''],
   ranks() {
     const cats = Object.keys(R).filter(c => R[c].length).sort((a, b) => R[b].length - R[a].length), r = R[S.cat] || [], f = inList(), on = picked(), l = filtered(), some = f || on.length;
     const off = (g, o, t) => `<button class="t-chip" aria-pressed="true" data-a="unfilt" data-v="${esc(g + '|' + o)}" aria-label="Remove ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`;
@@ -347,7 +360,7 @@ async function lookUp(what) {
   const name = live ? S.cur.b : (T.find(t => t.id === id) || {}).b;
   if (live) { S.cur.look = ''; S.cur.near = []; S.cur.say = ''; }
   if (r && r.match && B.has(r.match.name) && r.match.name !== typed) {
-    if (live && !name) S.cur.b = r.match.name;
+    if (live && !name) { S.cur.b = r.match.name; refill(); }
     else if (live && name === typed) S.cur.near = [r.match.name];
   } else if (r && r.status !== 'match') {
     const label = (r.fields || {}).Name || '', target = name || label;
@@ -373,7 +386,23 @@ async function lookUp(what) {
   if (S.v === 'taste' && (g || /INPUT|TEXTAREA/.test(document.activeElement?.tagName))) { $('#t-top').innerHTML = V.taste()[0]; $('#news').innerHTML = news(); keep(); }
   else draw();
 }
-const begin = b => { S.cur = {id: newId(), b, p: 0, d: today(), x: [0, 1, 2].map(() => ({s: {}, f: []})), v: '', c: '', w: '', near: [], say: '', look: ''}; S.fam = S.sub = S.fq = ''; go('taste'); };
+// Tasting a bottle again starts from the last time: sliders, flavors, verdict and notes.
+// Old notes kept nose, palate and finish as text. Lists of words become flavors, sentences go
+// to the notes, and shelf tags that no list mentions go under palate.
+const blank = c => !c.v && !c.c && c.x.every(x => !x.f.length && !Object.keys(x.s).length);
+function refill() {
+  const c = S.cur, t = T.find(t => t.b === c.b && t.id !== c.id && (!blank(t) || t.x.some(x => x.r) || (t.old && D.tags[t.b])));
+  if (!t || !blank(c)) return;
+  c.x = t.x.map(x => ({s: {...x.s}, f: [...x.f]}));
+  c.v = verd(t.b);
+  c.c = [t.c, ...t.x.map((x, i) => x.r ? `${STG[i]}: ${x.r}` : '')].filter(Boolean).join('\n');
+  if (t.old) {
+    const said = c.x.flatMap(x => x.f);
+    c.x[1].f.push(...(D.tags[t.b] || []).filter(w => !said.some(f => w.includes(f) || f.includes(w.replace(/(ies|s)$/, '')))));
+  }
+  c.full = t.old ? 'old' : t.d;
+}
+const begin = b => { S.cur = {id: newId(), b, p: 0, d: today(), x: [0, 1, 2].map(() => ({s: {}, f: []})), v: '', c: '', w: '', near: [], say: '', look: ''}; S.fam = S.sub = S.fq = ''; refill(); go('taste'); };
 function nameIt(n) {                 // the bottle in hand is called n
   const c = S.cur, had = c.b && B.get(c.b);
   if (!B.has(n)) {
@@ -383,6 +412,7 @@ function nameIt(n) {                 // the bottle in hand is called n
     if (had && b.sd !== undefined && found[had.n]) found[n] = found[had.n];
   }
   c.b = n; c.say = ''; c.near = [];
+  refill();
 }
 
 // ── Ranking ──────────────────────────────────────────────────────────────────
@@ -441,7 +471,8 @@ const A = {
   addf() { const n = S.fq.trim().toLowerCase(); if (!S.cur.x[S.cur.p].f.includes(n)) A.flav(n); S.fq = ''; },
   fam(f) { S.fam = S.fam === f ? '' : f; S.sub = S.fam ? Object.keys(D.tree[f])[0] : ''; },
   sub(s) { S.sub = S.sub === s ? '' : s; },
-  is(n) { S.cur.b = n; S.cur.near = []; S.cur.askKind = false; },
+  is(n) { S.cur.b = n; S.cur.near = []; S.cur.askKind = false; refill(); },
+  empty() { const c = S.cur; c.x = [0, 1, 2].map(() => ({s: {}, f: []})); c.v = c.c = c.full = ''; },
   isnt() { S.cur.near = []; },
   kind(k) { S.cur.askKind = false; if (S.cur.b) bot(S.cur.b).c = k; else S.cur.kind = k; },
   rename() { S.nm = S.cur.b || ''; go('rename'); },
@@ -465,6 +496,7 @@ const A = {
     S.busy = false;
     if (!data) return;               // still a draft; the message says why
     const row = {id: t.id, b: data.bottle, d: t.d, w: t.w.trim(), v: t.v, c: t.c.trim(), x: t.x}, k = T.findIndex(x => x.id === t.id);
+    if (data.tags) D.tags[data.bottle] = data.tags;
     if (data.bottle !== b.n && !B.has(data.bottle)) B.set(data.bottle, {...b, n: data.bottle});
     k < 0 ? T.unshift(row) : T.splice(k, 1, row);
     S.sid = t.id; S.cur = null; S.st = []; S.v = 'saved';
@@ -474,10 +506,10 @@ const A = {
     const t = T.find(x => x.id === S.sid);
     if (await api('/tastings/save', {id: t.id, date: t.d, place: t.w, verdict: v, comment: t.c, stages: t.x, bottle: {Name: t.b}})) t.v = v;
   },
-  edit(id) { const t = T.find(x => x.id === id); S.cur = {...JSON.parse(JSON.stringify(t)), p: 0, near: [], say: '', look: ''}; delete S.cur.old; S.fam = S.sub = S.fq = ''; go('taste'); },
+  edit(id) { const t = T.find(x => x.id === id); S.cur = {...JSON.parse(JSON.stringify(t)), p: 0, near: [], say: '', look: '', full: ''}; delete S.cur.old; S.fam = S.sub = S.fq = ''; go('taste'); },
   async del(id) { if (sure(id) && await api('/tastings/delete', {id})) T.splice(T.findIndex(t => t.id === id), 1); },
-  async own(n) { if (await api('/bottles/tried/shelve', {name: n})) { bot(n).own = true; showToast('Added to your shelf'); } },
-  bottle(n) { S.b = n; go('bottle'); },
+  async own(n) { const data = await api('/bottles/tried/shelve', {name: n}); if (data) { bot(n).own = true; if (data.tags.length) D.tags[n] = data.tags; showToast('Added to your shelf'); } },
+  bottle(n) { S.b = n; S.lists = ''; go('bottle'); },
   details(n) { S.b = n; go('details'); },
   async fix() {
     const was = S.b, b = {...bot(was)}, src = {...b.src};
@@ -518,6 +550,7 @@ const A = {
     S.v = 'ranks'; S.st = [];
   },
   async droplist() { if (sure('list') && await api(`/leagues/${S.list}/delete`, {})) { D.lists = D.lists.filter(l => l.id !== S.list); S.list = ''; } },
+  lists() { S.lists = S.b; },
   async member(id) {
     const l = D.lists.find(x => x.id === id), on = !l.members.includes(S.b);
     if (await api(`/leagues/${id}/member`, {name: S.b, on})) on ? l.members.push(S.b) : l.members.splice(l.members.indexOf(S.b), 1);
