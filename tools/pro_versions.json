@@ -1100,6 +1100,872 @@
    ],
    "instructions": "Pour the carbonated drink gently into a highball glass over 1 long, very cold ice cube. Garnish with a lime wheel and mint sprig.",
    "notes": "Clear and sparkling. The water stands in for melting ice. Honey can leave a slight haze."
+  },
+  {
+   "id": "lust-for-life-punch-pro",
+   "pro_of": "lust-for-life-punch",
+   "name": "Lust for Life Punch (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Flute",
+   "method": "Stirred",
+   "tags": [
+    "punch"
+   ],
+   "garnish": "Lemon twist per glass",
+   "prep": "Orange\n1. Muddle the orange twists in the turbinado syrup. Leave for 30 minutes, then strain through a coffee filter.\nCarbonate\n1. Stir the syrup and everything else except the champagne with ice until very cold, then strain. It comes to about 22 oz (650 mL).\n2. Pour into a plastic soda bottle, never glass, at most three-quarters full. It fits a 1 L bottle. Squeeze out the air and screw on the carbonation cap.\n3. Set the regulator to 45 psi or less. Connect the gas, keep the bottle upright and shake hard for 30 seconds.\n4. Disconnect, rest 1 minute, then open slowly. Do this 3 times in all, and keep it ice cold.",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Turbinado Syrup",
+     "amount": "2",
+     "unit": "oz",
+     "notes": "in place of the sugar cubes"
+    },
+    {
+     "name": "Clarified Pineapple Juice",
+     "amount": "1½",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-pineapple-juice"
+    },
+    {
+     "name": "Clarified Lemon Juice",
+     "amount": "3",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lemon-juice"
+    },
+    {
+     "name": "Water",
+     "amount": "3",
+     "unit": "oz",
+     "notes": "in place of the club soda"
+    },
+    {
+     "name": "Grapefruit-Infused Punt e Mes",
+     "amount": "3",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aquavit",
+     "amount": "6",
+     "unit": "oz",
+     "notes": "Krogstad"
+    },
+    {
+     "name": "Champagne",
+     "amount": "4½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Long Orange Twist",
+     "amount": "3",
+     "unit": "",
+     "notes": ""
+    }
+   ],
+   "instructions": "Pour 3¾ oz of the carbonated punch gently down the side of a chilled flute. Top with ¾ oz champagne. Garnish with a lemon twist.",
+   "notes": "Makes 6. Adapted from Joaquín Simó's punch (Death & Co.). Clear, but dark red-brown from the Punt e Mes. Serve it from the bottle into flutes: a punch bowl with a block of ice knocks the bubbles out."
+  },
+  {
+   "id": "ridge-racer-pro",
+   "pro_of": "ridge-racer",
+   "name": "Ridge Racer (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "herbal",
+    "funky"
+   ],
+   "garnish": "Dehydrated lime wheel",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lime Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lime-juice"
+    },
+    {
+     "name": "Allspice Dram",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": "St. Elizabeth"
+    },
+    {
+     "name": "White Crème de Cacao",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Yellow Chartreuse",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Rivers Antoine Royale Grenadian Rum",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aged Guyanese Rum",
+     "amount": "1",
+     "unit": "oz",
+     "notes": ""
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Float a dehydrated lime wheel on top.",
+   "notes": "Same amounts as the regular, but clear and silkier. It comes to about 4¼ oz."
+  },
+  {
+   "id": "daiquiri-pro",
+   "pro_of": "daiquiri",
+   "name": "Daiquiri (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "classic",
+    "tiki",
+    "sour"
+   ],
+   "garnish": "Lime wheel",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Simple Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lime Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lime-juice"
+    },
+    {
+     "name": "Blanc Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Rum",
+     "amount": "1¾",
+     "unit": "oz",
+     "notes": "Unaged or lightly aged"
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with a lime wheel.",
+   "notes": "Blanc vermouth lengthens it and rounds the lime, as in Renée's Gimlet. Use an unaged rum for a colorless drink.",
+   "premium": true
+  },
+  {
+   "id": "tour-le-carbet-pro",
+   "pro_of": "tour-le-carbet",
+   "name": "Tour le Carbet (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "tiki"
+   ],
+   "garnish": "Lime wheel",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Falernum",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lime Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lime-juice"
+    },
+    {
+     "name": "Blanc Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Suze",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Rhum Agricole",
+     "amount": "1½",
+     "unit": "oz",
+     "notes": ""
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with a lime wheel.",
+   "notes": "Blanc vermouth and Suze pair as they do in a White Negroni. It takes the place of some falernum. If the falernum is hazy, strain it through a coffee filter first."
+  },
+  {
+   "id": "touch-of-grey-pro",
+   "pro_of": "touch-of-grey",
+   "name": "Touch of Grey (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "bitter"
+   ],
+   "garnish": "Mint sprig",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Angostura Bitters",
+     "amount": "1",
+     "unit": "dash",
+     "notes": ""
+    },
+    {
+     "name": "Turbinado Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lemon Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lemon-juice"
+    },
+    {
+     "name": "Sweet Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Fernet",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aged Jamaican Rum",
+     "amount": "1¼",
+     "unit": "oz",
+     "notes": ""
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with a mint sprig.",
+   "notes": "Sweet vermouth softens the Fernet, as in a Hanky Panky. Clear, but dark."
+  },
+  {
+   "id": "almost-famous-pro",
+   "pro_of": "almost-famous",
+   "name": "Almost Famous (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "modern classic",
+    "tiki",
+    "sour"
+   ],
+   "garnish": "",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lime Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lime-juice"
+    },
+    {
+     "name": "Aperol",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Yellow Chartreuse",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Unaged Jamaican Overproof Rum",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube.",
+   "notes": "Equal parts, a little smaller so it fits a standard coupe. No vermouth: Aperol and Chartreuse already lengthen it. Adapted from Laura Bishop's recipe.",
+   "premium": true
+  },
+  {
+   "id": "naked-and-famous-pro",
+   "pro_of": "naked-and-famous",
+   "name": "Naked and Famous (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "modern classic",
+    "equal parts",
+    "agave"
+   ],
+   "garnish": "",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lemon Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lemon-juice"
+    },
+    {
+     "name": "Aperol",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Mezcal",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Yellow Chartreuse",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube.",
+   "notes": "Same amounts as the regular, but clear and silkier. No vermouth: Aperol and Chartreuse already lengthen it."
+  },
+  {
+   "id": "paper-plane-pro",
+   "pro_of": "paper-plane",
+   "name": "Paper Plane (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "modern classic",
+    "sour",
+    "equal parts"
+   ],
+   "garnish": "Small lemon twist (optional)",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lemon Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lemon-juice"
+    },
+    {
+     "name": "Aperol",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Amaro Nonino",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Bourbon",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with a small lemon twist.",
+   "notes": "Same amounts as the regular, but clear and silkier. No vermouth: Aperol and Nonino already do its job. Adapted from Sam Ross's recipe."
+  },
+  {
+   "id": "panic-arrack-pro",
+   "pro_of": "panic-arrack",
+   "name": "Panic Arrack (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "sour"
+   ],
+   "garnish": "Dehydrated lemon wheel",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lemon Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lemon-juice"
+    },
+    {
+     "name": "Crème de Cassis",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Amaro Dell'Etna",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Batavia Arrack",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Bourbon",
+     "amount": "1½",
+     "unit": "oz",
+     "notes": ""
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with a dehydrated lemon wheel.",
+   "notes": "A little less bourbon than the regular, so it fits a coupe. No vermouth: the amaro and cassis already lengthen it. Clear, but dark red."
+  },
+  {
+   "id": "tommys-margarita-pro",
+   "pro_of": "tommys-margarita",
+   "name": "Tommy's Margarita (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "modern classic",
+    "sour",
+    "classic"
+   ],
+   "garnish": "Lime wheel",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Agave Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lime Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lime-juice"
+    },
+    {
+     "name": "Dry Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Tequila",
+     "amount": "1¾",
+     "unit": "oz",
+     "notes": "Blanco"
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with a lime wheel.",
+   "notes": "Dry vermouth lengthens it without adding sugar, as in the pro Palomas."
+  },
+  {
+   "id": "aviation-pro",
+   "pro_of": "aviation",
+   "name": "Aviation (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "classic",
+    "sour"
+   ],
+   "garnish": "Brandied cherry",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Simple Syrup",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lemon Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lemon-juice"
+    },
+    {
+     "name": "Maraschino Liqueur",
+     "amount": "½",
+     "unit": "oz",
+     "notes": "Luxardo"
+    },
+    {
+     "name": "Dry Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Gin",
+     "amount": "1½",
+     "unit": "oz",
+     "notes": "Plymouth"
+    },
+    {
+     "name": "Crème Yvette",
+     "amount": "½",
+     "unit": "barspoon",
+     "notes": ""
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with the cherry.",
+   "notes": "Dry vermouth backs up the gin and keeps the maraschino from taking over."
+  },
+  {
+   "id": "sidecar-pro",
+   "pro_of": "sidecar",
+   "name": "Sidecar (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "classic",
+    "sour"
+   ],
+   "garnish": "Orange twist",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Cane Syrup",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lemon Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lemon-juice"
+    },
+    {
+     "name": "Blanc Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Cointreau",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Cognac",
+     "amount": "1½",
+     "unit": "oz",
+     "notes": "Pierre Ferrand 1840"
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with the orange twist.",
+   "notes": "Blanc vermouth adds a soft vanilla note that suits the Cognac."
+  },
+  {
+   "id": "bee-s-knees-pro",
+   "pro_of": "bee-s-knees",
+   "name": "Bee's Knees (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "classic",
+    "sour"
+   ],
+   "garnish": "Brandied cherry",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Lavender Bitters",
+     "amount": "3",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Honey Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lemon Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lemon-juice"
+    },
+    {
+     "name": "Dry Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Gin",
+     "amount": "1¾",
+     "unit": "oz",
+     "notes": "Tanqueray"
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with the cherry.",
+   "notes": "Dry vermouth brings herbs to the honey and keeps it from tasting too sweet. Honey can leave a slight haze."
+  },
+  {
+   "id": "honeysuckle-pro",
+   "pro_of": "honeysuckle",
+   "name": "Jack Rose (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "classic"
+   ],
+   "garnish": "Apple fan",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Grenadine",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lemon Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lemon-juice"
+    },
+    {
+     "name": "Dry Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Apple Brandy",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "Laird's Bonded"
+    },
+    {
+     "name": "Calvados",
+     "amount": "1",
+     "unit": "oz",
+     "notes": "Busnel VSOP"
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with the apple fan.",
+   "notes": "Only lemon, in place of lemon and lime. Dry vermouth dries out the grenadine and lets the apple show."
+  },
+  {
+   "id": "corpse-reviver-2-dc-pro",
+   "pro_of": "corpse-reviver-2-dc",
+   "name": "Corpse Reviver #2 (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "classic",
+    "sour"
+   ],
+   "garnish": "",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Absinthe",
+     "amount": "2",
+     "unit": "dashes",
+     "notes": "Vieux Pontarlier"
+    },
+    {
+     "name": "Clarified Lemon Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lemon-juice"
+    },
+    {
+     "name": "Lillet Blanc",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Cointreau",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Gin",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "Beefeater"
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube.",
+   "notes": "Same amounts as the regular, but clear and silkier. No vermouth: the Lillet already plays that part. If the absinthe turns it cloudy, rinse the glass with it instead."
   }
  ],
  "changes": [
