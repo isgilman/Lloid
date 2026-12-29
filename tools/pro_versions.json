@@ -1488,12 +1488,12 @@
      "notes": ""
     },
     {
-     "name": "Clarified Lemon Juice",
+     "name": "Clarified Lime Juice",
      "amount": "¾",
      "unit": "oz",
      "notes": "",
      "type": "specialty",
-     "pantry_id": "clarified-lemon-juice"
+     "pantry_id": "clarified-lime-juice"
     },
     {
      "name": "Aperol",
@@ -1515,7 +1515,8 @@
     }
    ],
    "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube.",
-   "notes": "Same amounts as the regular, but clear and silkier. No vermouth: Aperol and Chartreuse already lengthen it."
+   "notes": "Same amounts as the regular, but clear and silkier. No vermouth: Aperol and Chartreuse already lengthen it.",
+   "rev": 2
   },
   {
    "id": "paper-plane-pro",
@@ -2473,6 +2474,69 @@
     }
    ],
    "instructions": "Flash blend everything except the 151 over crushed ice. Open pour into a large glass, such as a hurricane, snifter, or tiki mug, and then top with more ice. Float the 151. Garnish with a mint sprig, pineapple spear, and fronds."
+  },
+  {
+   "id": "naked-and-famous",
+   "was": [
+    [
+     "5",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "¾",
+     "oz",
+     "Lemon Juice"
+    ],
+    [
+     "¾",
+     "oz",
+     "Aperol"
+    ],
+    [
+     "¾",
+     "oz",
+     "Mezcal"
+    ],
+    [
+     "¾",
+     "oz",
+     "Yellow Chartreuse"
+    ]
+   ],
+   "was_instructions": "Shake with ice. Double strain into a chilled coupe.",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Lime Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aperol",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Mezcal",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Yellow Chartreuse",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    }
+   ]
   }
  ]
 }
