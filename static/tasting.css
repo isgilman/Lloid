@@ -60,6 +60,7 @@
 #t .t-chip { min-height: 44px; padding: 0 15px; border-radius: 22px; background: var(--surface-raised); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
 #t .t-chip[aria-pressed=true] { background: var(--text); color: var(--bg); font-weight: 650; }
 #t .t-chip:disabled { opacity: .4; }
+.t-tags span { font-size: 14px; padding: 4px 11px; border-radius: 14px; background: var(--surface-raised); }
 .t-ct { font-size: 13px; opacity: .7; }
 .t-chip b { color: var(--accent-light); }
 .t-scroll { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 3px 18px; }

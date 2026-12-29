@@ -83,6 +83,22 @@ RULES = {
 }
 
 
+# ── The shelf's flavor tags, in the words the tasting screens use ─────────────
+
+_TAG_WORDS = {
+    'spicy-heat': 'spicy', 'tropical-fruit': 'tropical fruits', 'solvent': 'solvents', 'berry': 'berries',
+    'briny': 'brine', 'grassy': 'grass', 'green-fruit': 'green fruits', 'date': 'dried dates', 'fig': 'dried figs',
+    'peaty': 'peat', 'candied-fruit': 'candied fruits', 'tobacco-leaf': 'tobacco', 'lime-zest': 'lime peel',
+    'esters': 'ester', 'pepper': 'black pepper', 'biscuits': 'biscuit',
+}
+_NOT_TAGS = {'cocktails', 'value', 'values'}       # left behind by an old bug
+
+
+def tag_words(tags):
+    words = (_TAG_WORDS.get(t, t.replace('-', ' ')) for t in tags if t and t not in _NOT_TAGS)
+    return list(dict.fromkeys(words))
+
+
 # ── Set-up ────────────────────────────────────────────────────────────────────
 
 def init(shelf):

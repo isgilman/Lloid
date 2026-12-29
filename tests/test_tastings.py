@@ -107,3 +107,13 @@ def test_first_start_backs_up_the_database(lloid, T):
     assert len(copies) == 1                                      # and not again on later starts
     T.init(lloid.load_inventory())
     assert list(T._db.DB_PATH.parent.glob('lloid-backup-*-before-rankings.db')) == copies
+
+
+def test_shelf_tags_show_on_the_tasting_page(lloid, client, T):
+    name = lloid.load_inventory()[0]['Name']
+    lloid._db.set_bottle_note(name, flavor_tags=['spicy-heat', 'dark-chocolate', 'briny', 'value'])
+    page = client.get('/taste').get_data(as_text=True)
+    data = json.JSONDecoder().raw_decode(page[page.index('const TASTE = ') + 14:])[0]
+    assert data['tags'][name] == ['spicy', 'dark chocolate', 'brine']
+    assert any(t['b'] == name for t in data['tastings'])          # listed even without written notes
+    assert lloid._db.get_all_bottle_notes()[name]['flavor_tags'][0] == 'spicy-heat'    # stored tags untouched

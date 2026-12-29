@@ -66,6 +66,7 @@ function sliders(c, i) {
 }
 const spots = [];
 for (const [f, g] of Object.entries(D.tree)) for (const l of Object.values(g)) for (const n of l) spots.push([n, f]);
+[...new Set([...D.words, ...Object.values(D.tags).flat()])].forEach(w => { if (!spots.some(s => s[0] === w)) spots.push([w, '']); });   // tags Ian made: found by searching
 const famOf = Object.fromEntries(spots);
 const often = STG.map((_, i) => {
   const n = {};
@@ -148,7 +149,8 @@ function tcard(t) {
       (s.length ? `<div class="t-mini">${s.map(([a, n]) => `<span>${esc(a)}</span><div role="img" aria-label="${n} of 5"><i style="width:${n * 20}%;--c:${AX[a] || '#80553a'}"></i></div><b aria-hidden="true">${n}</b>`).join('')}</div>` : '') +
       (x.f.length ? `<p class="t-sm" style="margin-top:6px">${esc(cap(x.f.join(', ')))}</p>` : '') + (x.r ? `<p class="t-sm">${esc(x.r)}</p>` : '');
   }).join('');
-  return `<div class="t-card"><p class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</p>${parts || (t.c ? '' : '<p style="margin-top:6px">No sliders or flavors this time.</p>')}${t.c ? `<p style="margin-top:10px;white-space:pre-line">${esc(t.c)}</p>` : ''}` +
+  const tags = t.old ? D.tags[t.b] || [] : [];
+  return `<div class="t-card"><p class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</p>${parts || (t.c || tags.length ? '' : '<p style="margin-top:6px">No sliders or flavors this time.</p>')}${t.c ? `<p style="margin-top:10px;white-space:pre-line">${esc(t.c)}</p>` : ''}${tags.length ? `<p style="font-weight:650;margin:12px 0 8px">Tags</p><div class="t-wrap t-tags">${tags.map(w => `<span>${esc(cap(w))}</span>`).join('')}</div>` : ''}` +
     (t.old || S.v === 'saved' ? '' : `<div class="t-row" style="margin-top:6px"><button class="t-link" data-a="edit" data-v="${t.id}">Edit</button><button class="t-link" data-a="del" data-v="${t.id}">${S.sure === t.id ? 'Tap again to delete' : 'Delete'}</button></div>`) + '</div>';
 }
 // Where a ranked bottle stands in its spirit and in each named list
@@ -191,8 +193,8 @@ function flavors() {
       return `<div><button class="t-hd" data-a="sub" data-v="${esc(s)}" aria-expanded="${o}"><span class="t-grow">${esc(s)}</span><span class="t-sm t-dim">${c ? c + ' picked' : l.length}</span>${DOWN}</button>${o ? `<div class="t-wrap">${chips(l, on)}</div>` : ''}</div>`;
     }).join('')}</div>`);
   }
-  const usual = often[S.cur.p];
-  return (usual.length ? `<p class="t-sm t-dim" style="margin-bottom:8px">You often pick</p><div class="t-scroll" style="margin-bottom:16px">${chips(usual, on)}</div>` : '') + rows.join('');
+  const usual = often[S.cur.p], tags = D.tags[S.cur.b] || [];
+  return (tags.length ? `<p class="t-sm t-dim" style="margin-bottom:8px">Your tags for this bottle</p><div class="t-scroll" style="margin-bottom:16px">${chips(tags, on)}</div>` : '') + (usual.length ? `<p class="t-sm t-dim" style="margin-bottom:8px">You often pick</p><div class="t-scroll" style="margin-bottom:16px">${chips(usual, on)}</div>` : '') + rows.join('');
 }
 // What the lookup has to say, shown above the sliders
 function news() {
@@ -253,7 +255,7 @@ const V = {
       `<button class="btn t-full" style="margin-top:18px" data-a="more" ${S.busy ? 'disabled' : ''}>${S.busy ? 'Searching the web…' : 'Search the web for what’s missing'}</button>`,
       `<button class="btn btn-primary t-full" data-a="fix" ${S.busy ? 'disabled' : ''}>Save details</button>`];
   },
-  log: () => [home(), T.length ? '<div style="height:10px"></div>' + T.map(t => `<button class="t-card" data-a="bottle" data-v="${esc(t.b)}"><b class="t-name">${esc(t.b)}</b><span class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</span><span class="t-sm" style="display:block;margin-top:8px">${esc(cap([...new Set(t.x.flatMap(x => x.f))].slice(0, 7).join(', ')) || (t.c || t.x.map(x => x.r).find(Boolean) || '').replace(/^(.{110}\S*).+$/s, '$1…') || 'No flavors picked')}</span></button>`).join('') : '<p class="t-dim" style="margin-top:20px">Nothing tasted yet. What’ll it be?</p>', ''],
+  log: () => [home(), T.length ? '<div style="height:10px"></div>' + T.map(t => `<button class="t-card" data-a="bottle" data-v="${esc(t.b)}"><b class="t-name">${esc(t.b)}</b><span class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</span><span class="t-sm" style="display:block;margin-top:8px">${esc(cap([...new Set([...(t.old ? D.tags[t.b] || [] : []), ...t.x.flatMap(x => x.f)])].slice(0, 7).join(', ')) || (t.c || t.x.map(x => x.r).find(Boolean) || '').replace(/^(.{110}\S*).+$/s, '$1…') || 'No flavors picked')}</span></button>`).join('') : '<p class="t-dim" style="margin-top:20px">Nothing tasted yet. What’ll it be?</p>', ''],
   ranks() {
     const cats = Object.keys(R).filter(c => R[c].length).sort((a, b) => R[b].length - R[a].length), r = R[S.cat] || [], f = inList(), on = picked(), l = filtered(), some = f || on.length;
     const off = (g, o, t) => `<button class="t-chip" aria-pressed="true" data-a="unfilt" data-v="${esc(g + '|' + o)}" aria-label="Remove ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`;

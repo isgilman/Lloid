@@ -144,6 +144,7 @@ Pantry staples go through `pantry_staple_matches()`: a staple covers a cut of it
 - Sliders show plain numbers, 1 to 5. Ian asked for no words such as "huge"
 - A bottle is placed by halving the list (7 or 8 match-ups for 150 bottles). There is no score. The old ELO tables (`league_members.elo_score`, `elo_matches`) are kept; `_seed()` read the first order from them once
 - `static/flavor-tree.json` holds the flavor words: family, group, word. Never more than three levels
+- The shelf's `flavor_tags` stay in `bottle_notes`. `tag_words()` translates them to the tasting words, so old tags show on the bottle's old notes and as one-tap picks when it is tasted again. Give a new shelf tag that differs from its tasting word a line in `_TAG_WORDS`
 - Deleting a bottle from the shelf keeps its tastings, notes and rank
 
 ## Mood page (flavor words)

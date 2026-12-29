@@ -1983,17 +1983,20 @@ def _taste_page(view):
                      'v': b.get('ABV', ''), 'p': b.get('Producer', ''), 'own': b['on_shelf'],
                      'src': b.get('sources') or {}} for b in bottles],
         'rank': _tastings.orders(), 'lists': _tastings.lists(bottles),
-        'verdicts': _tastings.verdicts() if is_host() else {}, 'tastings': [], 'axes': {},
+        'verdicts': _tastings.verdicts() if is_host() else {}, 'tastings': [], 'axes': {}, 'tags': {}, 'words': [],
         'tree': json.loads((Path(app.root_path) / 'static' / 'flavor-tree.json').read_text(encoding='utf-8')),
     }
     if is_host():
         # Tasting notes are Ian's own; guests only see the rankings.
         data['axes'] = json.loads(_db.get_setting('tasting_sliders', '{}'))
         names = {b['Name'] for b in bottles}
+        notes = {n: note for n, note in _db.get_all_bottle_notes().items() if n in names}
+        data['tags'] = {n: words for n, note in notes.items() if (words := _tastings.tag_words(note['flavor_tags']))}
+        data['words'] = _tastings.tag_words(
+            t['value'] for tags in json.loads(_db.get_setting('custom_flavor_tags', '{}')).values() for t in tags)
         old = [{'id': 'note:' + n, 'b': n, 'd': note['updated_at'][:10], 'w': '', 'v': '', 'c': '', 'old': True,
                 'x': [_stage_words(note[s]) for s in _tastings.STAGES]}
-               for n, note in _db.get_all_bottle_notes().items()
-               if n in names and any(note[s] for s in _tastings.STAGES)]
+               for n, note in notes.items() if n in data['tags'] or any(note[s] for s in _tastings.STAGES)]
         data['tastings'] = _tastings.everything() + sorted(old, key=lambda t: t['d'], reverse=True)
     return render_template('taste.html', data=data)
 

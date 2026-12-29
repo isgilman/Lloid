@@ -9,7 +9,7 @@
   "Orchard": ["fruity", "apple", "green apple", "baked apple", "pear", "grape", "green fruits"],
   "Berries": ["berries", "red fruits", "dark berries", "raspberry", "strawberry", "currant"],
   "Stone fruit": ["cherry", "sour cherry", "peach", "apricot", "plum"],
-  "Citrus": ["citrus", "lemon peel", "lime", "lime peel", "orange", "orange peel", "grapefruit", "marmalade"]
+  "Citrus": ["citrus", "lemon", "lemon peel", "lime", "lime peel", "orange", "orange peel", "grapefruit", "tangerine", "citrus zest", "marmalade"]
  },
  "Tropical": {
   "Tropical": ["tropical fruits", "mango", "papaya", "passion fruit", "guava", "lychee", "melon"],
@@ -45,7 +45,7 @@
   "Chocolate": ["chocolate", "milk chocolate", "dark chocolate", "cocoa", "mocha"],
   "Coffee": ["coffee", "espresso"],
   "Nuts": ["nutty", "almond", "walnut", "roasted nuts"],
-  "Toast & grain": ["roasted", "toasted", "cereal", "buttered popcorn"]
+  "Toast & grain": ["roasted", "toasted", "cereal", "malty", "buttered popcorn"]
  },
  "Savory": {
   "Briny": ["brine", "olive", "salty", "seaweed"],
