@@ -71,6 +71,12 @@
    "name": "Mint-Infused White Rum",
    "description": "Fast mint infusion in the iSi",
    "recipe": "- 300 mL white rum, at room temperature\n- 20 g mint leaves\n\nPut both in the 500 mL iSi. Charge with 1 N2O (cream) charger, shake, add a second and shake for 60 seconds. Rest for 60 seconds, then vent quickly with the iSi upright. Strain through a coffee filter.\n\nMAKES ~300 mL\nSource: Old Town Alchemy, doubled"
+  },
+  {
+   "id": "clarified-pineapple-juice-adjusted-to-lime",
+   "name": "Clarified Pineapple Juice Adjusted to Lime",
+   "description": "Clear pineapple juice made as sour as lime juice",
+   "recipe": "- 100 mL Clarified Pineapple Juice\n- 3.2 g citric acid\n- 2 g malic acid\n\nClarify the juice first (see Clarified Pineapple Juice). Stir in the acids until dissolved. If it turns hazy, strain it through a coffee filter.\n\nMAKES 3 oz\nSource: acid amounts from Modernist Pantry"
   }
  ],
  "links": {
@@ -152,7 +158,7 @@
    "category": "Classic",
    "source": "Originals",
    "glass": "Coupe or Rocks",
-   "method": "Shaken",
+   "method": "Stirred",
    "premium": true,
    "created_at": "2026-12-28",
    "tags": [
@@ -179,12 +185,12 @@
      "notes": ""
     },
     {
-     "name": "Pineapple Juice Adjusted to Lime",
+     "name": "Clarified Pineapple Juice Adjusted to Lime",
      "amount": "¾",
      "unit": "oz",
      "notes": "",
      "type": "specialty",
-     "pantry_id": "pineapple-juice-adjusted-to-lime"
+     "pantry_id": "clarified-pineapple-juice-adjusted-to-lime"
     },
     {
      "name": "Aged Jamaican Rum",
@@ -193,10 +199,10 @@
      "notes": ""
     }
    ],
-   "instructions": "To serve up, shake with ice for 12 to 15 seconds. Double strain into a chilled coupe. To serve down, shake for 8 to 10 seconds. Double strain into a rocks glass over a large ice cube. Garnish with pineapple fronds.",
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with pineapple fronds.",
    "garnish": "Pineapple fronds",
-   "notes": "The adjusted pineapple takes the place of both the lime and the pineapple. A barspoon of amaro or coffee liqueur is a good riff. With the vermouth it lands between an aged daiquiri and a Negroni. It comes to about 4½ oz, which fits a standard coupe. For a clear one, clarify the pineapple first and stir instead of shaking.",
-   "rev": 4
+   "notes": "Clear, because the pineapple is clarified and nothing is shaken. It takes the place of both the lime and the pineapple. With the vermouth it lands between an aged daiquiri and a Negroni. It comes to about 4¼ oz, which fits a standard coupe. A barspoon of amaro or coffee liqueur is a good riff.",
+   "rev": 5
   },
   {
    "id": "paloma-pro",
