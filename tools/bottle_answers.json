@@ -1,0 +1,231 @@
+{
+ "csv": [
+  {
+   "bottle": "Yellow Chartreuse",
+   "field": "ABV",
+   "old": "40%",
+   "new": "43%",
+   "why": "Read off the label by Ian",
+   "source": ""
+  },
+  {
+   "bottle": "Stellum Rye",
+   "field": "ABV",
+   "old": "57%",
+   "new": "58.12%",
+   "why": "Published strength, 116.24 proof",
+   "source": "https://www.lincolnfinewines.com/spirits/Stellum-Stellum-Rye-11624pf-w9104137bt"
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #3: The Moongazer",
+   "field": "Region",
+   "old": "Demarara",
+   "new": "Demerara",
+   "why": "Spelling",
+   "source": ""
+  },
+  {
+   "bottle": "Very Old St. Nick Ancient Cask Bourbon Whiskey \"Imaculata\"",
+   "field": "ABV",
+   "old": "",
+   "new": "59.05%",
+   "why": "Best estimate: a published batch at 118.1 proof",
+   "source": "https://breakingbourbon.com/review/very-olde-st-nick-immaculata-ancient-cask-bourbon"
+  },
+  {
+   "bottle": "Very Old St. Nick Ancient Cask Rye Whiskey \"Faith + Conviction\"",
+   "field": "ABV",
+   "old": "",
+   "new": "54.6%",
+   "why": "Best estimate: a published batch at 109.2 proof",
+   "source": ""
+  },
+  {
+   "bottle": "Very Old St. Nick Cask Strength Summer Rye Whiskey",
+   "field": "ABV",
+   "old": "",
+   "new": "58.75%",
+   "why": "Best estimate: a published batch at 117.5 proof",
+   "source": ""
+  },
+  {
+   "bottle": "Willet Straight Rye Whiskey",
+   "field": "ABV",
+   "old": "",
+   "new": "55.6%",
+   "why": "Best estimate: the 4 year small batch at 111.2 proof",
+   "source": "https://breakingbourbon.com/review/willett-family-estate-bottled-4-year-rye"
+  },
+  {
+   "bottle": "Willett Rye Barrel No. 97 \"Bourbon Bonanza Benefit 2018\"",
+   "field": "ABV",
+   "old": "",
+   "new": "55%",
+   "why": "Best estimate: the usual strength of the 6 year rye, 110 proof",
+   "source": "https://distiller.com/spirits/willett-family-estate-bottled-6-year-straight-rye"
+  },
+  {
+   "bottle": "Pinhook (Justin's House of Bourbon Single Barrel Pick)",
+   "field": "ABV",
+   "old": "",
+   "new": "57.5%",
+   "why": "Best estimate: other Pinhook single barrels run 112 to 118 proof",
+   "source": "https://seelbachs.com/products/pinhook-5-year-cask-strength-single-barrel-bourbon-118-3-proof-selected-by-seelbachs"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Bourbon",
+   "field": "ABV",
+   "old": "",
+   "new": "66.25%",
+   "why": "Best estimate: barrels run 130 to 135 proof",
+   "source": "https://breakingbourbon.com/review/old-forester-single-barrel-barrel-strength"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Rye",
+   "field": "ABV",
+   "old": "",
+   "new": "65.6%",
+   "why": "Best estimate: another barrel at 131.2 proof",
+   "source": "https://www.wine.com/product/old-forester-single-barrel-rye-whiskey-1312-proof-/1157539"
+  },
+  {
+   "bottle": "Old Forester President's Choice",
+   "field": "ABV",
+   "old": "",
+   "new": "58.75%",
+   "why": "Best estimate: barrels run 110 to 125 proof",
+   "source": "https://www.oldforester.com/products/old-forester-presidents-choice-bourbon/"
+  }
+ ],
+ "details": [],
+ "notes": [
+  {
+   "bottle": "Yellow Chartreuse",
+   "old": "40% ABV",
+   "new": "43% ABV",
+   "why": "Same strength in the notes",
+   "source": ""
+  },
+  {
+   "bottle": "Very Old St. Nick Ancient Cask Bourbon Whiskey \"Imaculata\"",
+   "old": "",
+   "new": "Strength is an estimate: a published batch at 118.1 proof.",
+   "why": "Marks the estimate",
+   "source": "https://breakingbourbon.com/review/very-olde-st-nick-immaculata-ancient-cask-bourbon"
+  },
+  {
+   "bottle": "Very Old St. Nick Ancient Cask Rye Whiskey \"Faith + Conviction\"",
+   "old": "",
+   "new": "Strength is an estimate: a published batch at 109.2 proof.",
+   "why": "Marks the estimate",
+   "source": ""
+  },
+  {
+   "bottle": "Very Old St. Nick Cask Strength Summer Rye Whiskey",
+   "old": "",
+   "new": "Strength is an estimate: a published batch at 117.5 proof.",
+   "why": "Marks the estimate",
+   "source": ""
+  },
+  {
+   "bottle": "Willet Straight Rye Whiskey",
+   "old": "",
+   "new": "Strength is an estimate: the 4 year small batch at 111.2 proof.",
+   "why": "Marks the estimate",
+   "source": "https://breakingbourbon.com/review/willett-family-estate-bottled-4-year-rye"
+  },
+  {
+   "bottle": "Willett Rye Barrel No. 97 \"Bourbon Bonanza Benefit 2018\"",
+   "old": "",
+   "new": "Strength is an estimate: the usual strength of the 6 year rye, 110 proof.",
+   "why": "Marks the estimate",
+   "source": "https://distiller.com/spirits/willett-family-estate-bottled-6-year-straight-rye"
+  },
+  {
+   "bottle": "Pinhook (Justin's House of Bourbon Single Barrel Pick)",
+   "old": "",
+   "new": "Strength is an estimate: other Pinhook single barrels run 112 to 118 proof.",
+   "why": "Marks the estimate",
+   "source": "https://seelbachs.com/products/pinhook-5-year-cask-strength-single-barrel-bourbon-118-3-proof-selected-by-seelbachs"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Bourbon",
+   "old": "",
+   "new": "Strength is an estimate: barrels run 130 to 135 proof.",
+   "why": "Marks the estimate",
+   "source": "https://breakingbourbon.com/review/old-forester-single-barrel-barrel-strength"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Rye",
+   "old": "",
+   "new": "Strength is an estimate: another barrel at 131.2 proof.",
+   "why": "Marks the estimate",
+   "source": "https://www.wine.com/product/old-forester-single-barrel-rye-whiskey-1312-proof-/1157539"
+  },
+  {
+   "bottle": "Old Forester President's Choice",
+   "old": "",
+   "new": "Strength is an estimate: barrels run 110 to 125 proof.",
+   "why": "Marks the estimate",
+   "source": "https://www.oldforester.com/products/old-forester-presidents-choice-bourbon/"
+  }
+ ],
+ "distilleries": {
+  "edit": [],
+  "add": []
+ },
+ "renames": [
+  {
+   "old": "Eastern Kille Genepy L’epicca",
+   "new": "Eastern Kille Genepy L’Epicea"
+  },
+  {
+   "old": "Very Old St. Nick Ancient Cask Bourbon Whiskey \"Imaculata\"",
+   "new": "Very Olde St. Nick Ancient Cask Bourbon Whiskey \"Immaculata\""
+  },
+  {
+   "old": "Very Old St. Nick Ancient Cask Rye Whiskey \"Faith + Conviction\"",
+   "new": "Very Olde St. Nick Ancient Cask Rye Whiskey \"Faith + Conviction\""
+  },
+  {
+   "old": "Very Old St. Nick Cask Strength Summer Rye Whiskey",
+   "new": "Very Olde St. Nick Cask Strength Summer Rye Whiskey"
+  },
+  {
+   "old": "Willet Straight Rye Whiskey",
+   "new": "Willett Straight Rye Whiskey"
+  },
+  {
+   "old": "Coppercraft Distillery Coppercraft Distillery Small Batch RUM",
+   "new": "Coppercraft Distillery Small Batch RUM"
+  },
+  {
+   "old": "Novo Fogo Novo Fogo Silver Cachaça Bar Strength",
+   "new": "Novo Fogo Silver Cachaça Bar Strength"
+  },
+  {
+   "old": "The Nectar The Nectar Of The Daily Drams Uitvlugt 1998",
+   "new": "The Nectar Of The Daily Drams Uitvlugt 1998"
+  },
+  {
+   "old": "Compania Licorera Flor de Caña 4 Años Extra Seco",
+   "new": "Compañía Licorera Flor de Caña 4 Años Extra Seco"
+  },
+  {
+   "old": "Compania Licorera Flor de Caña 7 Años Gran Reserva",
+   "new": "Compañía Licorera Flor de Caña 7 Años Gran Reserva"
+  }
+ ],
+ "merges": [
+  {
+   "keep": "Raising Glasses Folklore Series #13: Union",
+   "gone": "Savanna Raising Glasses Union Folklore Series #13 2017",
+   "note": "Distilled in 2017."
+  },
+  {
+   "keep": "Raising Glasses Folklore Series #15: Ethereal",
+   "gone": "O Reizinho Raising Glasses Folklore Series #15: Ethereal 2021",
+   "note": "Distilled in 2021."
+  }
+ ]
+}

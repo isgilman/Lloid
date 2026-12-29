@@ -71,8 +71,54 @@ def test_edited_values_are_left_alone(data):
     assert b'Edited' in path.read_bytes()
 
 
-def test_the_real_list_is_well_formed():
-    ch = json.loads((ROOT / 'tools' / 'bottle_details.json').read_text(encoding='utf-8'))
+def test_rename_and_merge_keep_everything_and_undo(data):
+    conn = sqlite3.connect(data / 'lloid.db')
+    conn.executescript('''DROP TABLE bottle_notes;
+        CREATE TABLE bottle_notes (bottle_name TEXT PRIMARY KEY, in_stock INT, nose TEXT, palate TEXT, finish TEXT,
+                                   flavor_tags TEXT, spirit_details TEXT);
+        INSERT INTO bottle_notes VALUES ('A “B”', 1, 'plum', '', 'long', '["x"]', '{}'),
+                                        ('C', 0, 'fig', 'oak', 'long', '["x","y"]', '{}'), ('D', 1, '', '', '', '[]', '{}');
+        CREATE TABLE league_members (league_id TEXT, bottle_name TEXT, elo_score INT, match_count INT, tier TEXT,
+                                     PRIMARY KEY (league_id, bottle_name));
+        INSERT INTO league_members VALUES ('r', 'A “B”', 1400, 2, ''), ('r', 'C', 1500, 9, 'love'), ('s', 'C', 1300, 1, '');
+        CREATE TABLE elo_matches (id INTEGER PRIMARY KEY, bottle_a TEXT, bottle_b TEXT, winner TEXT);
+        INSERT INTO elo_matches VALUES (1, 'A “B”', 'C', 'C'), (2, 'C', 'D', 'D');
+        CREATE TABLE rankings (bottle_name TEXT PRIMARY KEY, position INT);
+        INSERT INTO rankings VALUES ('A “B”', 1), ('C', 2), ('D', 3);
+        CREATE TABLE tastings (id TEXT PRIMARY KEY, bottle_name TEXT);
+        INSERT INTO tastings VALUES ('1', 'C'), ('2', 'D');''')
+    conn.close()
+    with open(data / 'bar_inventory.csv', 'a', newline='', encoding='utf-8') as f:
+        csv.DictWriter(f, COLS).writerow({'Name': 'D'})
+    tables = ('bottle_notes', 'league_members', 'elo_matches', 'rankings', 'tastings')
+
+    def dump():
+        conn = sqlite3.connect(data / 'lloid.db')
+        out = {t: sorted(conn.execute(f'SELECT * FROM {t}').fetchall()) for t in tables}
+        conn.close()
+        return out, (data / 'bar_inventory.csv').read_bytes()
+
+    before = dump()
+    ch = {'csv': [{'bottle': 'D', 'field': 'ABV', 'old': '', 'new': '43%'}], 'details': [],
+          'notes': [{'bottle': 'D', 'old': '', 'new': 'An estimate.'}], 'distilleries': {'edit': [], 'add': []},
+          'renames': [{'old': 'D', 'new': 'Dé'}], 'merges': [{'keep': 'A “B”', 'gone': 'C', 'note': ''}]}
+    assert fix.run(data, ch, False)[2] == 4 and dump() == before
+    folder = fix.run(data, ch, True)[3]
+    now = dump()[0]
+    notes = {r[0]: r for r in now['bottle_notes']}
+    assert set(notes) == {'A “B”', 'Dé'} and notes['A “B”'][1:6] == (1, 'plum | fig', 'oak', 'long', '["x", "y"]')
+    assert now['league_members'] == [('r', 'A “B”', 1500, 9, 'love'), ('s', 'A “B”', 1300, 1, '')]
+    assert now['elo_matches'] == [(2, 'A “B”', 'Dé', 'Dé')]
+    assert [r[0] for r in now['rankings']] == ['A “B”', 'Dé'] and [r[1] for r in now['tastings']] == ['A “B”', 'Dé']
+    done, left, total, _ = fix.run(data, ch, True)
+    assert total == 0 and all(x[3] for x in left)
+    fix.run(data, fix.reverse(json.loads((folder / 'changes.json').read_text(encoding='utf-8'))), True)
+    assert dump() == before
+
+
+@pytest.mark.parametrize('name', ['bottle_details.json', 'bottle_answers.json'])
+def test_the_real_list_is_well_formed(name):
+    ch = json.loads((ROOT / 'tools' / name).read_text(encoding='utf-8'))
     assert {c['field'] for c in ch['csv']} <= fix.FIELDS
     for kind, key in (('csv', 'field'), ('details', 'key')):
         seen = [(c['bottle'], c[key]) for c in ch[kind]]
