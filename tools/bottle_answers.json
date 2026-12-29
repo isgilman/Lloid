@@ -60,9 +60,9 @@
    "bottle": "Willett Rye Barrel No. 97 \"Bourbon Bonanza Benefit 2018\"",
    "field": "ABV",
    "old": "",
-   "new": "55%",
-   "why": "Best estimate: the usual strength of the 6 year rye, 110 proof",
-   "source": "https://distiller.com/spirits/willett-family-estate-bottled-6-year-straight-rye"
+   "new": "58.5%",
+   "why": "Barrel 97 was 117 proof",
+   "source": "https://www.bourbonbonanza.org/barrel-picks/"
   },
   {
    "bottle": "Pinhook (Justin's House of Bourbon Single Barrel Pick)",
@@ -189,13 +189,6 @@
    "new": "Strength is an estimate: the 4 year small batch at 111.2 proof.",
    "why": "Marks the estimate",
    "source": "https://breakingbourbon.com/review/willett-family-estate-bottled-4-year-rye"
-  },
-  {
-   "bottle": "Willett Rye Barrel No. 97 \"Bourbon Bonanza Benefit 2018\"",
-   "old": "",
-   "new": "Strength is an estimate: the usual strength of the 6 year rye, 110 proof.",
-   "why": "Marks the estimate",
-   "source": "https://distiller.com/spirits/willett-family-estate-bottled-6-year-straight-rye"
   },
   {
    "bottle": "Pinhook (Justin's House of Bourbon Single Barrel Pick)",
