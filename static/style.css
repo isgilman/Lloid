@@ -108,8 +108,9 @@ h1, h2, h3 {
 }
 .nav-link:hover { color: var(--text); background: rgba(255,255,255,.04); }
 
-.nav-taste, .nav-taste:hover { background: var(--accent); color: var(--bg); font-weight: 650; }
-.nav-link.active:not(.nav-taste) { color: var(--text); background: rgba(255,255,255,.06); }
+.nav-main, .nav-main:hover { background: var(--accent); color: var(--bg); font-weight: 650; }
+.nav-taste, .nav-taste:hover { background: var(--accent-bg2); color: var(--accent-light); font-weight: 650; }
+.nav-link.active:not(.nav-main, .nav-taste) { color: var(--text); background: rgba(255,255,255,.06); }
 
 .nav-ai { display: flex; align-items: center; gap: 6px; }
 .ai-tag {
@@ -3207,9 +3208,11 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent-light) !i
     stroke-linejoin: round;
   }
   .tab.active { color: var(--accent-light); }
-  /* Taste is the one thing to start from anywhere, so it stands out from the bar */
+  /* Cocktails comes first, then Taste; the rest are plain */
   .tab-taste { color: var(--text); font-weight: 650; }
-  .tab-taste svg {
+  .tab-taste svg { box-sizing: border-box; width: 46px; height: 30px; padding: 3px 11px; border-radius: 15px; background: var(--accent-bg2); color: var(--accent-light); }
+  .tab-main { color: var(--text); font-weight: 650; }
+  .tab-main svg {
     box-sizing: border-box;
     width: 54px;
     height: 54px;

@@ -151,7 +151,7 @@ Pantry staples go through `pantry_staple_matches()`: a staple covers a cut of it
 - `tried_bottles`: tasted or ranked but not on the shelf. Never put these in `bar_inventory.csv`: every row there counts toward Can Make. `all_bottles()` returns both kinds
 - `rankings`: ONE order per spirit category. Named lists (`leagues`, `is_default=0`) are views of it, so a match-up counts in every list. Lists in `tastings.RULES` fill themselves
 - A ranking can be filtered by country, style, aging, age, ABV, region, producer or own list. `FILT` in `tasting.js` reads the options from the bottle's details, so a corrected detail corrects the filter
-- Ian wants tasting to be the obvious thing to start from anywhere, without adding a bottle first: keep the raised Taste button in the phone's bar, keep that bar on bottle pages, and keep the "without adding" links on the Shelf
+- Cocktails is the most prominent button in the menus (raised, in the middle of the phone's bar); Taste is the clear second. Ian asked for both. Tasting must be easy to start from anywhere without adding a bottle first: keep that bar on bottle pages, and keep the "without adding" links on the Shelf
 - Sliders show plain numbers, 1 to 5. Ian asked for no words such as "huge"
 - A bottle is placed by halving the list (7 or 8 match-ups for 150 bottles). There is no score. The old ELO tables (`league_members.elo_score`, `elo_matches`) are kept; `_seed()` read the first order from them once
 - `static/flavor-tree.json` holds the flavor words: family, group, word. Never more than three levels

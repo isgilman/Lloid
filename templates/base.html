@@ -21,7 +21,7 @@
       <a href="{{ url_for('index') }}" class="nav-logo">Lloid</a>
       <div class="nav-links">
         <a href="{{ url_for('cocktails') }}"
-           class="nav-link {% if request.endpoint in ['cocktails', 'cocktail_detail', 'cocktail_new', 'cocktail_edit'] %}active{% endif %}">
+           class="nav-link nav-main {% if request.endpoint in ['cocktails', 'cocktail_detail', 'cocktail_new', 'cocktail_edit'] %}active{% endif %}">
           Cocktails
         </a>
         <a href="{{ url_for('find') }}"
@@ -100,17 +100,21 @@
   {% set ns = namespace(more_active=false) %}
   {% for _, _, eps in more_pages %}{% if ep in eps %}{% set ns.more_active = true %}{% endif %}{% endfor %}
   <nav class="tabbar" aria-label="Main">
-    <a href="{{ url_for('cocktails') }}" class="tab {% if ep in ['cocktails', 'cocktail_detail', 'cocktail_new', 'cocktail_edit', 'cocktails_deleted'] %}active{% endif %}">
-      <svg viewBox="0 0 24 24"><path d="M4 5h16l-8 8.5zM12 13.5V20M8 20h8"/></svg>Cocktails</a>
     <a href="{{ url_for('find') }}" class="tab {% if ep in ['find', 'ask'] %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M12 3.5c3.5 4.2 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 2.5-6.3 6-10.5z"/></svg>Mood</a>
     {% if is_host %}
     <a href="{{ url_for('taste_page') }}" class="tab tab-taste {% if ep in ['taste_page', 'leagues_index'] %}active{% endif %}">
-      <svg viewBox="0 0 24 24"><path d="M7 3h10l-1 9a4 4 0 0 1-8 0zM12 16v5M8 21h8M7.5 8h9"/></svg>Taste</a>
-    {% endif %}
+      {# a Glencairn glass #}<svg viewBox="0 0 24 24"><path d="M9 2.5h6c.2 3.2 2.9 4.8 2.9 8.4 0 3.200-2.200 5.100-4.200 5.700v1.900l2.300 3H8l2.300-3v-1.900c-2-.6-4.200-2.500-4.200-5.700 0-3.600 2.700-5.200 2.900-8.400zM6.200 10.500h11.600"/></svg>Taste</a>
+    {% else %}
     <a href="{{ url_for('inventory') }}" class="tab {% if ep in ['inventory', 'bottle_page', 'bottle_edit'] %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M10 3h4v5l2 3v10H8V11l2-3zM8 14h8"/></svg>Shelf</a>
-    {% if not is_host %}
+    {% endif %}
+    <a href="{{ url_for('cocktails') }}" class="tab tab-main {% if ep in ['cocktails', 'cocktail_detail', 'cocktail_new', 'cocktail_edit', 'cocktails_deleted'] %}active{% endif %}">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16l-8 8.5zM12 13.5V20M8 20h8"/></svg>Cocktails</a>
+    {% if is_host %}
+    <a href="{{ url_for('inventory') }}" class="tab {% if ep in ['inventory', 'bottle_page', 'bottle_edit'] %}active{% endif %}">
+      <svg viewBox="0 0 24 24"><path d="M10 3h4v5l2 3v10H8V11l2-3zM8 14h8"/></svg>Shelf</a>
+    {% else %}
     <a href="{{ url_for('leagues_index') }}" class="tab {% if ep == 'leagues_index' %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M4 20v-7h5v7M9 20V6h6v14M15 20V10h5v10M3 20h18"/></svg>Rankings</a>
     {% endif %}
