@@ -2537,6 +2537,421 @@
      "notes": ""
     }
    ]
+  },
+  {
+   "id": "peter-piper",
+   "was": [
+    [
+     "5",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "10",
+     "dashes",
+     "White Balsamic Vinegar"
+    ],
+    [
+     "½",
+     "oz",
+     "Tellicherry Black Pepper Syrup"
+    ],
+    [
+     "½",
+     "oz",
+     "Passion Fruit Syrup"
+    ],
+    [
+     "¾",
+     "oz",
+     "Pineapple Juice"
+    ],
+    [
+     "1½",
+     "oz",
+     "Club Soda"
+    ],
+    [
+     "2",
+     "",
+     "Lime Wedges Plus Lime Juice As Needed"
+    ]
+   ],
+   "was_instructions": "Squeeze the lime wedges into a jigger and then fill the jigger with lime juice until you reach ½ ounce. In a shaker, combine the lime juice, lime rinds, and remaining ingredients except the garnish. Whip (a short shake) with three ice cubes. Strain into a highball glass over crushed ice. Top with more crushed ice. Garnish with the pineapple fronds.",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "amount": "10",
+     "unit": "dashes",
+     "name": "White Balsamic Vinegar",
+     "notes": ""
+    },
+    {
+     "amount": "½",
+     "unit": "oz",
+     "name": "Tellicherry Black Pepper Syrup",
+     "notes": ""
+    },
+    {
+     "amount": "½",
+     "unit": "oz",
+     "name": "Passion Fruit Syrup",
+     "notes": ""
+    },
+    {
+     "amount": "¾",
+     "unit": "oz",
+     "name": "Pineapple Juice",
+     "notes": ""
+    },
+    {
+     "amount": "1½",
+     "unit": "oz",
+     "name": "Club Soda",
+     "notes": "Seagram's"
+    },
+    {
+     "name": "Lime Juice",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "name": "Lime Wedge",
+     "notes": "squeezed, rinds shaken with the drink"
+    }
+   ]
+  },
+  {
+   "id": "sherry-painkiller",
+   "was": [
+    [
+     "5",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "1",
+     "oz",
+     "Coconut Syrup"
+    ],
+    [
+     "½",
+     "oz",
+     "Orange Juice"
+    ],
+    [
+     "1",
+     "oz",
+     "Pineapple Juice"
+    ],
+    [
+     "2",
+     "oz",
+     "Amontillado Sherry"
+    ],
+    [
+     "½",
+     "oz",
+     "Aged Rum"
+    ],
+    [
+     "2",
+     "",
+     "Lime Wedges Plus Lime Juice As Needed"
+    ]
+   ],
+   "was_instructions": "Squeeze the lime wedges into a jigger and then fill the jigger with lime juice to get a heavy ¼ ounce. In a shaker, combine the lime juice, lime rinds, and remaining ingredients except the garnishes. Whip (a short shake) with three ice cubes. Strain into a snifter over crushed ice. Top with more crushed ice. Garnish with the orange wheel and pineapple fronds.",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "amount": "1",
+     "unit": "oz",
+     "name": "Coconut Syrup",
+     "notes": ""
+    },
+    {
+     "amount": "½",
+     "unit": "oz",
+     "name": "Orange Juice",
+     "notes": ""
+    },
+    {
+     "amount": "1",
+     "unit": "oz",
+     "name": "Pineapple Juice",
+     "notes": ""
+    },
+    {
+     "amount": "2",
+     "unit": "oz",
+     "name": "Amontillado Sherry",
+     "notes": "Lustau Los Arcos"
+    },
+    {
+     "amount": "½",
+     "unit": "oz",
+     "name": "Aged Rum",
+     "notes": "Ron Zacapa 23"
+    },
+    {
+     "name": "Lime Juice",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": "heavy"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "name": "Lime Wedge",
+     "notes": "squeezed, rinds shaken with the drink"
+    }
+   ]
+  },
+  {
+   "id": "cameo",
+   "was": [
+    [
+     "½",
+     "oz",
+     "Sweet Vermouth"
+    ],
+    [
+     "¾",
+     "oz",
+     "Quinquina"
+    ],
+    [
+     "¼",
+     "oz",
+     "Cachaça"
+    ],
+    [
+     "¼",
+     "oz",
+     "Yellow Chartreuse"
+    ],
+    [
+     "½",
+     "oz",
+     "Pear Brandy"
+    ],
+    [
+     "1",
+     "oz",
+     "Apple Brandy"
+    ]
+   ],
+   "was_instructions": "Stir with ice until chilled. Strain into a rocks glass. Skewer the apple slices into a fan shape and place on the rim of the glass.",
+   "ingredients": [
+    {
+     "amount": "½",
+     "unit": "oz",
+     "name": "Sweet Vermouth",
+     "notes": "Cocchi di Torino"
+    },
+    {
+     "amount": "¾",
+     "unit": "oz",
+     "name": "Quinquina",
+     "notes": "Cocchi Americano"
+    },
+    {
+     "amount": "¼",
+     "unit": "oz",
+     "name": "Cachaça",
+     "notes": "Avuá Amburana"
+    },
+    {
+     "amount": "¼",
+     "unit": "oz",
+     "name": "Yellow Chartreuse",
+     "notes": ""
+    },
+    {
+     "amount": "½",
+     "unit": "oz",
+     "name": "Pear Brandy",
+     "notes": "Clear Creek"
+    },
+    {
+     "amount": "1",
+     "unit": "oz",
+     "name": "Apple Brandy",
+     "notes": "Laird's 7½-Year"
+    }
+   ]
+  },
+  {
+   "id": "kew-gardens-cooler",
+   "was": [
+    [
+     "5",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "½",
+     "oz",
+     "Scarlet Glow Syrup"
+    ],
+    [
+     "¾",
+     "oz",
+     "Grapefruit Juice"
+    ],
+    [
+     "½",
+     "oz",
+     "Aperol"
+    ],
+    [
+     "2",
+     "oz",
+     "Gin"
+    ],
+    [
+     "2",
+     "",
+     "Cucumber Wheel"
+    ]
+   ],
+   "was_instructions": "In a shaker, muddle the cucumber wheels. Add the rest and short shake with three ice cubes. Strain into a highball glass over crushed ice. Garnish with the cucumber ribbon skewered on a cocktail pick and serve with a straw.",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Scarlet Glow Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Grapefruit Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aperol",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Gin",
+     "amount": "2",
+     "unit": "oz",
+     "notes": "Beefeater 24"
+    },
+    {
+     "name": "Cucumber Wheel",
+     "amount": "2",
+     "unit": "",
+     "notes": "thin, muddled"
+    }
+   ]
+  },
+  {
+   "id": "pillow-talk",
+   "was": [
+    [
+     "5",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "¾",
+     "oz",
+     "Grapefruit Juice"
+    ],
+    [
+     "¼",
+     "oz",
+     "Sloe Gin"
+    ],
+    [
+     "¼",
+     "oz",
+     "Crème Yvette"
+    ],
+    [
+     "1½",
+     "oz",
+     "Gin"
+    ],
+    [
+     "½",
+     "barspoon",
+     "Vanilla Syrup"
+    ],
+    [
+     "",
+     "",
+     "Sparkling Rosé"
+    ]
+   ],
+   "was_instructions": "Shake everything except the sparkling rosé with ice. Strain into a flute. Top with sparkling rosé.",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Grapefruit Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Sloe Gin",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": "Plymouth"
+    },
+    {
+     "name": "Crème Yvette",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Gin",
+     "amount": "1½",
+     "unit": "oz",
+     "notes": "Beefeater 24"
+    },
+    {
+     "name": "Vanilla Syrup",
+     "amount": "½",
+     "unit": "barspoon",
+     "notes": ""
+    },
+    {
+     "name": "Sparkling Rosé",
+     "amount": "",
+     "unit": "",
+     "notes": ""
+    }
+   ]
   }
  ]
 }
