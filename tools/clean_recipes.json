@@ -4086,6 +4086,7 @@
    "id": "east-india-trading-co",
    "was": "d70480a12f56bc5d",
    "set": {
+    "name": "East India Trading Co.",
     "ingredients": [
      {
       "name": "Mole Bitters",
@@ -4391,6 +4392,7 @@
    "id": "rock-paper-scissors",
    "was": "d13e05d3069cec1d",
    "set": {
+    "name": "Rock, Paper, Scissors",
     "ingredients": [
      {
       "name": "Mole Bitters",
@@ -10458,6 +10460,13 @@
    }
   },
   {
+   "id": "miss-behavin",
+   "was": "09369079a4a139f9",
+   "set": {
+    "name": "Miss Behavin'"
+   }
+  },
+  {
    "id": "morfeo",
    "was": "961eed86230350a9",
    "set": {
@@ -13923,6 +13932,13 @@
    }
   },
   {
+   "id": "one-one-one",
+   "was": "91f8ffb08fc902c5",
+   "set": {
+    "name": "One, One, One"
+   }
+  },
+  {
    "id": "alembic",
    "was": "cec4e480609cc99a",
    "set": {
@@ -14207,6 +14223,7 @@
    "id": "saz-who",
    "was": "416bba379f15bfa7",
    "set": {
+    "name": "Saz Who?",
     "ingredients": [
      {
       "name": "Angostura Bitters",
@@ -18015,9 +18032,17 @@
    }
   },
   {
+   "id": "coq-tail-1",
+   "was": "ab82e5048e896e30",
+   "set": {
+    "name": "Coq-Tail #1"
+   }
+  },
+  {
    "id": "coq-tail-2",
    "was": "07332f1427179f39",
    "set": {
+    "name": "Coq-Tail #2",
     "ingredients": [
      {
       "name": "Saline Solution",
@@ -18080,6 +18105,7 @@
    "id": "coq-tail-3",
    "was": "7d6e99652152fb97",
    "set": {
+    "name": "Coq-Tail #3",
     "ingredients": [
      {
       "name": "Saline Solution",
