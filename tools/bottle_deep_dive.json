@@ -1,0 +1,6919 @@
+{
+ "csv": [
+  {
+   "bottle": "Appleton Estate Reserve Blend",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Rum X 648"
+  },
+  {
+   "bottle": "Appleton Estate Signature Blend",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Rum X 465"
+  },
+  {
+   "bottle": "Clairin Vaval Cavaillon 2018",
+   "field": "Producer",
+   "old": "The Spirit of Haiti / La Maison & Velier",
+   "new": "La Maison & Velier",
+   "source": "label; PM Spirits; Rum X 795"
+  },
+  {
+   "bottle": "Bacardi Carta Blanca",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "Barrell Rum Private Release (Barrell Craft Spirits)",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Rum X 16000"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #1 (Cañamazo) 2022",
+   "field": "Age",
+   "old": "NAS",
+   "new": "27 months",
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #2 (Venado Temazate) 2022",
+   "field": "Age",
+   "old": "NAS",
+   "new": "24 months",
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Cañada Alambique Serrano Zona Verde",
+   "field": "Age",
+   "old": "",
+   "new": "21 months",
+   "source": "Rum X 21610; alambiqueserrano.com"
+  },
+  {
+   "bottle": "Charanda de Uruapan Sol Tarasco Añejo Charanda (infused with mushrooms)",
+   "field": "Age",
+   "old": "NAS",
+   "new": "3",
+   "source": "Rum X 16057"
+  },
+  {
+   "bottle": "Clairin Pignon",
+   "field": "Producer",
+   "old": "Distillerie Malas Auguste",
+   "new": "Distillerie Meles Augustin",
+   "source": "Rum X 26443; Skurnik"
+  },
+  {
+   "bottle": "Clément Rhum Agricole",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Rum X 6786"
+  },
+  {
+   "bottle": "Coppercraft Distillery Small Batch RUM",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Coppercraft"
+  },
+  {
+   "bottle": "Demerara Distillers Ltd El Dorado Cask Strength Single Still Port Mourant PM 2009",
+   "field": "Age",
+   "old": "NAS",
+   "new": "12",
+   "source": "The Lone Caner; Rum X 13737"
+  },
+  {
+   "bottle": "Eastern Kille Aged Rum",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Epris Rolling Fork Spirits Rolling Fork Single Cask 2011",
+   "field": "Style",
+   "old": "Cachaça",
+   "new": "Aged Rum",
+   "source": "Big Thirst; Rum X 19862"
+  },
+  {
+   "bottle": "Five & 20 Spirits Hamilton 86 Demerara River",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "house format"
+  },
+  {
+   "bottle": "Five & 20 Spirits Hamilton 87 White Stache",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Foursquare & Hampden Probitas",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Skurnik"
+  },
+  {
+   "bottle": "Foursquare R.L. Seale’s Finest Barbados Rum",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Rum X 209"
+  },
+  {
+   "bottle": "Goslings Black Seal Rum",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "The Lone Caner; Rum X 305"
+  },
+  {
+   "bottle": "Havana Club Selección de Maestros",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "Inverroche Cape Potstill",
+   "field": "Age",
+   "old": "",
+   "new": "7",
+   "source": "Rum X 1436"
+  },
+  {
+   "bottle": "Isautier Velier Hors d’âge Agricole 2005",
+   "field": "Style",
+   "old": "Rhum Agricole",
+   "new": "Rhum Agricole Vieux",
+   "source": "Rum X 10631"
+  },
+  {
+   "bottle": "Longueteau Rhum Blanc 62",
+   "field": "Style",
+   "old": "Rhum Agricole",
+   "new": "Rhum Agricole Blanc",
+   "source": "house format"
+  },
+  {
+   "bottle": "Mhoba Habitation Velier",
+   "field": "Style",
+   "old": "Unaged Pot Still",
+   "new": "Unaged Pot Still Rum",
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "Neisson Blanc",
+   "field": "Style",
+   "old": "Rhum Agricole",
+   "new": "Rhum Agricole Blanc",
+   "source": "Rum X 459"
+  },
+  {
+   "bottle": "Neisson Rhum Élévé Sous Bois",
+   "field": "Age",
+   "old": "",
+   "new": "1",
+   "source": "Rum X 1011"
+  },
+  {
+   "bottle": "New Holland Freshwater Rum Amber Rum",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "New Holland"
+  },
+  {
+   "bottle": "Novo Fogo Silver Cachaça Bar Strength",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "O Reizinho That Boutique-Y Rum Company",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Aged Cane Juice Rum",
+   "source": "Rum X 6897; The Lone Caner"
+  },
+  {
+   "bottle": "Pedro Mandinga Casco Viejo",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Rum X 15754"
+  },
+  {
+   "bottle": "Pedro Mandinga Silver Rum",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Rum X 2371; earlier audit"
+  },
+  {
+   "bottle": "Poisson Père Labat Single Plot: Les Mangles",
+   "field": "Style",
+   "old": "Rhum Agricole",
+   "new": "Rhum Agricole Blanc",
+   "source": "Rum X 12900; The Lone Caner; Astor"
+  },
+  {
+   "bottle": "Poisson Père Labat Single Plot: Les Mangles",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "source": "Rum X 12900; The Lone Caner; Astor"
+  },
+  {
+   "bottle": "Port Mourant 1423 World Class Spirits S.B.S Single Origin Rum PM 2021",
+   "field": "Style",
+   "old": "Unaged Rum",
+   "new": "Unaged Pot Still Rum",
+   "source": "Rum X 13227"
+  },
+  {
+   "bottle": "Port Mourant 1423 World Class Spirits S.B.S Single Origin Rum PM 2021",
+   "field": "Producer",
+   "old": "Port Mourant",
+   "new": "1423 World Class Spirits",
+   "source": "Rum X 13227"
+  },
+  {
+   "bottle": "Privateer Rum Distillery The Queen's Share Single Cask",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Privateer; Rum X 7918"
+  },
+  {
+   "bottle": "Renegade Cuvée Dunfermline (Single Farm)",
+   "field": "Style",
+   "old": "Aged Rum",
+   "new": "Rhum Agricole Blanc",
+   "source": "Rum X 10655"
+  },
+  {
+   "bottle": "Renegade Cuvée Dunfermline (Single Farm)",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "source": "Rum X 10655"
+  },
+  {
+   "bottle": "Rhum J.M Terroir Volcanique 2021",
+   "field": "Style",
+   "old": "Rhum Agricole",
+   "new": "Rhum Agricole Vieux",
+   "source": "Rum X 9667"
+  },
+  {
+   "bottle": "Rhum J.M Terroir Volcanique 2021",
+   "field": "Age",
+   "old": "NAS",
+   "new": "3",
+   "source": "Rum X 9667"
+  },
+  {
+   "bottle": "Rhum J.M VSOP",
+   "field": "Style",
+   "old": "Rhum Agricole",
+   "new": "Rhum Agricole Vieux",
+   "source": "Rum X 193"
+  },
+  {
+   "bottle": "Rhum J.M VSOP",
+   "field": "Age",
+   "old": "",
+   "new": "4",
+   "source": "Rum X 193"
+  },
+  {
+   "bottle": "Saint Lucia Distillers Chairman‘s Reserve Original",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Rum X 647; The Lone Caner"
+  },
+  {
+   "bottle": "Santa Teresa 1796 Antiguo de Solera",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "The Lone Caner; Rum X 37"
+  },
+  {
+   "bottle": "Savanna HERR Habitation Velier",
+   "field": "Style",
+   "old": "Unaged Pot Still",
+   "new": "Unaged Pot Still Rum",
+   "source": "Rum X 130"
+  },
+  {
+   "bottle": "Savanna Old Brothers 74.8 - Excellence Rhum 2019",
+   "field": "Style",
+   "old": "Rhum",
+   "new": "Unaged Rum",
+   "source": "Rum X 11387"
+  },
+  {
+   "bottle": "Savanna Old Brothers 74.8 - Excellence Rhum 2019",
+   "field": "Age",
+   "old": "NAS",
+   "new": "Unaged",
+   "source": "Rum X 11387"
+  },
+  {
+   "bottle": "Holmes Cay Single Origin Edition Fiji Rum",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Rum X 13107"
+  },
+  {
+   "bottle": "South Pacific S.B.S. Fiji 2009",
+   "field": "Producer",
+   "old": "1423 S.B.S.",
+   "new": "1423 World Class Spirits",
+   "source": "Rum X 1918"
+  },
+  {
+   "bottle": "South Pacific Transcontinental Rum Line Fiji 2014",
+   "field": "Age",
+   "old": "4",
+   "new": "3",
+   "source": "Rum X 164"
+  },
+  {
+   "bottle": "Tosba artisanal mezcal distillery Dakabend Blanco",
+   "field": "Producer",
+   "old": "Dakabend rum",
+   "new": "Dakabend",
+   "source": "label; Skurnik"
+  },
+  {
+   "bottle": "TSO'OK Oaxacan Mountain Rum",
+   "field": "Producer",
+   "old": "Alambique Serrano",
+   "new": "TSO'OK",
+   "source": "TSO'OK"
+  },
+  {
+   "bottle": "Velier Beenleigh Alex Webb Edition (Magnum) 2015",
+   "field": "Producer",
+   "old": "Beenleigh Distillery",
+   "new": "Beenleigh",
+   "source": "label; Rum X 21822"
+  },
+  {
+   "bottle": "Worthy Park Aficianados Group XXX/Five Saint Catherine Jamaica 2018",
+   "field": "Age",
+   "old": "NAS",
+   "new": "2",
+   "source": "Rum X 23077"
+  },
+  {
+   "bottle": "Worthy Park Doctor Bird Jamaica Rum",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "Hamilton Jamaican Pot Still Black Rum",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "house format"
+  },
+  {
+   "bottle": "Ypioca Reserva Cachaça",
+   "field": "Age",
+   "old": "NAS",
+   "new": "2",
+   "source": "Hotaling & Co."
+  },
+  {
+   "bottle": "Cambridge Jamaica Pure Single Rum 2010 STC❤️E",
+   "field": "Producer",
+   "old": "National Rums of Jamaica LTD",
+   "new": "National Rums of Jamaica",
+   "source": "label; Rum X 13414"
+  },
+  {
+   "bottle": "Hampden Habitation Velier White LROK 2018",
+   "field": "Style",
+   "old": "Unaged Rum",
+   "new": "Unaged Pot Still Rum",
+   "source": "Rum X 1050"
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #15: Ethereal",
+   "field": "Style",
+   "old": "Aged Madeira Rum",
+   "new": "Aged Cane Juice Rum",
+   "source": "label; Raising Glasses"
+  },
+  {
+   "bottle": "Mater Rum “Purple & Yellow” Cane",
+   "field": "Style",
+   "old": "Pot distilled cane juice",
+   "new": "Unaged Cane Juice Rum",
+   "source": "Rhum Attitude; Rum X 22316"
+  },
+  {
+   "bottle": "Alambique Serrano Blend #7: Muertos Vivientes",
+   "field": "Age",
+   "old": "NAS",
+   "new": "22–25 months",
+   "source": "label; alambiqueserrano.com"
+  },
+  {
+   "bottle": "Bardstown Bourbon Collaborative Series: Foursquare",
+   "field": "Age",
+   "old": "Blend of 7 year rye (90%) and 17 year bourbon (10%)",
+   "new": "7–17 years",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Bourbon Origin Series Bottled-In-Bond",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Wheated Bourbon",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: Bourbon Pursuit",
+   "field": "Age",
+   "old": "",
+   "new": "5–17 years",
+   "source": "label"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: West Virginia Great Barrel Co.",
+   "field": "Age",
+   "old": "",
+   "new": "6–12 years",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Discovery #10",
+   "field": "Age",
+   "old": "",
+   "new": "6–13 years",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Discovery #11",
+   "field": "Age",
+   "old": "",
+   "new": "6–13 years",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Discovery #9",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Blended Whiskey",
+   "source": "Bardstown Bourbon Company"
+  },
+  {
+   "bottle": "Bardstown Discovery #9",
+   "field": "Age",
+   "old": "",
+   "new": "8–17 years",
+   "source": "Bardstown Bourbon Company"
+  },
+  {
+   "bottle": "Bernheim Original Barrel Proof",
+   "field": "Age",
+   "old": "",
+   "new": "7–9 years",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bomberger's Declaration Kentucky Straight Bourbon",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Michter's; Breaking Bourbon"
+  },
+  {
+   "bottle": "Buffalo Trace Bourbon",
+   "field": "Age",
+   "old": "6-9",
+   "new": "NAS",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Buzzard's Roost Char #1 Bourbon",
+   "field": "Age",
+   "old": "",
+   "new": "4",
+   "source": "Buzzard's Roost; Breaking Bourbon"
+  },
+  {
+   "bottle": "E. H. Taylor Single Barrel Bottled-In-Bond 12 Year",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Single Barrel Straight Bourbon",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Elijah Craig Barrel Proof Y324",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Ezra Brooks Cask Strength Single Barrel Bourbon",
+   "field": "Age",
+   "old": "4-5",
+   "new": "4–5 years",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Ezra Brooks Cask Strength Single Barrel Bourbon",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Single Barrel Straight Bourbon",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Heaven Hill Select Stock Barrel Proof",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "house format"
+  },
+  {
+   "bottle": "Larceny Barrel Proof Bourbon",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Wheated Bourbon",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Larceny Barrel Proof Bourbon",
+   "field": "Age",
+   "old": "",
+   "new": "6–8 years",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Michter's US 1 Barrel Strength Bourbon",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Michter's"
+  },
+  {
+   "bottle": "Michter's US 1 Kentucky Straight Bourbon",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Michter's; Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 100",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 117 Series: Scotch Cask Finish",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 1870 Original Batch Whiskey",
+   "field": "Age",
+   "old": "4-4.5",
+   "new": "4–4.5 years",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester President's Choice",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel 100 Proof",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel 100 Proof",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Single Barrel Straight Bourbon",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Bourbon",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Bourbon",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Single Barrel Straight Bourbon",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Rye",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Rye",
+   "field": "Style",
+   "old": "Straight Rye Whiskey",
+   "new": "Single Barrel Straight Rye Whiskey",
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Old Man Winter Bourbon",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless \"Saloon\" Single Barrel Bourbon",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless \"Saloon\" Single Barrel Bourbon",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Single Barrel Straight Bourbon",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless \"Vintage Gumball\" Single Barrel Rye",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless \"Vintage Gumball\" Single Barrel Rye",
+   "field": "Style",
+   "old": "Straight Rye Whiskey",
+   "new": "Single Barrel Straight Rye Whiskey",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Double Oak Bourbon",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Double Oak Rye",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Bourbon",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Rye",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Pinhook (Justin's House of Bourbon Single Barrel Pick)",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Pinhook (Justin's House of Bourbon Single Barrel Pick)",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Single Barrel Straight Bourbon",
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Very Olde St. Nick Ancient Cask Bourbon Whiskey \"Immaculata\"",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Very Olde St. Nick Ancient Cask Rye Whiskey \"Faith + Conviction\"",
+   "field": "Age",
+   "old": "",
+   "new": "8",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Very Olde St. Nick Cask Strength Summer Rye Whiskey",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Wild Turkey Rare Breed Barrel Proof Bourbon",
+   "field": "Age",
+   "old": "6,8,12",
+   "new": "6–12 years",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Wilderness Trail Small Batch Bottled-In-Bond (North of Bourbon Store Pick)",
+   "field": "Style",
+   "old": "Straight Bourbon",
+   "new": "Wheated Bourbon",
+   "source": "Wilderness Trail"
+  },
+  {
+   "bottle": "Wilderness Trail Small Batch Bottled-In-Bond (North of Bourbon Store Pick)",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Wilderness Trail"
+  },
+  {
+   "bottle": "Granor Hopper Single Barrel Cask Strength Straight Rye Whiskey",
+   "field": "Style",
+   "old": "Straight Rye Whiskey",
+   "new": "Single Barrel Straight Rye Whiskey",
+   "source": "label"
+  },
+  {
+   "bottle": "Redwood Empire Emerald Giant Cask Strength Rye Whiskey",
+   "field": "Age",
+   "old": "4",
+   "new": "4–7 years",
+   "source": "Bitters & Bottles"
+  },
+  {
+   "bottle": "Peerless Single Barrel Straight Rye “Pineapple Upside-Down Cake”",
+   "field": "Style",
+   "old": "Single Barrel Rye Whiskey",
+   "new": "Single Barrel Straight Rye Whiskey",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Jack Daniel's Single Barrel Barrel Proof Rye",
+   "field": "Style",
+   "old": "Single Barrel Rye",
+   "new": "Single Barrel Straight Rye Whiskey",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Found North Cask Strength Whisky T8KE-04",
+   "field": "Age",
+   "old": "NAS",
+   "new": "10–20 years",
+   "source": "label"
+  },
+  {
+   "bottle": "Amaro dell'Etna",
+   "field": "Producer",
+   "old": "Distilleria dell'Etna",
+   "new": "Agrosan",
+   "source": "Agrosan; Difford's Guide"
+  },
+  {
+   "bottle": "Ancho Reyes Verde Chile Poblano Liqueur",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Distiller"
+  },
+  {
+   "bottle": "Cocchi Americano",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Eastern Kille Genepy L’Epicea",
+   "field": "Age",
+   "old": "",
+   "new": "Unaged",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Galliano L'Autentico",
+   "field": "Producer",
+   "old": "Galliano",
+   "new": "Lucas Bols",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Giffard Crème de Cacao",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Lustau Amontillado Los Arcos",
+   "field": "Age",
+   "old": "NAS",
+   "new": "8",
+   "source": "Skurnik"
+  },
+  {
+   "bottle": "Mathilde Crème de Cassis",
+   "field": "Producer",
+   "old": "Mathilde",
+   "new": "Maison Ferrand",
+   "source": "Maison Ferrand; La Maison du Whisky"
+  },
+  {
+   "bottle": "Quinta de la Rosa White Porto",
+   "field": "Age",
+   "old": "2",
+   "new": "2–3 years",
+   "source": "Grape to Glass"
+  },
+  {
+   "bottle": "Tempus Fugit Crème de Noyaux",
+   "field": "Age",
+   "old": "",
+   "new": "NAS",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Valdespino El Candado PX",
+   "field": "Age",
+   "old": "NAS",
+   "new": "10–12 years",
+   "source": "Grape to Glass"
+  },
+  {
+   "bottle": "Très Pomme de Christian Drouin",
+   "field": "Style",
+   "old": "Calvados Pays d'Auge Small Batch",
+   "new": "Calvados Pays d'Auge",
+   "source": "La Maison du Whisky; Astor"
+  },
+  {
+   "bottle": "Très Pomme de Christian Drouin",
+   "field": "Region",
+   "old": "Pays d'Auge",
+   "new": "Normandy",
+   "source": "La Maison du Whisky; Astor"
+  },
+  {
+   "bottle": "Seoul Night",
+   "field": "Producer",
+   "old": "Seoul Night",
+   "new": "The Han",
+   "source": "Cream Wine Company"
+  },
+  {
+   "bottle": "Pechotierra Ensamble",
+   "field": "Producer",
+   "old": "Pechotierra / Vino del Norte",
+   "new": "Pechotierra",
+   "source": "label; Flask Wines"
+  },
+  {
+   "bottle": "Pechotierra Maguey Cenizo",
+   "field": "Producer",
+   "old": "Vino del Norte / Pechotierra",
+   "new": "Pechotierra",
+   "source": "label; Flask Wines"
+  }
+ ],
+ "details": [
+  {
+   "bottle": "S.B.S Origin: Ecuador Malacatos 2022",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 15546"
+  },
+  {
+   "bottle": "S.B.S Origin: Ecuador Malacatos 2022",
+   "key": "barrel_fill",
+   "old": "second-fill",
+   "new": null,
+   "source": "Rum X 15546"
+  },
+  {
+   "bottle": "Allegheny Distilling Hidden Harbor White Rum",
+   "key": "barrel_climate",
+   "old": "temperate",
+   "new": null,
+   "source": "Maggie's Farm"
+  },
+  {
+   "bottle": "Anacaona Gran Reserva",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 1899"
+  },
+  {
+   "bottle": "Anacaona Gran Reserva",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "column"
+   ],
+   "source": "Rum X 1899"
+  },
+  {
+   "bottle": "Appleton Estate 30 Years",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 763"
+  },
+  {
+   "bottle": "Appleton Estate Rare Casks 12 Years",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "house format"
+  },
+  {
+   "bottle": "Appleton Estate Reserve Blend",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 648"
+  },
+  {
+   "bottle": "Appleton Estate Signature Blend",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 465"
+  },
+  {
+   "bottle": "Asta Morris South Pacific Rasta Morris 2009",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 7076"
+  },
+  {
+   "bottle": "Bacardi Carta Blanca",
+   "key": "barrel_type",
+   "old": null,
+   "new": "American oak",
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "Barrell Rum Private Release (Barrell Craft Spirits)",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot",
+    "column"
+   ],
+   "source": "Rum X 16000"
+  },
+  {
+   "bottle": "Beenleigh Transcontinental Rum Line Australia #35 2015",
+   "key": "still_type",
+   "old": [
+    "column"
+   ],
+   "new": [
+    "pot"
+   ],
+   "source": "Rum X 564"
+  },
+  {
+   "bottle": "Camazotz Oaxacan Rum",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Cañada Alambique Serrano \"Cartier 30\"",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "cane-juice"
+   ],
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Cañada Alambique Serrano \"Cartier 30\"",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "krassel"
+   ],
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Alambique Serrano Blend #6: Otoño",
+   "key": "barrel_type",
+   "old": "Ex- Bourbon American/Limousin",
+   "new": "Ex-bourbon, then American and Limousin oak",
+   "source": "alambiqueserrano.com; Rum X 23875"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #1 (Cañamazo) 2022",
+   "key": "barrel_climate",
+   "old": null,
+   "new": "tropical",
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #1 (Cañamazo) 2022",
+   "key": "barrel_type",
+   "old": null,
+   "new": "New French and Hungarian oak",
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #1 (Cañamazo) 2022",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "cane-juice"
+   ],
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #1 (Cañamazo) 2022",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #2 (Venado Temazate) 2022",
+   "key": "barrel_climate",
+   "old": null,
+   "new": "tropical",
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #2 (Venado Temazate) 2022",
+   "key": "barrel_type",
+   "old": null,
+   "new": "New French oak and acacia",
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #2 (Venado Temazate) 2022",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "cane-juice"
+   ],
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #2 (Venado Temazate) 2022",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Cañada Alambique Serrano Zona Verde",
+   "key": "barrel_climate",
+   "old": null,
+   "new": "tropical",
+   "source": "Rum X 21610; alambiqueserrano.com"
+  },
+  {
+   "bottle": "Cañada Alambique Serrano Zona Verde",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "cane-juice"
+   ],
+   "source": "Rum X 21610; alambiqueserrano.com"
+  },
+  {
+   "bottle": "Cañada Alambique Serrano Zona Verde",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Rum X 21610; alambiqueserrano.com"
+  },
+  {
+   "bottle": "Chalong Bay Overproof 2022",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "cane-juice"
+   ],
+   "source": "Rum X 7601, 7600 (the same distillery)"
+  },
+  {
+   "bottle": "Chalong Bay The Spirit Of Phuket Pure Series 2018",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "column"
+   ],
+   "source": "Rum X 4624"
+  },
+  {
+   "bottle": "Charanda de Uruapan Sol Tarasco Añejo Charanda (infused with mushrooms)",
+   "key": "fermentation_materials",
+   "old": [
+    "piloncillo"
+   ],
+   "new": [
+    "cane-juice"
+   ],
+   "source": "Rum X 16057"
+  },
+  {
+   "bottle": "Charanda de Uruapan Sol Tarasco Añejo Charanda (infused with mushrooms)",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Rum X 16057"
+  },
+  {
+   "bottle": "Clairin Sajous (Aged: 28 months) 2017",
+   "key": "barrel_duration",
+   "old": "28 months",
+   "new": null,
+   "source": "PM Spirits; Rum X"
+  },
+  {
+   "bottle": "Clairin Sajous (Aged: 28 months) 2017",
+   "key": "barrel_type",
+   "old": "Ex-Caroni Rum",
+   "new": "Ex-Caroni rum",
+   "source": "PM Spirits; Rum X"
+  },
+  {
+   "bottle": "Compañía Licorera Flor de Caña 4 Años Extra Seco",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "house format"
+  },
+  {
+   "bottle": "Compañía Licorera Flor de Caña 7 Años Gran Reserva",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "house format"
+  },
+  {
+   "bottle": "Coppercraft Distillery Small Batch RUM",
+   "key": "barrel_climate",
+   "old": null,
+   "new": "temperate",
+   "source": "Coppercraft"
+  },
+  {
+   "bottle": "Coppercraft Distillery Small Batch RUM",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Ex-bourbon",
+   "source": "Coppercraft"
+  },
+  {
+   "bottle": "Coppercraft Distillery Small Batch RUM",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "molasses",
+    "cane-juice"
+   ],
+   "source": "Coppercraft"
+  },
+  {
+   "bottle": "Dead Reckoning Australia Killik",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Rum X 17960; The Lone Caner"
+  },
+  {
+   "bottle": "Demerara Distillers Ltd El Dorado High Ester Blend LBI/DHE 2012",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Ex-bourbon",
+   "source": "Skurnik; The Lone Caner; Rum X 18892"
+  },
+  {
+   "bottle": "Demerara Distillers Ltd El Dorado High Ester Blend LBI/DHE 2012",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "pot",
+    "column"
+   ],
+   "source": "Skurnik; The Lone Caner; Rum X 18892"
+  },
+  {
+   "bottle": "Doorly's 8",
+   "key": "barrel_duration",
+   "old": "8 years",
+   "new": null,
+   "source": "house format"
+  },
+  {
+   "bottle": "Doorly's 8",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "house format"
+  },
+  {
+   "bottle": "Epris Rolling Fork Spirits Rolling Fork Single Cask 2011",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Big Thirst; Rum X 19862"
+  },
+  {
+   "bottle": "Epris Rolling Fork Spirits Rolling Fork Single Cask 2011",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Amburana, then ex-bourbon",
+   "source": "Big Thirst; Rum X 19862"
+  },
+  {
+   "bottle": "Epris Rolling Fork Spirits Rolling Fork Single Cask 2011",
+   "key": "fermentation_materials",
+   "old": [
+    "cane-juice"
+   ],
+   "new": [
+    "cane-juice",
+    "molasses"
+   ],
+   "source": "Big Thirst; Rum X 19862"
+  },
+  {
+   "bottle": "Epris Rolling Fork Spirits Rolling Fork Single Cask 2011",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "column"
+   ],
+   "source": "Big Thirst; Rum X 19862"
+  },
+  {
+   "bottle": "Foursquare & Hampden Probitas",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot",
+    "column"
+   ],
+   "source": "Skurnik"
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XIII 2008",
+   "key": "barrel_duration",
+   "old": "12 years",
+   "new": null,
+   "source": "Rum X 3352; The Lone Caner"
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XIII 2008",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 3352; The Lone Caner"
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XVIII Indelible",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Ex-bourbon and ex-Zinfandel",
+   "source": "The Lone Caner; Rum X 11117"
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XX Isonomy 2005",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Ex-bourbon",
+   "source": "The Lone Caner; Rum X 11722"
+  },
+  {
+   "bottle": "Foursquare R.L. Seale’s Finest Barbados Rum",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 209"
+  },
+  {
+   "bottle": "Foursquare The Real McCoy 5 Years",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "The Lone Caner; PM Spirits"
+  },
+  {
+   "bottle": "Goslings Black Seal Rum",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Charred American oak",
+   "source": "The Lone Caner; Rum X 305"
+  },
+  {
+   "bottle": "Goslings Black Seal Rum",
+   "key": "still_type",
+   "old": [
+    "column"
+   ],
+   "new": [
+    "pot",
+    "column"
+   ],
+   "source": "The Lone Caner; Rum X 305"
+  },
+  {
+   "bottle": "Hamilton 151 Demerara Overproof",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "The Lone Caner; Rum X 11416"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection <>H 2022",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection C<>H 2022",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection DOK 2022",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection HGML 2022",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection HLCF 2022",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection LFCH 2022",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection LROK 2022",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection OWH 2022",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden Pure Single Jamaican Rum Overproof",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "PM Spirits; Rum X 51"
+  },
+  {
+   "bottle": "Havana Club 7 Años Añejo",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "house format"
+  },
+  {
+   "bottle": "Havana Club Añejo 3 Años",
+   "key": "barrel_type",
+   "old": null,
+   "new": "White oak",
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "Havana Club Especial",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 41"
+  },
+  {
+   "bottle": "Havana Club Selección de Maestros",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "Las Cabras Zafra Master Reserve 21",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "house format"
+  },
+  {
+   "bottle": "Clairin Le Rocher 2017",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "PM Spirits; The Lone Caner; Rum X 2180"
+  },
+  {
+   "bottle": "Clairin Le Rocher 2017",
+   "key": "fermentation_materials",
+   "old": [
+    "cane-juice"
+   ],
+   "new": [
+    "cane-syrup"
+   ],
+   "source": "PM Spirits; The Lone Caner; Rum X 2180"
+  },
+  {
+   "bottle": "Longueteau Rhum Blanc 62",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "house format"
+  },
+  {
+   "bottle": "Maggie's Farm 50/50 Dark",
+   "key": "fermentation_materials",
+   "old": [
+    "molasses"
+   ],
+   "new": [
+    "molasses",
+    "turbinado"
+   ],
+   "source": "label; Maggie's Farm"
+  },
+  {
+   "bottle": "Neisson Blanc",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 459"
+  },
+  {
+   "bottle": "Neisson Rhum Élévé Sous Bois",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 1011"
+  },
+  {
+   "bottle": "New Holland Freshwater Rum Amber Rum",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Ex-wine, ex-whiskey and new American oak",
+   "source": "New Holland"
+  },
+  {
+   "bottle": "Papalin Jamaica High Ester Rum",
+   "key": "barrel_duration",
+   "old": "5 years",
+   "new": null,
+   "source": "label; Rum X 21813; PM Spirits"
+  },
+  {
+   "bottle": "Papalin Jamaica High Ester Rum",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "label; Rum X 21813; PM Spirits"
+  },
+  {
+   "bottle": "Pedro Mandinga Casco Viejo",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 15754"
+  },
+  {
+   "bottle": "Pedro Mandinga Casco Viejo",
+   "key": "fermentation_materials",
+   "old": [
+    "molasses",
+    "piloncillo"
+   ],
+   "new": [
+    "molasses"
+   ],
+   "source": "Rum X 15754"
+  },
+  {
+   "bottle": "Pedro Mandinga Casco Viejo",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "column"
+   ],
+   "source": "Rum X 15754"
+  },
+  {
+   "bottle": "Pedro Mandinga Silver Rum",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "pot",
+    "column"
+   ],
+   "source": "Rum X 2371; earlier audit"
+  },
+  {
+   "bottle": "Poisson Père Labat Single Plot: Les Mangles",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 12900; The Lone Caner; Astor"
+  },
+  {
+   "bottle": "Poisson Père Labat Single Plot: Les Mangles",
+   "key": "still_type",
+   "old": [
+    "pot"
+   ],
+   "new": [
+    "column"
+   ],
+   "source": "Rum X 12900; The Lone Caner; Astor"
+  },
+  {
+   "bottle": "Port Mourant 1423 World Class Spirits S.B.S Single Origin Rum PM 2021",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "molasses"
+   ],
+   "source": "Rum X 13227"
+  },
+  {
+   "bottle": "Port Mourant 1423 World Class Spirits S.B.S Single Origin Rum PM 2021",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Rum X 13227"
+  },
+  {
+   "bottle": "Privateer Rum Distillery The Queen's Share Single Cask",
+   "key": "barrel_climate",
+   "old": null,
+   "new": "temperate",
+   "source": "Privateer; Rum X 7918"
+  },
+  {
+   "bottle": "Privateer Rum Distillery The Queen's Share Single Cask",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Charred American oak",
+   "source": "Privateer; Rum X 7918"
+  },
+  {
+   "bottle": "Privateer Rum Distillery The Queen's Share Single Cask",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "molasses"
+   ],
+   "source": "Privateer; Rum X 7918"
+  },
+  {
+   "bottle": "Privateer Rum Distillery The Queen's Share Single Cask",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot",
+    "column"
+   ],
+   "source": "Privateer; Rum X 7918"
+  },
+  {
+   "bottle": "Père Labat 59",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "column"
+   ],
+   "source": "Rum X 156"
+  },
+  {
+   "bottle": "Renaissance Raising Glasses Single Rum (Clouded Leopard) 2019",
+   "key": "barrel_type",
+   "old": "Bordeaux wine cask",
+   "new": "Ex-Bordeaux red wine",
+   "source": "Rum X 24152; The Lone Caner"
+  },
+  {
+   "bottle": "Renaissance Raising Glasses Single Rum (Clouded Leopard) 2019",
+   "key": "fermentation_materials",
+   "old": [
+    "cane-juice"
+   ],
+   "new": [
+    "molasses"
+   ],
+   "source": "Rum X 24152; The Lone Caner"
+  },
+  {
+   "bottle": "Renegade Cuvée Dunfermline (Single Farm)",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 10655"
+  },
+  {
+   "bottle": "Rhum Barbancourt 3 Stars",
+   "key": "barrel_duration",
+   "old": "4 years",
+   "new": null,
+   "source": "house format"
+  },
+  {
+   "bottle": "Rhum Barbancourt 3 Stars",
+   "key": "barrel_type",
+   "old": "French Oak",
+   "new": "French oak",
+   "source": "house format"
+  },
+  {
+   "bottle": "Rhum J.M Blanc",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 1785"
+  },
+  {
+   "bottle": "Rhum J.M VSOP",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 193"
+  },
+  {
+   "bottle": "Rum Fire",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Rum X 5390"
+  },
+  {
+   "bottle": "Saint James Rhum Vieux Agricole",
+   "key": "barrel_duration",
+   "old": "3 years",
+   "new": null,
+   "source": "Rum X 297"
+  },
+  {
+   "bottle": "Saint James Rhum Vieux Agricole",
+   "key": "barrel_type",
+   "old": "French Oak",
+   "new": "French oak",
+   "source": "Rum X 297"
+  },
+  {
+   "bottle": "Saint James Rhum Vieux Agricole",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "column"
+   ],
+   "source": "Rum X 297"
+  },
+  {
+   "bottle": "Saint Lucia Distillers Chairman‘s Reserve Original",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 647; The Lone Caner"
+  },
+  {
+   "bottle": "Savanna HERR Habitation Velier",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 130"
+  },
+  {
+   "bottle": "Savanna Holmes Cay Réunion Island Grand Arôme Rum No. 3",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 16555"
+  },
+  {
+   "bottle": "Savanna Old Brothers 74.8 - Excellence Rhum 2019",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 11387"
+  },
+  {
+   "bottle": "Savanna Old Brothers 74.8 - Excellence Rhum 2019",
+   "key": "fermentation_materials",
+   "old": [
+    "cane-juice"
+   ],
+   "new": [
+    "molasses"
+   ],
+   "source": "Rum X 11387"
+  },
+  {
+   "bottle": "Smith & Cross",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "house format"
+  },
+  {
+   "bottle": "Clairin Sonson 2018",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "PM Spirits; Rum X 9288"
+  },
+  {
+   "bottle": "Clairin Sonson 2018",
+   "key": "fermentation_materials",
+   "old": [
+    "cane-juice"
+   ],
+   "new": [
+    "cane-syrup"
+   ],
+   "source": "PM Spirits; Rum X 9288"
+  },
+  {
+   "bottle": "Holmes Cay Single Origin Edition Fiji Rum",
+   "key": "still_type",
+   "old": [
+    "column"
+   ],
+   "new": [
+    "pot",
+    "column"
+   ],
+   "source": "Rum X 13107"
+  },
+  {
+   "bottle": "South Pacific La Maison Du Whisky Rhum Fiji Flag Series (Collection Antipodes) 2001",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 13440"
+  },
+  {
+   "bottle": "South Pacific S.B.S. Fiji 2009",
+   "key": "barrel_duration",
+   "old": "11 years",
+   "new": null,
+   "source": "Rum X 1918"
+  },
+  {
+   "bottle": "South Pacific S.B.S. Fiji 2009",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "Rum X 1918"
+  },
+  {
+   "bottle": "South Pacific S.B.S. Fiji 2009",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Rum X 1918"
+  },
+  {
+   "bottle": "South Pacific Transcontinental Rum Line Fiji 2014",
+   "key": "still_type",
+   "old": [
+    "column"
+   ],
+   "new": [
+    "pot"
+   ],
+   "source": "Rum X 164"
+  },
+  {
+   "bottle": "The Real McCoy 3",
+   "key": "barrel_duration",
+   "old": "3 years",
+   "new": null,
+   "source": "PM Spirits"
+  },
+  {
+   "bottle": "The Real McCoy 3",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "PM Spirits"
+  },
+  {
+   "bottle": "The Real McCoy 3",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot",
+    "column"
+   ],
+   "source": "PM Spirits"
+  },
+  {
+   "bottle": "Tosba artisanal mezcal distillery Dakabend Blanco",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "cane-juice",
+    "piloncillo"
+   ],
+   "source": "label; Skurnik"
+  },
+  {
+   "bottle": "Travellers Compagnie des Indes Belize 2005",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "molasses"
+   ],
+   "source": "Rum X 204"
+  },
+  {
+   "bottle": "Travellers Compagnie des Indes Belize 2005",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "column"
+   ],
+   "source": "Rum X 204"
+  },
+  {
+   "bottle": "TSO'OK Oaxacan Mountain Rum",
+   "key": "distilleries",
+   "old": [
+    "alambique-serrano"
+   ],
+   "new": null,
+   "source": "TSO'OK"
+  },
+  {
+   "bottle": "TSO'OK Oaxacan Mountain Rum",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "TSO'OK"
+  },
+  {
+   "bottle": "Turquoise Bay Amber Rum",
+   "key": "barrel_type",
+   "old": "Ex-Cognac",
+   "new": "Ex-cognac",
+   "source": "house format"
+  },
+  {
+   "bottle": "Velier Beenleigh Alex Webb Edition (Magnum) 2015",
+   "key": "barrel_duration",
+   "old": "8 years",
+   "new": null,
+   "source": "label; Rum X 21822"
+  },
+  {
+   "bottle": "Velier Beenleigh Alex Webb Edition (Magnum) 2015",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "label; Rum X 21822"
+  },
+  {
+   "bottle": "Velier Beenleigh Alex Webb Edition (Magnum) 2015",
+   "key": "still_type",
+   "old": [
+    "column"
+   ],
+   "new": [
+    "column",
+    "pot"
+   ],
+   "source": "label; Rum X 21822"
+  },
+  {
+   "bottle": "West Indies Maison Ferrand Plantation Barbados 5 Years",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "molasses"
+   ],
+   "source": "Rum X 133"
+  },
+  {
+   "bottle": "West Indies Maison Ferrand Plantation Barbados 5 Years",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot",
+    "column"
+   ],
+   "source": "Rum X 133"
+  },
+  {
+   "bottle": "Worthy Park 109",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "label; The Lone Caner; Rum X 9767"
+  },
+  {
+   "bottle": "Worthy Park Doctor Bird Jamaica Rum",
+   "key": "barrel_type",
+   "old": "ex-bourbon",
+   "new": "Ex-bourbon, then moscatel sherry",
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "Worthy Park Overproof",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Rum X 23302"
+  },
+  {
+   "bottle": "Worthy Park Rum-Bar Silver",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "The Lone Caner; Skurnik"
+  },
+  {
+   "bottle": "Wray & Nephew White Overproof",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot",
+    "column"
+   ],
+   "source": "Rum X 5701"
+  },
+  {
+   "bottle": "Ypioca Reserva Cachaça",
+   "key": "barrel_duration",
+   "old": "2 years",
+   "new": null,
+   "source": "Hotaling & Co."
+  },
+  {
+   "bottle": "Ypioca Reserva Cachaça",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Balsam wood",
+   "source": "Hotaling & Co."
+  },
+  {
+   "bottle": "The Rums of México – Melaza Con Muck",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "molasses",
+    "muck"
+   ],
+   "source": "label; PM Spirits"
+  },
+  {
+   "bottle": "El Amparo Rum Ron Equatorial",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "cane-juice"
+   ],
+   "source": "PM Spirits"
+  },
+  {
+   "bottle": "El Amparo Rum Ron Equatorial",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "PM Spirits"
+  },
+  {
+   "bottle": "Worthy Park Single Barrel Series: Skurnik 9th Floor Selection",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Skurnik; The Lone Caner; Rum X 24913"
+  },
+  {
+   "bottle": "Long Pond STC❤️E (2018)",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Rum X 1067"
+  },
+  {
+   "bottle": "Hampden LROK Jamaica Single Rum",
+   "key": "barrel_climate",
+   "old": "tropical",
+   "new": null,
+   "source": "Flask Wines; Rum X 14554"
+  },
+  {
+   "bottle": "Hampden Habitation Velier White LROK 2018",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "molasses"
+   ],
+   "source": "Rum X 1050"
+  },
+  {
+   "bottle": "Hampden Habitation Velier White LROK 2018",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Rum X 1050"
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #13: Union",
+   "key": "barrel_duration",
+   "old": "2 years Réunion, 4 years UK",
+   "new": null,
+   "source": "label; Rum X 21028"
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #15: Ethereal",
+   "key": "barrel_duration",
+   "old": "3 years",
+   "new": null,
+   "source": "label; Raising Glasses"
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #15: Ethereal",
+   "key": "barrel_type",
+   "old": "French Oak Madeira Casks",
+   "new": "French oak, ex-Madeira",
+   "source": "label; Raising Glasses"
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #3: The Moongazer",
+   "key": "barrel_duration",
+   "old": "9 years",
+   "new": null,
+   "source": "label; Rum X 13993"
+  },
+  {
+   "bottle": "Mater Rum “Purple & Yellow” Cane",
+   "key": "fermentation_materials",
+   "old": null,
+   "new": [
+    "cane-juice"
+   ],
+   "source": "Rhum Attitude; Rum X 22316"
+  },
+  {
+   "bottle": "Mater Rum “Purple & Yellow” Cane",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Rhum Attitude; Rum X 22316"
+  },
+  {
+   "bottle": "The Colors of Rum Itineraries Collection: Trinidad 2010",
+   "key": "barrel_duration",
+   "old": "14 years",
+   "new": null,
+   "source": "label; Rum X 25080"
+  },
+  {
+   "bottle": "The Colors of Rum Itineraries Collection: Trinidad 2010",
+   "key": "barrel_type",
+   "old": "Ex-Bourbon",
+   "new": "Ex-bourbon",
+   "source": "label; Rum X 25080"
+  },
+  {
+   "bottle": "Alambique Serrano Blend #7: Muertos Vivientes",
+   "key": "barrel_type",
+   "old": null,
+   "new": "New French oak and ex-bourbon",
+   "source": "label; alambiqueserrano.com"
+  },
+  {
+   "bottle": "Bardstown Bourbon Collaborative Series: Foursquare",
+   "key": "barrel_type",
+   "old": "ex-Foursquare rum",
+   "new": "Ex-Foursquare rum",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Bourbon Origin Series Bottled-In-Bond",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: West Virginia Great Barrel Co.",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Infrared-toasted cherry oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: West Virginia Great Barrel Co.",
+   "key": "distilleries",
+   "old": [
+    "mgp"
+   ],
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Discovery #10",
+   "key": "blend_components",
+   "old": null,
+   "new": [
+    {
+     "pct": 62,
+     "age": "9 years",
+     "origin": "Kentucky",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 78
+      },
+      {
+       "grain": "rye",
+       "pct": 13
+      },
+      {
+       "grain": "malted barley",
+       "pct": 9
+      }
+     ]
+    },
+    {
+     "pct": 18,
+     "age": "13 years",
+     "origin": "Kentucky",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 75
+      },
+      {
+       "grain": "rye",
+       "pct": 13
+      },
+      {
+       "grain": "malted barley",
+       "pct": 12
+      }
+     ]
+    },
+    {
+     "pct": 10,
+     "age": "10 years",
+     "origin": "Georgia",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 80
+      },
+      {
+       "grain": "rye",
+       "pct": 10
+      },
+      {
+       "grain": "wheat",
+       "pct": 5
+      },
+      {
+       "grain": "malted barley",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "pct": 8,
+     "age": "6 years",
+     "origin": "Kentucky",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 53
+      },
+      {
+       "grain": "rye",
+       "pct": 26
+      },
+      {
+       "grain": "malted barley",
+       "pct": 21
+      }
+     ]
+    },
+    {
+     "pct": 2,
+     "age": "10 years",
+     "origin": "Tennessee",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 84
+      },
+      {
+       "grain": "rye",
+       "pct": 8
+      },
+      {
+       "grain": "malted barley",
+       "pct": 8
+      }
+     ]
+    }
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Discovery #11",
+   "key": "blend_components",
+   "old": null,
+   "new": [
+    {
+     "pct": 73,
+     "age": "13 years",
+     "origin": "Kentucky",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 75
+      },
+      {
+       "grain": "rye",
+       "pct": 13
+      },
+      {
+       "grain": "malted barley",
+       "pct": 12
+      }
+     ]
+    },
+    {
+     "pct": 21,
+     "age": "10 years",
+     "origin": "Kentucky",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 78
+      },
+      {
+       "grain": "rye",
+       "pct": 13
+      },
+      {
+       "grain": "malted barley",
+       "pct": 9
+      }
+     ]
+    },
+    {
+     "pct": 6,
+     "age": "6 years",
+     "origin": "Kentucky",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 68
+      },
+      {
+       "grain": "wheat",
+       "pct": 20
+      },
+      {
+       "grain": "malted barley",
+       "pct": 12
+      }
+     ]
+    }
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Discovery #9",
+   "key": "blend_components",
+   "old": null,
+   "new": [
+    {
+     "pct": 35,
+     "age": "8 years",
+     "origin": "Georgia",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 80
+      },
+      {
+       "grain": "wheat",
+       "pct": 10
+      },
+      {
+       "grain": "rye",
+       "pct": 5
+      },
+      {
+       "grain": "malted barley",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "pct": 31,
+     "age": "12 years",
+     "origin": "Kentucky",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 75
+      },
+      {
+       "grain": "rye",
+       "pct": 13
+      },
+      {
+       "grain": "malted barley",
+       "pct": 12
+      }
+     ]
+    },
+    {
+     "pct": 19,
+     "age": "17 years",
+     "origin": "Tennessee",
+     "style": "Straight Bourbon",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 84
+      },
+      {
+       "grain": "rye",
+       "pct": 8
+      },
+      {
+       "grain": "malted barley",
+       "pct": 8
+      }
+     ]
+    },
+    {
+     "pct": 15,
+     "age": "12 years",
+     "origin": "Ontario",
+     "style": "Canadian Corn Whisky",
+     "mash_bill": [
+      {
+       "grain": "corn",
+       "pct": 100
+      }
+     ]
+    }
+   ],
+   "source": "Bardstown Bourbon Company"
+  },
+  {
+   "bottle": "Bardstown Origin Series Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Origin Series Rye",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak, then toasted cherry and oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Origin Series Wheated Bottled-In-Bond",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bernheim Original Barrel Proof",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bomberger's Declaration Kentucky Straight Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred Chinquapin oak",
+   "source": "Michter's; Breaking Bourbon"
+  },
+  {
+   "bottle": "Buffalo Trace Bourbon",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Buffalo Trace Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Buffalo Trace Bourbon",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "corn",
+     "pct": 75
+    },
+    {
+     "grain": "malted barley",
+     "pct": 17
+    },
+    {
+     "grain": "rye",
+     "pct": 8
+    }
+   ],
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Buzzard's Roost Char #1 Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Buzzard's Roost; Breaking Bourbon"
+  },
+  {
+   "bottle": "E. H. Taylor Single Barrel Bottled-In-Bond 12 Year",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "E. H. Taylor Single Barrel Bottled-In-Bond 12 Year",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "corn",
+     "pct": 75
+    },
+    {
+     "grain": "malted barley",
+     "pct": 17
+    },
+    {
+     "grain": "rye",
+     "pct": 8
+    }
+   ],
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Elijah Craig Barrel Proof Y324",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Elijah Craig Barrel Proof Y324",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "corn",
+     "pct": 78
+    },
+    {
+     "grain": "rye",
+     "pct": 10
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12
+    }
+   ],
+   "new": [
+    {
+     "grain": "corn",
+     "pct": 78
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12
+    },
+    {
+     "grain": "rye",
+     "pct": 10
+    }
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Elijah Craig Straight Rye",
+   "key": "barrel_duration",
+   "old": "NAS",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Elijah Craig Straight Rye",
+   "key": "barrel_fill",
+   "old": "New Oak",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Elijah Craig Straight Rye",
+   "key": "barrel_type",
+   "old": "New Charred Oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Elijah Craig Straight Rye",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "Rye",
+     "pct": 51
+    },
+    {
+     "grain": "Corn",
+     "pct": 35
+    },
+    {
+     "grain": "Malted Barley",
+     "pct": 14
+    }
+   ],
+   "new": [
+    {
+     "grain": "rye",
+     "pct": 51
+    },
+    {
+     "grain": "corn",
+     "pct": 35
+    },
+    {
+     "grain": "malted barley",
+     "pct": 14
+    }
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Ezra Brooks Cask Strength Single Barrel Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Heaven Hill Select Stock Barrel Proof",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "house format"
+  },
+  {
+   "bottle": "Heaven Hill Select Stock Barrel Proof",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "corn",
+     "pct": 78
+    },
+    {
+     "grain": "rye",
+     "pct": 10
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12
+    }
+   ],
+   "new": [
+    {
+     "grain": "corn",
+     "pct": 78
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12
+    },
+    {
+     "grain": "rye",
+     "pct": 10
+    }
+   ],
+   "source": "house format"
+  },
+  {
+   "bottle": "Holladay Soft Red Winter Wheat Bottled-In-Bond",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Jameson",
+   "key": "barrel_duration",
+   "old": "4 years",
+   "new": null,
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Jameson",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Ex-bourbon and ex-sherry",
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Jameson",
+   "key": "still_type",
+   "old": [
+    "hybrid"
+   ],
+   "new": [
+    "pot",
+    "column"
+   ],
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Larceny Barrel Proof Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Linkumpinch Kentucky Straight Bourbon Whiskey (Justin's House of Bourbon \"Stay Wheated\")",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Dueling Grounds"
+  },
+  {
+   "bottle": "Michter's 10 Year Kentucky Straight Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Michter's"
+  },
+  {
+   "bottle": "Michter's US 1 Barrel Strength Bourbon",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Michter's"
+  },
+  {
+   "bottle": "Michter's US 1 Barrel Strength Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Michter's"
+  },
+  {
+   "bottle": "Michter's US 1 Kentucky Straight Bourbon",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Michter's; Breaking Bourbon"
+  },
+  {
+   "bottle": "Michter's US 1 Kentucky Straight Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Michter's; Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 100",
+   "key": "barrel_fill",
+   "old": "New Oak",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 100",
+   "key": "barrel_type",
+   "old": "New Charred Oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 100",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "Corn",
+     "pct": 72
+    },
+    {
+     "grain": "Rye",
+     "pct": 18
+    },
+    {
+     "grain": "Malted Barley",
+     "pct": 10
+    }
+   ],
+   "new": [
+    {
+     "grain": "corn",
+     "pct": 72
+    },
+    {
+     "grain": "rye",
+     "pct": 18
+    },
+    {
+     "grain": "malted barley",
+     "pct": 10
+    }
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 117 Series: Scotch Cask Finish",
+   "key": "barrel_fill",
+   "old": "second-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 117 Series: Scotch Cask Finish",
+   "key": "barrel_type",
+   "old": "ex-Scotch whisky",
+   "new": "New charred oak, then ex-Scotch",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 1870 Original Batch Whiskey",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 1870 Original Batch Whiskey",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 1870 Original Batch Whiskey",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "corn",
+     "pct": 72.0
+    },
+    {
+     "grain": "malted barley",
+     "pct": 10.0
+    },
+    {
+     "grain": "rye",
+     "pct": 18.0
+    }
+   ],
+   "new": [
+    {
+     "grain": "corn",
+     "pct": 72
+    },
+    {
+     "grain": "rye",
+     "pct": 18
+    },
+    {
+     "grain": "malted barley",
+     "pct": 10
+    }
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Birthday Bourbon 2023",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Birthday Bourbon 2023",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester President's Choice",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester President's Choice",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel 100 Proof",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel 100 Proof",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Bourbon",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Rye",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Rye",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Old Man Winter Bourbon",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Man Winter Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless \"Saloon\" Single Barrel Bourbon",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless \"Saloon\" Single Barrel Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless \"Vintage Gumball\" Single Barrel Rye",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless \"Vintage Gumball\" Single Barrel Rye",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Double Oak Bourbon",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Double Oak Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Double Oak Rye",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Double Oak Rye",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Bourbon",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Rye",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Rye",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Pinhook (Justin's House of Bourbon Single Barrel Pick)",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Pinhook (Justin's House of Bourbon Single Barrel Pick)",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Rare Perfection 15 Years Old",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Rare Perfection 15 Years Old",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Rittenhouse Bottled-In-Bond Straight Rye Whisky",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Rittenhouse Bottled-In-Bond Straight Rye Whisky",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Rittenhouse Bottled-In-Bond Straight Rye Whisky",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "corn",
+     "pct": 37.0
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12.0
+    },
+    {
+     "grain": "rye",
+     "pct": 51.0
+    }
+   ],
+   "new": [
+    {
+     "grain": "rye",
+     "pct": 51
+    },
+    {
+     "grain": "corn",
+     "pct": 37
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12
+    }
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Rittenhouse Bottled-In-Bond Straight Rye Whisky 25 Years",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Heaven Hill"
+  },
+  {
+   "bottle": "Rittenhouse Bottled-In-Bond Straight Rye Whisky 25 Years",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Heaven Hill"
+  },
+  {
+   "bottle": "Russell's Reserve 10 Year Bourbon",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Russell's Reserve 10 Year Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Stellum Rye",
+   "key": "barrel_fill",
+   "old": "New Oak",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Stellum Rye",
+   "key": "barrel_type",
+   "old": "New Charred Oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Stellum Rye",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "Rye",
+     "pct": 95
+    },
+    {
+     "grain": "Malted Barley",
+     "pct": 5
+    }
+   ],
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Suntory Toki",
+   "key": "barrel_type",
+   "old": "American White Oak",
+   "new": "American and Spanish oak",
+   "source": "House of Suntory"
+  },
+  {
+   "bottle": "Very Olde St. Nick Ancient Cask Bourbon Whiskey \"Immaculata\"",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Very Olde St. Nick Ancient Cask Bourbon Whiskey \"Immaculata\"",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Very Olde St. Nick Ancient Cask Rye Whiskey \"Faith + Conviction\"",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Very Olde St. Nick Ancient Cask Rye Whiskey \"Faith + Conviction\"",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Very Olde St. Nick Cask Strength Summer Rye Whiskey",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Very Olde St. Nick Cask Strength Summer Rye Whiskey",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Whistlepig Piggy Back 6 Year Rye",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Whistlepig Piggy Back 6 Year Rye",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Wild Turkey Rare Breed Barrel Proof Bourbon",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Wild Turkey Rare Breed Barrel Proof Bourbon",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Wild Turkey Rare Breed Barrel Proof Bourbon",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "corn",
+     "pct": 75.0
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12.0
+    },
+    {
+     "grain": "rye",
+     "pct": 13.0
+    }
+   ],
+   "new": [
+    {
+     "grain": "corn",
+     "pct": 75
+    },
+    {
+     "grain": "rye",
+     "pct": 13
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12
+    }
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Wilderness Trail Small Batch Bottled-In-Bond (North of Bourbon Store Pick)",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Wilderness Trail"
+  },
+  {
+   "bottle": "Wilderness Trail Small Batch Bottled-In-Bond (North of Bourbon Store Pick)",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Wilderness Trail"
+  },
+  {
+   "bottle": "Willett Straight Rye Whiskey",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Willett Straight Rye Whiskey",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Willett Straight Rye Whiskey",
+   "key": "blend_components",
+   "old": [
+    {
+     "pct": 65,
+     "style": "High Rye",
+     "mash_bill": [
+      {
+       "grain": "rye",
+       "pct": 74
+      },
+      {
+       "grain": "corn",
+       "pct": 11
+      },
+      {
+       "grain": "malted barley",
+       "pct": 15
+      }
+     ]
+    },
+    {
+     "pct": 35,
+     "style": "Low Rye",
+     "mash_bill": [
+      {
+       "grain": "rye",
+       "pct": 51
+      },
+      {
+       "grain": "corn",
+       "pct": 34
+      },
+      {
+       "grain": "malted barley",
+       "pct": 15
+      }
+     ]
+    }
+   ],
+   "new": [
+    {
+     "pct": 65,
+     "style": "High Rye",
+     "mash_bill": [
+      {
+       "grain": "rye",
+       "pct": 74
+      },
+      {
+       "grain": "malted barley",
+       "pct": 15
+      },
+      {
+       "grain": "corn",
+       "pct": 11
+      }
+     ]
+    },
+    {
+     "pct": 35,
+     "style": "Low Rye",
+     "mash_bill": [
+      {
+       "grain": "rye",
+       "pct": 51
+      },
+      {
+       "grain": "corn",
+       "pct": 34
+      },
+      {
+       "grain": "malted barley",
+       "pct": 15
+      }
+     ]
+    }
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Willett Rye Barrel No. 97 \"Bourbon Bonanza Benefit 2018\"",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "bonanza page, earlier audit"
+  },
+  {
+   "bottle": "Willett Rye Barrel No. 97 \"Bourbon Bonanza Benefit 2018\"",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "bonanza page, earlier audit"
+  },
+  {
+   "bottle": "Willett Rye Barrel No. 97 \"Bourbon Bonanza Benefit 2018\"",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "rye",
+     "pct": 74
+    },
+    {
+     "grain": "corn",
+     "pct": 11
+    },
+    {
+     "grain": "malted barley",
+     "pct": 15
+    }
+   ],
+   "new": [
+    {
+     "grain": "rye",
+     "pct": 74
+    },
+    {
+     "grain": "malted barley",
+     "pct": 15
+    },
+    {
+     "grain": "corn",
+     "pct": 11
+    }
+   ],
+   "source": "bonanza page, earlier audit"
+  },
+  {
+   "bottle": "Granor Hopper Single Barrel Cask Strength Straight Rye Whiskey",
+   "key": "barrel_climate",
+   "old": null,
+   "new": "temperate",
+   "source": "label"
+  },
+  {
+   "bottle": "Granor Hopper Single Barrel Cask Strength Straight Rye Whiskey",
+   "key": "barrel_duration",
+   "old": "4 years",
+   "new": null,
+   "source": "label"
+  },
+  {
+   "bottle": "Granor Hopper Single Barrel Cask Strength Straight Rye Whiskey",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "Rye",
+     "pct": 100
+    }
+   ],
+   "new": [
+    {
+     "grain": "rye",
+     "pct": 100
+    }
+   ],
+   "source": "label"
+  },
+  {
+   "bottle": "Still Austin Straight Bourbon Whiskey “The Musician”",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Breaking Bourbon; Still Austin"
+  },
+  {
+   "bottle": "Still Austin Straight Bourbon Whiskey “The Musician”",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Breaking Bourbon; Still Austin"
+  },
+  {
+   "bottle": "Redwood Empire Emerald Giant Cask Strength Rye Whiskey",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "Bitters & Bottles"
+  },
+  {
+   "bottle": "Redwood Empire Emerald Giant Cask Strength Rye Whiskey",
+   "key": "barrel_type",
+   "old": "new charred american oak",
+   "new": "New charred oak",
+   "source": "Bitters & Bottles"
+  },
+  {
+   "bottle": "Redwood Empire Emerald Giant Cask Strength Rye Whiskey",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "Rye",
+     "pct": 92
+    },
+    {
+     "grain": "Malted barley",
+     "pct": 5
+    },
+    {
+     "grain": "Wheat",
+     "pct": 3
+    }
+   ],
+   "new": [
+    {
+     "grain": "rye",
+     "pct": 92
+    },
+    {
+     "grain": "malted barley",
+     "pct": 5
+    },
+    {
+     "grain": "wheat",
+     "pct": 3
+    }
+   ],
+   "source": "Bitters & Bottles"
+  },
+  {
+   "bottle": "Peerless Single Barrel Straight Rye “Pineapple Upside-Down Cake”",
+   "key": "barrel_climate",
+   "old": null,
+   "new": "temperate",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Single Barrel Straight Rye “Pineapple Upside-Down Cake”",
+   "key": "barrel_type",
+   "old": null,
+   "new": "New charred oak",
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Jack Daniel's Single Barrel Barrel Proof Rye",
+   "key": "barrel_climate",
+   "old": null,
+   "new": "temperate",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Jack Daniel's Single Barrel Barrel Proof Rye",
+   "key": "barrel_type",
+   "old": null,
+   "new": "New charred oak",
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Jack Daniel's Single Barrel Barrel Proof Rye",
+   "key": "mash_bill",
+   "old": null,
+   "new": [
+    {
+     "grain": "rye",
+     "pct": 70
+    },
+    {
+     "grain": "corn",
+     "pct": 18
+    },
+    {
+     "grain": "malted barley",
+     "pct": 12
+    }
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Barrell Seagrass",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Ex-Martinique rhum, ex-apricot brandy and ex-Madeira",
+   "source": "Barrell; Breaking Bourbon"
+  },
+  {
+   "bottle": "Barrell Whiskey Triple Rum Cask Finish",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Ex-rum from Jamaica, Barbados and Saint Lucia",
+   "source": "Barrell; Breaking Bourbon"
+  },
+  {
+   "bottle": "Found North Cask Strength Whisky T8KE-04",
+   "key": "barrel_type",
+   "old": "Ex-Sherry, Ex-Sauternes, Ex-Pineau",
+   "new": "Ex-sherry, ex-Sauternes and ex-Pineau des Charentes",
+   "source": "label"
+  },
+  {
+   "bottle": "Found North Cask Strength Whisky T8KE-04",
+   "key": "mash_bill",
+   "old": [
+    {
+     "grain": "Rye",
+     "pct": 53
+    },
+    {
+     "grain": "Corn",
+     "pct": 45
+    },
+    {
+     "grain": "Barley",
+     "pct": 2
+    }
+   ],
+   "new": [
+    {
+     "grain": "rye",
+     "pct": 53
+    },
+    {
+     "grain": "corn",
+     "pct": 45
+    },
+    {
+     "grain": "barley",
+     "pct": 2
+    }
+   ],
+   "source": "label"
+  },
+  {
+   "bottle": "00 Cyril Zangs Cider Eau De Vie",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "PM Spirits"
+  },
+  {
+   "bottle": "Amaro dell'Etna",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Chestnut",
+   "source": "Agrosan; Difford's Guide"
+  },
+  {
+   "bottle": "Amaro Nonino Quintessentia",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Nevers and Limousin oak, ex-sherry",
+   "source": "Nonino"
+  },
+  {
+   "bottle": "Branca Menta",
+   "key": "barrel_duration",
+   "old": null,
+   "new": "1 year",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Branca Menta",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Slovenian oak",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Caravedo Pisco",
+   "key": "barrel_type",
+   "old": "unaged",
+   "new": null,
+   "source": "Distiller; earlier audit"
+  },
+  {
+   "bottle": "Caravedo Pisco",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Distiller; earlier audit"
+  },
+  {
+   "bottle": "Christian Drouin Calvados Sélection",
+   "key": "barrel_fill",
+   "old": "first-fill",
+   "new": null,
+   "source": "PM Spirits; Christian Drouin"
+  },
+  {
+   "bottle": "Christian Drouin Calvados Sélection",
+   "key": "barrel_type",
+   "old": "French Oak",
+   "new": "French oak",
+   "source": "PM Spirits; Christian Drouin"
+  },
+  {
+   "bottle": "Christian Drouin Calvados Sélection",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "column"
+   ],
+   "source": "PM Spirits; Christian Drouin"
+  },
+  {
+   "bottle": "Dow's Fine Tawny Porto",
+   "key": "barrel_duration",
+   "old": "NV blend",
+   "new": null,
+   "source": "Fells (Dow's importer)"
+  },
+  {
+   "bottle": "Dow's Fine Tawny Porto",
+   "key": "barrel_type",
+   "old": "old oak",
+   "new": "Small oak casks",
+   "source": "Fells (Dow's importer)"
+  },
+  {
+   "bottle": "Fernet Branca",
+   "key": "barrel_duration",
+   "old": null,
+   "new": "1 year",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Fernet Branca",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Slovenian oak",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Grand Marnier",
+   "key": "barrel_duration",
+   "old": null,
+   "new": "6 months",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Grand Marnier",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Large oak vats",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Hendrick's Gin",
+   "key": "still_type",
+   "old": [
+    "hybrid"
+   ],
+   "new": [
+    "pot",
+    "hybrid"
+   ],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Henriques & Henriques Madeira",
+   "key": "barrel_type",
+   "old": "old oak",
+   "new": "Old oak casks",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Lillet Blanc",
+   "key": "barrel_duration",
+   "old": null,
+   "new": "1 year",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Lillet Blanc",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Oak",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Lillet Rosé",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Oak",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Linie Aquavit",
+   "key": "barrel_duration",
+   "old": "~16 months",
+   "new": "16 months",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Linie Aquavit",
+   "key": "barrel_type",
+   "old": "Ex-Oloroso Sherry",
+   "new": "Ex-oloroso sherry",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Lombardo Marsala Fine IP Ambra Dry",
+   "key": "barrel_type",
+   "old": "old oak",
+   "new": "Oak",
+   "source": "Vino Fino"
+  },
+  {
+   "bottle": "Lustau Amontillado Los Arcos",
+   "key": "barrel_duration",
+   "old": "NV solera",
+   "new": null,
+   "source": "Skurnik"
+  },
+  {
+   "bottle": "Lustau Amontillado Los Arcos",
+   "key": "barrel_type",
+   "old": "ex-fino sherry",
+   "new": "American oak, solera",
+   "source": "Skurnik"
+  },
+  {
+   "bottle": "Luxardo Maraschino",
+   "key": "barrel_duration",
+   "old": null,
+   "new": "2 years",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Luxardo Maraschino",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Finnish ash vats",
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Maxime Trijol Cognac VS",
+   "key": "barrel_type",
+   "old": "Limousin Oak",
+   "new": "Limousin oak",
+   "source": "house format"
+  },
+  {
+   "bottle": "Quinta de la Rosa White Porto",
+   "key": "barrel_type",
+   "old": "old oak",
+   "new": "Small oak casks",
+   "source": "Grape to Glass"
+  },
+  {
+   "bottle": "Reyka Vodka",
+   "key": "still_type",
+   "old": [
+    "column"
+   ],
+   "new": [
+    "hybrid"
+   ],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Uncle John’s Apple Brandy",
+   "key": "barrel_type",
+   "old": "French Oak",
+   "new": "French oak",
+   "source": "house format"
+  },
+  {
+   "bottle": "Valdespino El Candado PX",
+   "key": "barrel_duration",
+   "old": "NV solera",
+   "new": null,
+   "source": "Grape to Glass"
+  },
+  {
+   "bottle": "Valdespino El Candado PX",
+   "key": "barrel_type",
+   "old": "old oak",
+   "new": "American oak, solera",
+   "source": "Grape to Glass"
+  },
+  {
+   "bottle": "Yellow Chartreuse",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Oak vats",
+   "source": "Chartreuse"
+  },
+  {
+   "bottle": "Brennivín",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Skurnik"
+  },
+  {
+   "bottle": "Très Pomme de Christian Drouin",
+   "key": "barrel_type",
+   "old": null,
+   "new": "Large oak vat",
+   "source": "La Maison du Whisky; Astor"
+  },
+  {
+   "bottle": "Por Siempre Sotol",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Mezcal Reviews; Skurnik"
+  },
+  {
+   "bottle": "Tequila Ocho Plata",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "BevNET; K&L"
+  },
+  {
+   "bottle": "Vago Elote Mezcal",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "Mezcal Reviews; Difford's Guide"
+  },
+  {
+   "bottle": "Sinai Mezcal Artesanal",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "label"
+  },
+  {
+   "bottle": "Pechotierra Ensamble",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "label; Flask Wines"
+  },
+  {
+   "bottle": "Fiesta en la Montaña",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "label"
+  },
+  {
+   "bottle": "Pechotierra Maguey Cenizo",
+   "key": "still_type",
+   "old": null,
+   "new": [
+    "pot"
+   ],
+   "source": "label; Flask Wines"
+  }
+ ],
+ "notes": [],
+ "facts": [
+  {
+   "bottle": "S.B.S Origin: Ecuador Malacatos 2022",
+   "old": "5c23fd22192d8965",
+   "facts": [
+    "Made at: Malacatos, Loja Province",
+    "Distilled: 2022",
+    "Bottled: 2022"
+   ],
+   "keep": [],
+   "source": "Rum X 15546"
+  },
+  {
+   "bottle": "Aficianados Group XXX/Six MLMMW7 2010",
+   "old": "5e5699c549835ce5",
+   "facts": [
+    "Distilled: 2010",
+    "Bottles: 260"
+   ],
+   "keep": [],
+   "source": "Rum X 14075"
+  },
+  {
+   "bottle": "Aficionados Grand Arôme",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled: 2020",
+    "Bottles: 600"
+   ],
+   "keep": [],
+   "source": "Rum X 8474"
+  },
+  {
+   "bottle": "Allegheny Distilling Hidden Harbor White Rum",
+   "old": "d6db9391169d0b86",
+   "facts": [
+    "Blend: Maggie's Farm unaged pot still rum with white rums from Jamaica, Trinidad, Barbados, Guyana and Martinique"
+   ],
+   "keep": [],
+   "source": "Maggie's Farm"
+  },
+  {
+   "bottle": "Appleton Estate 30 Years",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Bottles: 1,440"
+   ],
+   "keep": [],
+   "source": "Rum X 763"
+  },
+  {
+   "bottle": "Appleton Estate Reserve Blend",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Blend: about 6 years old"
+   ],
+   "keep": [],
+   "source": "Rum X 648"
+  },
+  {
+   "bottle": "Appleton Estate Signature Blend",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Blend: about 4 years old"
+   ],
+   "keep": [],
+   "source": "Rum X 465"
+  },
+  {
+   "bottle": "Clairin Vaval Cavaillon 2018",
+   "old": "36781ca3a662c1fc",
+   "facts": [
+    "Distilled by: Fritz Vaval, Distillerie Arawaks",
+    "Cane: Madame Meuze, 20 hectares, grown without chemicals, cut by hand",
+    "Fermentation: wild yeast, about 5 days, no water added",
+    "Distillation: homemade steam-heated still fired with cane fiber, off the still at 45 to 55%",
+    "Distilled: 2018"
+   ],
+   "keep": [],
+   "source": "label; PM Spirits; Rum X 795"
+  },
+  {
+   "bottle": "Asta Morris South Pacific Rasta Morris 2009",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Casks: single cask RM022",
+    "Distilled: 2009",
+    "Bottles: 210"
+   ],
+   "keep": [],
+   "source": "Rum X 7076"
+  },
+  {
+   "bottle": "Bacardi Carta Blanca",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Casks: about 1 year in American oak",
+    "Filtration: charcoal"
+   ],
+   "keep": [],
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "Barrell Rum Private Release (Barrell Craft Spirits)",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Casks: release J700",
+    "Blend: rums from several countries"
+   ],
+   "keep": [],
+   "source": "Rum X 16000"
+  },
+  {
+   "bottle": "Batavia-Arrack van Oosten",
+   "old": "8c3d3949af3b605e",
+   "facts": [
+    "Fermentation: molasses, started with cakes of red Javanese rice",
+    "Distillation: twice in pot stills, to 60 to 65%",
+    "Casks: teak in Indonesia, then 1,000 liter oak vats",
+    "Blend: 8 months to 8 years old"
+   ],
+   "keep": [],
+   "source": "The Lone Caner; Rum X 299"
+  },
+  {
+   "bottle": "Beenleigh Transcontinental Rum Line Australia #35 2015",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled: 2015"
+   ],
+   "keep": [],
+   "source": "Rum X 564"
+  },
+  {
+   "bottle": "Camazotz Oaxacan Rum",
+   "old": "426201560509b9db",
+   "facts": [
+    "Distilled by: Leoncio Gaspar",
+    "Made at: Sierra Mixe highlands",
+    "Milling: animal-powered press",
+    "Fermentation: wild yeast, 5 to 14 days in open wooden vats",
+    "Distillation: twice in a 300 liter copper alembic",
+    "Additives: none"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Caroni La Maison & Velier High Proof Trinidad Rum (US) HTR 2000",
+   "old": "c894f1042340ca04",
+   "facts": [
+    "Marque: HTR (Heavy Trinidad Rum)",
+    "Distilled: 2000",
+    "Bottles: 2,892",
+    "Good to know: the distillery closed in 2002"
+   ],
+   "keep": [],
+   "source": "Rum X 2167"
+  },
+  {
+   "bottle": "Cañada Alambique Serrano \"Cartier 30\"",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Made at: Santa María Tlalixtac",
+    "Cane: Java, organic, grown at 700 to 1,200 m",
+    "Fermentation: natural",
+    "Distillation: 8-plate Krassel continuous still",
+    "Additives: none, no water added"
+   ],
+   "keep": [],
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Alambique Serrano Blend #6: Otoño",
+   "old": "af35d3052b7c349c",
+   "facts": [
+    "Distilled by: Axel and William Krassel",
+    "Made at: Santa María Tlalixtac",
+    "Cane: Java, organic",
+    "Fermentation: wild yeast in stainless steel",
+    "Blend: 66% Krassel still rum aged 29 months in ex-bourbon and finished in American and Limousin oak; 34% unaged Krassel still rum distilled January 2024",
+    "Bottled: 2024",
+    "Bottles: 740"
+   ],
+   "keep": [],
+   "source": "alambiqueserrano.com; Rum X 23875"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #1 (Cañamazo) 2022",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled by: Rommel Krassel",
+    "Cane: Java, organic",
+    "Fermentation: pine tanks",
+    "Distillation: copper alembic",
+    "Casks: 2 years in new French oak, then 3 months in new Hungarian oak, in a dry cellar; angel's share 20%",
+    "Additives: none",
+    "Bottles: 266"
+   ],
+   "keep": [],
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Alambique Serrano Vida Nativa Single Cask #2 (Venado Temazate) 2022",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Cane: Java, organic",
+    "Fermentation: pine tanks",
+    "Distillation: copper alembic",
+    "Casks: 22 months in new French oak, then 2½ months in new acacia, in a dry cellar; angel's share 25%",
+    "Bottles: 250"
+   ],
+   "keep": [],
+   "source": "alambiqueserrano.com"
+  },
+  {
+   "bottle": "Cañada Alambique Serrano Zona Verde",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Cane: Java, organic",
+    "Casks: single cask 19",
+    "Bottles: 141"
+   ],
+   "keep": [],
+   "source": "Rum X 21610; alambiqueserrano.com"
+  },
+  {
+   "bottle": "Charanda de Uruapan Sol Tarasco Añejo Charanda (infused with mushrooms)",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Flavored with: mushrooms",
+    "Casks: 3 years 4 months"
+   ],
+   "keep": [],
+   "source": "Rum X 16057"
+  },
+  {
+   "bottle": "Clairin Sajous (Aged: 28 months) 2017",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled by: Michel Sajous, Distillerie Chelo",
+    "Cane: Cristalline",
+    "Fermentation: wild yeast",
+    "Distilled: 2017"
+   ],
+   "keep": [],
+   "source": "PM Spirits; Rum X"
+  },
+  {
+   "bottle": "Clairin Pignon",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled by: Augustin Meles",
+    "Fermentation: syrup from neighbors' cane with vinasse, in the open air",
+    "Distillation: hand-built pot still",
+    "Filtration: none",
+    "Bottled: 2025"
+   ],
+   "keep": [],
+   "source": "Rum X 26443; Skurnik"
+  },
+  {
+   "bottle": "Clément Rhum Agricole",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distillation: Creole column"
+   ],
+   "keep": [],
+   "source": "Rum X 6786"
+  },
+  {
+   "bottle": "Coppercraft Distillery Small Batch RUM",
+   "old": "9a9a52e1dc4bfaa7",
+   "facts": [
+    "Made at: Holland, Michigan",
+    "Fermentation: 80% molasses, 20% evaporated cane juice"
+   ],
+   "keep": [],
+   "source": "Coppercraft"
+  },
+  {
+   "bottle": "Dead Reckoning Australia Killik",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled by: Killik",
+    "Fermentation: Queensland molasses, with muck pits",
+    "Distilled: 2023",
+    "Bottles: 355"
+   ],
+   "keep": [],
+   "source": "Rum X 17960; The Lone Caner"
+  },
+  {
+   "bottle": "Demerara Distillers Ltd El Dorado Cask Strength Single Still Port Mourant PM 2009",
+   "old": "2562f4f8ce3ec308",
+   "facts": [
+    "Marque: PM",
+    "Distillation: Port Mourant double wooden pot still",
+    "Distilled: 2009"
+   ],
+   "keep": [],
+   "source": "The Lone Caner; Rum X 13737"
+  },
+  {
+   "bottle": "Demerara Distillers Ltd El Dorado High Ester Blend LBI/DHE 2012",
+   "old": "dd4d01266b91d8cf",
+   "facts": [
+    "Marque: LBI and DHE",
+    "Esters: over 1,500 g/hLAA (DHE)",
+    "Fermentation: months long (DHE)",
+    "Distillation: French Savalle column (LBI), John Dore double retort pot (DHE)",
+    "Distilled: 2012"
+   ],
+   "keep": [],
+   "source": "Skurnik; The Lone Caner; Rum X 18892"
+  },
+  {
+   "bottle": "Eastern Kille Aged Rum",
+   "old": "47e487c60dcbcc3b",
+   "facts": [
+    "Made at: Rockford, Michigan"
+   ],
+   "keep": [],
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Epris Rolling Fork Spirits Rolling Fork Single Cask 2011",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Casks: 4 years in amburana in Brazil, then 8 years in bourbon barrels in Kentucky; cask EP2011-234057",
+    "Distilled: 2011",
+    "Bottled: 2023"
+   ],
+   "keep": [],
+   "source": "Big Thirst; Rum X 19862"
+  },
+  {
+   "bottle": "Fine Spirits Rum of the World 2018",
+   "old": "bf2edf581aee9e12",
+   "facts": [
+    "Casks: single cask WN18BN1",
+    "Distilled: 2018"
+   ],
+   "keep": [],
+   "source": "Rum X 9677"
+  },
+  {
+   "bottle": "Five & 20 Spirits Hamilton 87 White Stache",
+   "old": "0775d0dd97588223",
+   "facts": [
+    "Blend: rums from several countries, chosen by Ed Hamilton"
+   ],
+   "keep": [],
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Foursquare & Hampden Probitas",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Blend: unaged Hampden pot still rum, unaged Foursquare column still rum and 2-year-old Foursquare pot still rum"
+   ],
+   "keep": [],
+   "source": "Skurnik"
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XIII 2008",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled: 2008",
+    "Bottles: 27,000"
+   ],
+   "keep": [],
+   "source": "Rum X 3352; The Lone Caner"
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XVIII Indelible",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled: 2010",
+    "Bottled: 2021"
+   ],
+   "keep": [],
+   "source": "The Lone Caner; Rum X 11117"
+  },
+  {
+   "bottle": "Foursquare Exceptional Cask Selection XX Isonomy 2005",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled: 2005",
+    "Bottled: 2022",
+    "Bottles: 8,400"
+   ],
+   "keep": [],
+   "source": "The Lone Caner; Rum X 11722"
+  },
+  {
+   "bottle": "Foursquare R.L. Seale’s Finest Barbados Rum",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Blend: about 10 years old"
+   ],
+   "keep": [],
+   "source": "Rum X 209"
+  },
+  {
+   "bottle": "Foursquare The Real McCoy 5 Years",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Casks: Jack Daniel's barrels"
+   ],
+   "keep": [],
+   "source": "The Lone Caner; PM Spirits"
+  },
+  {
+   "bottle": "Goslings Black Seal Rum",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Casks: once-used charred oak",
+    "Blend: 3 to 6 years old",
+    "Sweetness: sweetened, per Rum X"
+   ],
+   "keep": [],
+   "source": "The Lone Caner; Rum X 305"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection <>H 2022",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: <>H",
+    "Bottled: 2022",
+    "Bottles: 5,000 (20 cl)"
+   ],
+   "keep": [],
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection C<>H 2022",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: C<>H",
+    "Esters: 1,300 to 1,400 g/hLAA",
+    "Bottled: 2022",
+    "Bottles: 5,000 (20 cl)"
+   ],
+   "keep": [],
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection DOK 2022",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: DOK",
+    "Bottled: 2022",
+    "Bottles: 5,000 (20 cl)"
+   ],
+   "keep": [],
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection HGML 2022",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: HGML",
+    "Bottled: 2022",
+    "Bottles: 5,000 (20 cl)"
+   ],
+   "keep": [],
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection HLCF 2022",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: HLCF",
+    "Esters: 400 to 600 g/hLAA",
+    "Bottled: 2022",
+    "Bottles: 5,000 (20 cl)"
+   ],
+   "keep": [],
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection LFCH 2022",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: LFCH",
+    "Bottled: 2022",
+    "Bottles: 5,000 (20 cl)"
+   ],
+   "keep": [],
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection LROK 2022",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: LROK",
+    "Esters: 350 to 400 g/hLAA",
+    "Bottled: 2022",
+    "Bottles: 5,000 (20 cl)"
+   ],
+   "keep": [],
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden 8 Marks Collection OWH 2022",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: OWH",
+    "Bottled: 2022",
+    "Bottles: 5,000 (20 cl)"
+   ],
+   "keep": [],
+   "source": "Rum X 14410 to 14421; PM Spirits; Flask Wines"
+  },
+  {
+   "bottle": "Hampden Great House (Distillery Edition 2021)",
+   "old": "9a4150bd15295071",
+   "facts": [
+    "Blend: 80% LFCH aged 7 years, 20% C<>H aged 4 years",
+    "Bottled: 2021",
+    "Bottles: 2,400"
+   ],
+   "keep": [],
+   "source": "Rum X 10651; label"
+  },
+  {
+   "bottle": "Hampden Great House (Distillery Edition 2022)",
+   "old": "a6e64926ac1edb18",
+   "facts": [
+    "Blend: 74% HGML aged 3 years, 26% LROK aged 11 years",
+    "Bottled: 2022",
+    "Bottles: 3,600"
+   ],
+   "keep": [],
+   "source": "Rum X 13406; label"
+  },
+  {
+   "bottle": "Hampden Holmes Cay Jamaica C<>H 2007",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: C<>H",
+    "Esters: 1,300 to 1,400 g/hLAA",
+    "Casks: single cask 123",
+    "Distilled: 2007"
+   ],
+   "keep": [],
+   "source": "Rum X 16081"
+  },
+  {
+   "bottle": "Hampden Pure Single Jamaican Rum Overproof",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Fermentation: natural yeast",
+    "Distillation: double retort pot still",
+    "Casks: aged in Jamaica"
+   ],
+   "keep": [],
+   "source": "PM Spirits; Rum X 51"
+  },
+  {
+   "bottle": "Hampden Velier Trelawny Endemic Birds (Euphonia) LROK 2010",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: LROK",
+    "Casks: single cask 496",
+    "Distilled: 2010"
+   ],
+   "keep": [],
+   "source": "Rum X 8263"
+  },
+  {
+   "bottle": "Havana Club Especial",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Sweetness: sweetened, per Rum X"
+   ],
+   "keep": [],
+   "source": "Rum X 41"
+  },
+  {
+   "bottle": "Havana Club Selección de Maestros",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Casks: aged three times, the last in new white oak",
+    "Blend: 8 to 15 years old"
+   ],
+   "keep": [],
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "Inverroche Cape Potstill",
+   "old": "ca50ef853f4f1d6d",
+   "facts": [
+    "Made at: Stilbaai, Western Cape",
+    "Distillation: 1,000 liter wood-fired copper pot still",
+    "Bottles: 1,000"
+   ],
+   "keep": [],
+   "source": "Rum X 1436"
+  },
+  {
+   "bottle": "Isautier Velier Hors d’âge Agricole 2005",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled: 2005",
+    "Bottles: 502"
+   ],
+   "keep": [],
+   "source": "Rum X 10631"
+  },
+  {
+   "bottle": "Clairin Le Rocher 2017",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled by: Bethel Romelus",
+    "Cane: Pete Koka, Blanc and Negra",
+    "Fermentation: cane syrup, wild yeast, about 30% vinasse",
+    "Distilled: 2017"
+   ],
+   "keep": [],
+   "source": "PM Spirits; The Lone Caner; Rum X 2180"
+  },
+  {
+   "bottle": "Long Pond Habitation Velier Selected for the USA STC❤️E 2007",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: STC❤️E",
+    "Esters: 550 to 700 g/hLAA",
+    "Casks: single cask 5",
+    "Distilled: 2007",
+    "Bottles: 307"
+   ],
+   "keep": [],
+   "source": "Rum X 13577"
+  },
+  {
+   "bottle": "Long Pond Holmes Cay Jamaica ITP 2007 ITP",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: ITP",
+    "Casks: single cask 74",
+    "Distilled: 2007",
+    "Bottled: 2022",
+    "Bottles: 160"
+   ],
+   "keep": [],
+   "source": "Rum X 16676"
+  },
+  {
+   "bottle": "Long Pond Maison Ferrand Plantation Jamaica (Astor Select) STC❤️E 1995",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: STC❤️E",
+    "Esters: 550 to 700 g/hLAA",
+    "Distillation: double retort pot still",
+    "Casks: single cask 1",
+    "Distilled: 1995",
+    "Bottled: 2023"
+   ],
+   "keep": [],
+   "source": "Rum X 23656"
+  },
+  {
+   "bottle": "Longueteau Sélection Parcellaire No. 9 Canne Rouge 2018",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Cane: Canne Rouge, single plot 9",
+    "Distilled: 2018",
+    "Bottles: 6,000"
+   ],
+   "keep": [],
+   "source": "Rum X 675"
+  },
+  {
+   "bottle": "Maggie's Farm 50/50 Dark",
+   "old": "6bc0cb5ffa3d6875",
+   "facts": [
+    "Casks: aged again for 6 to 9 months after blending",
+    "Blend: 50% Maggie's Farm rum made from turbinado sugar, 50% aged molasses rum from Central America"
+   ],
+   "keep": [],
+   "source": "label; Maggie's Farm"
+  },
+  {
+   "bottle": "Mhoba Habitation Velier",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Esters: over 3,000 g/hLAA in all aromatic compounds",
+    "Fermentation: wild, 7 to 10 days"
+   ],
+   "keep": [],
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "MHOBA Select Reserve French Cask Rum 2019",
+   "old": "9b95e5c26d2ff63b",
+   "facts": [
+    "Casks: over 1 year in re-toasted French oak that held Cape red wine",
+    "Distilled: 2019",
+    "Batch: US19FC2"
+   ],
+   "keep": [],
+   "source": "US label (TTB); The Lone Caner"
+  },
+  {
+   "bottle": "Monymusk Habitation Velier Monymusk Jamaica Single Rum MMW 2015",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: MMW",
+    "Distilled: 2015",
+    "Bottles: 1,554"
+   ],
+   "keep": [],
+   "source": "Rum X 13409"
+  },
+  {
+   "bottle": "Neisson Blanc",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distillation: Creole column"
+   ],
+   "keep": [],
+   "source": "Rum X 459"
+  },
+  {
+   "bottle": "New Holland Freshwater Rum Amber Rum",
+   "old": "5d14e972d836b51d",
+   "facts": [
+    "Made at: Holland, Michigan",
+    "Fermentation: molasses and cane sugar",
+    "Distillation: twice in a pot still, off at 75%",
+    "Casks: at least 6 months"
+   ],
+   "keep": [],
+   "source": "New Holland"
+  },
+  {
+   "bottle": "Novo Fogo Silver Cachaça Bar Strength",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Made at: Morretes, Paraná",
+    "Cane: organic"
+   ],
+   "keep": [],
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "O Reizinho That Boutique-Y Rum Company",
+   "old": "cb25143361cd1013",
+   "facts": [
+    "Distillation: copper alembic",
+    "Distilled: 2018",
+    "Batch: 1",
+    "Bottles: 1,936"
+   ],
+   "keep": [],
+   "source": "Rum X 6897; The Lone Caner"
+  },
+  {
+   "bottle": "Papalin Jamaica High Ester Rum",
+   "old": "29c33b0058c904a1",
+   "facts": [
+    "Marque: WPL (Worthy Park), STC❤️E (Long Pond), C<>H (Hampden)",
+    "Esters: 60 to 119 (WPL), 550 to 700 (STC❤️E) and 1,300 to 1,400 g/hLAA (C<>H)",
+    "Blend: 63 casks from the three distilleries, each at least 5 years old",
+    "Distilled: 2019",
+    "Bottled: 2024",
+    "Bottles: 3,330"
+   ],
+   "keep": [],
+   "source": "label; Rum X 21813; PM Spirits"
+  },
+  {
+   "bottle": "Pedro Mandinga Casco Viejo",
+   "old": "452da1981047e6ac",
+   "facts": [
+    "Blend: up to 21 years old"
+   ],
+   "keep": [],
+   "source": "Rum X 15754"
+  },
+  {
+   "bottle": "Pedro Mandinga Silver Rum",
+   "old": "23cbd6b6bdc32702",
+   "facts": [
+    "Fermentation: raspadura (unrefined cane sugar) from a family farm in Chiriquí"
+   ],
+   "keep": [],
+   "source": "Rum X 2371; earlier audit"
+  },
+  {
+   "bottle": "Poisson Père Labat Single Plot: Les Mangles",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Cane: single plot at the north end of the estate, cut by hand",
+    "Fermentation: 3 days",
+    "Distillation: Creole column, bottled with no water added",
+    "Bottles: 1,200"
+   ],
+   "keep": [],
+   "source": "Rum X 12900; The Lone Caner; Astor"
+  },
+  {
+   "bottle": "Port Mourant 1423 World Class Spirits S.B.S Single Origin Rum PM 2021",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: PM",
+    "Distillation: Port Mourant double wooden pot still",
+    "Distilled: 2021",
+    "Bottled: 2022"
+   ],
+   "keep": [],
+   "source": "Rum X 13227"
+  },
+  {
+   "bottle": "Privateer Rum Distillery The Queen's Share Single Cask",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Fermentation: Grade A molasses",
+    "Distillation: made from the last part of earlier runs, distilled again",
+    "Casks: single cask P567",
+    "Additives: none, no water added"
+   ],
+   "keep": [],
+   "source": "Privateer; Rum X 7918"
+  },
+  {
+   "bottle": "Renaissance Raising Glasses Single Rum (Clouded Leopard) 2019",
+   "old": "3d13ffd26d45ec6a",
+   "facts": [
+    "Fermentation: 13 days",
+    "Distillation: twice in a Charentais pot still",
+    "Casks: Léoville-Poyferré red wine cask 19136, 5 years 6 months",
+    "Distilled: 2019",
+    "Bottled: 2024",
+    "Bottles: 90"
+   ],
+   "keep": [],
+   "source": "Rum X 24152; The Lone Caner"
+  },
+  {
+   "bottle": "Renegade Cuvée Aura (Pre-Cask)",
+   "old": "7a093a745bea9d69",
+   "facts": [
+    "Blend: pot still and column still rums from several farms on Grenada"
+   ],
+   "keep": [],
+   "source": "label; Rum X 19015"
+  },
+  {
+   "bottle": "Renegade Cuvée Dunfermline (Single Farm)",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Cane: single farm, Dunfermline",
+    "Bottles: 1,632"
+   ],
+   "keep": [],
+   "source": "Rum X 10655"
+  },
+  {
+   "bottle": "Rhum J.M Blanc",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distillation: Creole column"
+   ],
+   "keep": [],
+   "source": "Rum X 1785"
+  },
+  {
+   "bottle": "Rhum J.M Terroir Volcanique 2021",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distillation: Creole column"
+   ],
+   "keep": [],
+   "source": "Rum X 9667"
+  },
+  {
+   "bottle": "Rhum J.M VSOP",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distillation: Creole column"
+   ],
+   "keep": [],
+   "source": "Rum X 193"
+  },
+  {
+   "bottle": "River Antoine Royal Grenadian Rum",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Fermentation: juice boiled to a light syrup, wild yeast, 8 to 10 days in concrete vats",
+    "Distillation: John Dore double retort pot stills",
+    "Good to know: working since 1785, and the cane is still pressed by an 1840 waterwheel"
+   ],
+   "keep": [],
+   "source": "PM Spirits; The Lone Caner"
+  },
+  {
+   "bottle": "Saint James Rhum Vieux Agricole",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distillation: Creole column"
+   ],
+   "keep": [],
+   "source": "Rum X 297"
+  },
+  {
+   "bottle": "Saint Lucia Distillers Chairman‘s Reserve Original",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Blend: about 5 years old"
+   ],
+   "keep": [],
+   "source": "Rum X 647; The Lone Caner"
+  },
+  {
+   "bottle": "Santa Teresa 1796 Antiguo de Solera",
+   "old": "cc282e00c748c227",
+   "facts": [
+    "Casks: solera",
+    "Blend: 4 to 35 years old",
+    "Sweetness: about 12 g/L of sugar, measured in 2019"
+   ],
+   "keep": [],
+   "source": "The Lone Caner; Rum X 37"
+  },
+  {
+   "bottle": "Savanna HERR Habitation Velier",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: HERR",
+    "Distilled: 2018",
+    "Bottles: 2,784"
+   ],
+   "keep": [],
+   "source": "Rum X 130"
+  },
+  {
+   "bottle": "Savanna Holmes Cay Réunion Island Grand Arôme Rum No. 3",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distillation: Savalle column",
+    "Bottled: 2023"
+   ],
+   "keep": [],
+   "source": "Rum X 16555"
+  },
+  {
+   "bottle": "Savanna Old Brothers 74.8 - Excellence Rhum 2019",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distillation: Savalle column",
+    "Distilled: 2019",
+    "Bottles: 428"
+   ],
+   "keep": [],
+   "source": "Rum X 11387"
+  },
+  {
+   "bottle": "Clairin Sonson 2018",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled by: Stephan Kalil Saoud",
+    "Cane: Madame Meuze",
+    "Distilled: 2018"
+   ],
+   "keep": [],
+   "source": "PM Spirits; Rum X 9288"
+  },
+  {
+   "bottle": "South Pacific La Maison Du Whisky Rhum Fiji Flag Series (Collection Antipodes) 2001",
+   "old": "6162d42298d617f2",
+   "facts": [
+    "Casks: single cask FS01PD01",
+    "Distilled: 2001",
+    "Bottles: 210"
+   ],
+   "keep": [],
+   "source": "Rum X 13440"
+  },
+  {
+   "bottle": "South Pacific S.B.S. Fiji 2009",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled: 2009",
+    "Bottles: 253"
+   ],
+   "keep": [],
+   "source": "Rum X 1918"
+  },
+  {
+   "bottle": "South Pacific Transcontinental Rum Line Fiji 2014",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled: 2014",
+    "Bottled: 2018",
+    "Bottles: 3,594"
+   ],
+   "keep": [],
+   "source": "Rum X 164"
+  },
+  {
+   "bottle": "T.D.L. La Maison Du Whisky Rum Trinidad (Flag Series) 2002",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled: 2002",
+    "Bottles: 240"
+   ],
+   "keep": [],
+   "source": "Rum X 16226"
+  },
+  {
+   "bottle": "The Real McCoy 3",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Filtration: charcoal, once"
+   ],
+   "keep": [],
+   "source": "PM Spirits"
+  },
+  {
+   "bottle": "Tosba artisanal mezcal distillery Dakabend Blanco",
+   "old": "374364a743964684",
+   "facts": [
+    "Distilled by: Edgar and Elisandro González",
+    "Made at: San Cristóbal Lachirioag, Sierra Norte",
+    "Fermentation: wild yeast, about 10 days in open pine vats",
+    "Distillation: twice in a copper pot still",
+    "Filtration: not chill-filtered"
+   ],
+   "keep": [],
+   "source": "label; Skurnik"
+  },
+  {
+   "bottle": "Travellers Compagnie des Indes Belize 2005",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Casks: single cask BL14",
+    "Distilled: 2005",
+    "Bottles: 293"
+   ],
+   "keep": [],
+   "source": "Rum X 204"
+  },
+  {
+   "bottle": "TSO'OK Oaxacan Mountain Rum",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled by: Brigida and her son",
+    "Made at: near Totontepec, Sierra Mixe",
+    "Milling: horse-drawn press",
+    "Fermentation: plastic tubs and partly buried clay pots",
+    "Distillation: copper still about 60 years old"
+   ],
+   "keep": [],
+   "source": "TSO'OK"
+  },
+  {
+   "bottle": "The Nectar Of The Daily Drams Uitvlugt 1998",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled: 1998"
+   ],
+   "keep": [],
+   "source": "Rum X 3985"
+  },
+  {
+   "bottle": "Velier Beenleigh Alex Webb Edition (Magnum) 2015",
+   "old": "8a23ae46dd1a4746",
+   "facts": [
+    "Distillation: column still, then a copper pot still",
+    "Distilled: 2015",
+    "Bottled: 2024",
+    "Good to know: from the second Magnum series, with a label photo taken by Alex Webb in Haiti in 1979"
+   ],
+   "keep": [],
+   "source": "label; Rum X 21822"
+  },
+  {
+   "bottle": "Worthy Park 109",
+   "old": "23c4e4fc307c1815",
+   "facts": [
+    "Marque: WPL (aged) and WPE (unaged)",
+    "Fermentation: estate molasses, up to 3 weeks",
+    "Distillation: copper double retort pot still",
+    "Blend: WPL aged 3 years in ex-bourbon with unaged WPE"
+   ],
+   "keep": [],
+   "source": "label; The Lone Caner; Rum X 9767"
+  },
+  {
+   "bottle": "Worthy Park Aficianados Group XXX/Five Saint Catherine Jamaica 2018",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled: 2018",
+    "Bottles: 400"
+   ],
+   "keep": [],
+   "source": "Rum X 23077"
+  },
+  {
+   "bottle": "Worthy Park Doctor Bird Jamaica Rum",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Blend: up to 6 years old"
+   ],
+   "keep": [],
+   "source": "The Lone Caner"
+  },
+  {
+   "bottle": "Worthy Park Rum-Bar Silver",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: WPL, WPEL and WPE",
+    "Additives: none"
+   ],
+   "keep": [],
+   "source": "The Lone Caner; Skurnik"
+  },
+  {
+   "bottle": "Ypioca Reserva Cachaça",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Casks: 2 years in balsam wood vats"
+   ],
+   "keep": [],
+   "source": "Hotaling & Co."
+  },
+  {
+   "bottle": "The Rums of México – \"Caldo\"",
+   "old": "22996abae1b29a90",
+   "facts": [
+    "Distilled by: Orlando Vásquez, since 2015",
+    "Made at: Tlaltetela, Veracruz",
+    "Cane: 290 and CP421, grown at 800 m",
+    "Distillation: four-plate continuous copper still, wood-fired"
+   ],
+   "keep": [],
+   "source": "label; PM Spirits"
+  },
+  {
+   "bottle": "The Rums of México – Melaza Con Muck",
+   "old": "599826b582ac81aa",
+   "facts": [
+    "Distilled by: Pedro Andrés Barba and Jorge Nájera, Satvrnal",
+    "Made at: Zapopan",
+    "Fermentation: Grade A light molasses with two-year-old fruit muck, 15 days",
+    "Distillation: copper hybrid still"
+   ],
+   "keep": [],
+   "source": "label; PM Spirits"
+  },
+  {
+   "bottle": "El Amparo Rum Ron Equatorial",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Distilled by: Carlos Baque Zorrilla",
+    "Made at: Jipijapa, Manabí",
+    "Cane: Cubana Negra",
+    "Fermentation: native yeast, 5 to 7 days in 1,000 to 3,000 liter vats",
+    "Distillation: once in a 500 liter copper pot still with a short column, off at about 60%",
+    "Bottles: 4,300"
+   ],
+   "keep": [],
+   "source": "PM Spirits"
+  },
+  {
+   "bottle": "Worthy Park Single Barrel Series: Skurnik 9th Floor Selection",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: WPE-CJN",
+    "Esters: up to 800 g/hLAA",
+    "Cane: 100% cane juice",
+    "Fermentation: 2 to 3 weeks",
+    "Distillation: Forsyths double retort pot still",
+    "Distilled: 2024",
+    "Bottles: 654"
+   ],
+   "keep": [],
+   "source": "Skurnik; The Lone Caner; Rum X 24913"
+  },
+  {
+   "bottle": "Long Pond STC❤️E (2018)",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: STC❤️E",
+    "Esters: 550 to 700 g/hLAA",
+    "Distilled: 2018",
+    "Bottles: 4,446"
+   ],
+   "keep": [],
+   "source": "Rum X 1067"
+  },
+  {
+   "bottle": "Cambridge Jamaica Pure Single Rum 2010 STC❤️E",
+   "old": "5ea86df30799c0ee",
+   "facts": [
+    "Distilled by: Long Pond, in the style of Cambridge Estate (closed 1947)",
+    "Marque: STC❤️E",
+    "Esters: 550 to 700 g/hLAA",
+    "Casks: angel's share over 55%",
+    "Distilled: 2010",
+    "Bottles: 4,900"
+   ],
+   "keep": [],
+   "source": "label; Rum X 13414"
+  },
+  {
+   "bottle": "Warehouse #1 Overproof Rum NYE/WK",
+   "old": "d552d72748a0c3ab",
+   "facts": [
+    "Marque: NYE/WK, named for Winston Kennedy",
+    "Esters: 1,500 to 1,600 g/hLAA",
+    "Fermentation: long and wild",
+    "Additives: none"
+   ],
+   "keep": [],
+   "source": "label; Rum X 10891"
+  },
+  {
+   "bottle": "Hampden LROK Jamaica Single Rum",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: LROK",
+    "Esters: 350 to 400 g/hLAA"
+   ],
+   "keep": [],
+   "source": "Flask Wines; Rum X 14554"
+  },
+  {
+   "bottle": "Hampden Habitation Velier White LROK 2018",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Marque: LROK",
+    "Esters: 350 to 400 g/hLAA",
+    "Distilled: 2018",
+    "Bottles: 2,148"
+   ],
+   "keep": [],
+   "source": "Rum X 1050"
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #13: Union",
+   "old": "17f86645840d3cf4",
+   "facts": [
+    "Casks: 2 years on Réunion, then 4 years in the UK",
+    "Additives: none",
+    "Distilled: 2017",
+    "Bottled: 2023",
+    "Bottles: 267 (37.5 cl)",
+    "Good to know: 5% of profits go to Globice, for whales on Réunion"
+   ],
+   "keep": [],
+   "source": "label; Rum X 21028"
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #15: Ethereal",
+   "old": "102d2dfb2ae5e861",
+   "facts": [
+    "Blend: by Peter Holland",
+    "Additives: none",
+    "Distilled: 2021"
+   ],
+   "keep": [],
+   "source": "label; Raising Glasses"
+  },
+  {
+   "bottle": "Raising Glasses Folklore Series #3: The Moongazer",
+   "old": "ac29b913290cdbbd",
+   "facts": [
+    "Distillation: Versailles single wooden pot still",
+    "Casks: aged in the UK",
+    "Additives: color",
+    "Distilled: 2012",
+    "Bottled: 2022, release 11",
+    "Bottles: 475",
+    "Good to know: 5% of profits go to Blossoms of Guyana"
+   ],
+   "keep": [],
+   "source": "label; Rum X 13993"
+  },
+  {
+   "bottle": "Mater Rum “Purple & Yellow” Cane",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Cane: purple and yellow, cut by hand from March to June",
+    "Fermentation: wild yeast, 72 to 96 hours",
+    "Distillation: copper pot still in a water bath",
+    "Casks: rested in steel",
+    "Distilled: 2024",
+    "Batch: 2",
+    "Bottles: 1,000",
+    "Good to know: Alma was founded in 2021"
+   ],
+   "keep": [],
+   "source": "Rhum Attitude; Rum X 22316"
+  },
+  {
+   "bottle": "Ten To One Caribbean White Rum",
+   "old": "02e8a6b2f0bca71e",
+   "facts": [
+    "Blend: unaged column still rum from the Dominican Republic, high ester pot still rum from Jamaica",
+    "Additives: none"
+   ],
+   "keep": [],
+   "source": "label; Rum X 13698"
+  },
+  {
+   "bottle": "Ferroni Rhum Cabo Verde Reposé en Dame-Jeanne No. 11",
+   "old": "428b6f726db0de82",
+   "facts": [
+    "Distillation: in Cape Verde, then again by Ferroni in Provence",
+    "Casks: rested in glass demijohns"
+   ],
+   "keep": [],
+   "source": "label"
+  },
+  {
+   "bottle": "The Colors of Rum Itineraries Collection: Trinidad 2010",
+   "old": "91aa16abaddda5d7",
+   "facts": [
+    "Distilled by: Trinidad Distillers (Angostura)",
+    "Casks: single cask 1, aged in Trinidad",
+    "Distilled: 2010",
+    "Bottled: 2025",
+    "Bottles: 250"
+   ],
+   "keep": [],
+   "source": "label; Rum X 25080"
+  },
+  {
+   "bottle": "Isautier Agent Double Fusion Rhum Blanc de Dégustation",
+   "old": "6dd50d57bf6a54c5",
+   "facts": [
+    "Fermentation: molasses and cane juice together",
+    "Distillation: column still, to 89%",
+    "Casks: rested for 2½ years"
+   ],
+   "keep": [],
+   "source": "label; Rum X 22903"
+  },
+  {
+   "bottle": "Alambique Serrano Blend #7: Muertos Vivientes",
+   "old": "082c2c1977514ccb",
+   "facts": [
+    "Made at: Santa María Tlalixtac",
+    "Cane: Java, organic",
+    "Fermentation: wild yeast in stainless steel and pine",
+    "Blend: 55% pot still rum aged 22 months in new French oak in a dry cellar; 45% Krassel still rum aged 25 months in ex-bourbon in a humid cellar; angel's share 8%",
+    "Bottled: January 2025, for Night on Earth",
+    "Bottles: 240"
+   ],
+   "keep": [],
+   "source": "label; alambiqueserrano.com"
+  },
+  {
+   "bottle": "Bardstown Bourbon Collaborative Series: Foursquare",
+   "old": "4a91ffea7feb1606",
+   "facts": [
+    "Casks: finished for 23 months in Foursquare rum barrels",
+    "Bottled: released April 2023"
+   ],
+   "keep": [],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Bourbon Origin Series Bottled-In-Bond",
+   "old": "3f47fe3b7aca55c0",
+   "facts": [
+    "Bottled: released January 2023"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: Bourbon Pursuit",
+   "old": "6d27306cc68c8226",
+   "facts": [
+    "Sourced from: Ontario, Kentucky and Tennessee"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "label"
+  },
+  {
+   "bottle": "Bardstown Collaboration Series: West Virginia Great Barrel Co.",
+   "old": "c5630b978ff6c75c",
+   "facts": [
+    "Sourced from: Indiana and Ontario",
+    "Casks: the rye spent 10 weeks in toasted cherry oak before the Canadian whisky was added",
+    "Blend: 6-year-old Indiana rye (95% rye, 5% malted barley) and 12-year-old Ontario corn whisky (100% corn)",
+    "Bottled: released November 2022"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Discovery #10",
+   "old": "c1ed6ad271a59b31",
+   "facts": [
+    "Bottled: released June 2023"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Discovery #11",
+   "old": "c1ed6ad271a59b31",
+   "facts": [
+    "Sourced from: undisclosed Kentucky distilleries; the 6-year-old is Bardstown's own",
+    "Bottled: released October 2023"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Origin Series Bourbon",
+   "old": "c1ed6ad271a59b31",
+   "facts": [
+    "Bottled: released January 2023"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bardstown Origin Series Rye",
+   "old": "c1ed6ad271a59b31",
+   "facts": [
+    "Casks: finished in barrels built from toasted cherry and toasted American oak staves",
+    "Blend: 5 years 8 months old",
+    "Bottled: released January 2023"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Bomberger's Declaration Kentucky Straight Bourbon",
+   "old": "f571aedd62ced6a0",
+   "facts": [
+    "Mash bill: includes malted rye. Michter's does not publish the percentages, so these are unofficial",
+    "Casks: Chinquapin oak dried in the open for 3 years, then toasted and charred"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Michter's; Breaking Bourbon"
+  },
+  {
+   "bottle": "Buffalo Trace Bourbon",
+   "old": "699ef1cbb6bd0ad2",
+   "facts": [
+    "Mash bill: undisclosed. Buffalo Trace's mash bill no. 1, thought to be 10% rye or less"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Buzzard's Roost Char #1 Bourbon",
+   "old": "744a82ccc3abcb8a",
+   "facts": [
+    "Sourced from: undisclosed distilleries",
+    "Casks: a few weeks in a second new white oak barrel with a light no. 1 char"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "Buzzard's Roost; Breaking Bourbon"
+  },
+  {
+   "bottle": "E. H. Taylor Single Barrel Bottled-In-Bond 12 Year",
+   "old": "3857b39c4375ebee",
+   "facts": [
+    "Mash bill: undisclosed. Buffalo Trace's mash bill no. 1, thought to be 10% rye or less"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Elijah Craig Barrel Proof Y324",
+   "old": "e0346bbd0d4b8c00",
+   "facts": [
+    "Batch: Y324. No published batch at 132 proof was found"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Ezra Brooks Cask Strength Single Barrel Bourbon",
+   "old": "06af3187b0c8339a",
+   "facts": [
+    "Distilled by: Heaven Hill",
+    "Bottled by: Lux Row Distillers"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Holladay Soft Red Winter Wheat Bottled-In-Bond",
+   "old": "6a52a69464d489f4",
+   "facts": [
+    "Made at: Weston, Missouri",
+    "Good to know: owned by McCormick Distilling"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Jameson",
+   "old": "48e81bc6c0e54094",
+   "facts": [
+    "Made at: Midleton, County Cork",
+    "Distillation: three times",
+    "Blend: single pot still whiskey (malted and unmalted barley) with grain whiskey"
+   ],
+   "keep": [],
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Larceny Barrel Proof Bourbon",
+   "old": "71c007d84214761f",
+   "facts": [
+    "Batch: A123, by its strength",
+    "Bottled: released January 2023"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Linkumpinch Kentucky Straight Bourbon Whiskey (Justin's House of Bourbon \"Stay Wheated\")",
+   "old": "f224caa0c3ea65a1",
+   "facts": [
+    "Distilled by: Dueling Grounds, Franklin, Kentucky"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "Dueling Grounds"
+  },
+  {
+   "bottle": "Michter's 10 Year Kentucky Straight Bourbon",
+   "old": "59badebf679d3e5a",
+   "facts": [
+    "Mash bill: Michter's does not publish it, so these percentages are unofficial",
+    "Casks: single barrel, aged in heated warehouses"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Michter's"
+  },
+  {
+   "bottle": "Michter's US 1 Barrel Strength Bourbon",
+   "old": "6419e5f2db46604b",
+   "facts": [
+    "Mash bill: Michter's does not publish it, so these percentages are unofficial",
+    "Casks: toasted before charring, single barrel",
+    "Entry proof: 103",
+    "Strength: an estimate, from a published barrel at 111.2 proof"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Michter's"
+  },
+  {
+   "bottle": "Michter's US 1 Kentucky Straight Bourbon",
+   "old": "ef2e715c40638e68",
+   "facts": [
+    "Mash bill: Michter's does not publish it, so these percentages are unofficial",
+    "Casks: toasted before charring",
+    "Blend: 20 barrels or fewer",
+    "Entry proof: 103",
+    "Filtration: chill-filtered"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Michter's; Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 117 Series: Scotch Cask Finish",
+   "old": "403e9db40ee13061",
+   "facts": [
+    "Casks: finished in sherry and wine barrels that had held Speyside Scotch",
+    "Bottled: released December 2023"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester 1870 Original Batch Whiskey",
+   "old": "ea5cffba5269fe0f",
+   "facts": [
+    "Casks: aged in heated warehouses"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Birthday Bourbon 2023",
+   "old": "95053c603dea938a",
+   "facts": [
+    "Bottled: released September 2023"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester President's Choice",
+   "old": "73a7d172b00c7299",
+   "facts": [
+    "Casks: single barrel",
+    "Strength: an estimate, since barrels run 110 to 125 proof"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Bourbon",
+   "old": "df72fced32318cc6",
+   "facts": [
+    "Strength: an estimate, since barrels run 130 to 135 proof"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Old Forester Single Barrel Barrel Strength Rye",
+   "old": "adde2182b8773b79",
+   "facts": [
+    "Strength: an estimate, from another barrel at 131.2 proof"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Old Man Winter Bourbon",
+   "old": "05a7055e38b694a5",
+   "facts": [
+    "Sourced from: Preservation and Very Olde St. Nick whiskeys, by the distillery's own account; batch 1 was sourced from Indiana, Kentucky and Tennessee"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless \"Saloon\" Single Barrel Bourbon",
+   "old": "c5dd2b1fa287fd50",
+   "facts": [
+    "Fermentation: sweet mash",
+    "Casks: new oak with a no. 3 char, single barrel",
+    "Entry proof: 107",
+    "Filtration: not chill-filtered",
+    "Strength: an estimate, from another single barrel at 109.9 proof"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless \"Vintage Gumball\" Single Barrel Rye",
+   "old": "b2a4dbfdaeaaa624",
+   "facts": [
+    "Fermentation: sweet mash",
+    "Casks: new oak with a no. 3 char, single barrel",
+    "Entry proof: 107",
+    "Filtration: not chill-filtered",
+    "Strength: an estimate, from another single barrel at 111.1 proof"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Double Oak Bourbon",
+   "old": "b84a8765b0ada935",
+   "facts": [
+    "Fermentation: sweet mash",
+    "Casks: new oak with a no. 3 char, at least 4 years, then a second new charred oak barrel",
+    "Entry proof: 107",
+    "Filtration: not chill-filtered",
+    "Strength: an estimate, from a reviewed batch at 107.4 proof"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Double Oak Rye",
+   "old": "3717adc8995d32de",
+   "facts": [
+    "Fermentation: sweet mash",
+    "Casks: new oak with a no. 3 char, then a second new charred oak barrel",
+    "Entry proof: 107",
+    "Filtration: not chill-filtered",
+    "Strength: an estimate, from a published batch at 109.5 proof"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Bourbon",
+   "old": "579efe9217e80262",
+   "facts": [
+    "Fermentation: sweet mash",
+    "Casks: new oak with a no. 3 char, at least 4 years",
+    "Entry proof: 107",
+    "Filtration: not chill-filtered",
+    "Strength: an estimate, from a reviewed small batch at 109.5 proof"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Rye",
+   "old": "ddcb6d4ce89a4a47",
+   "facts": [
+    "Fermentation: sweet mash",
+    "Casks: new oak with a no. 3 char",
+    "Entry proof: 107",
+    "Filtration: not chill-filtered",
+    "Strength: an estimate, from a reviewed small batch at 109.7 proof"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Pinhook (Justin's House of Bourbon Single Barrel Pick)",
+   "old": "61cac06d283da10b",
+   "facts": [
+    "Sourced from: MGP in Indiana and Kentucky distilleries",
+    "Strength: an estimate, since other Pinhook single barrels run 112 to 118 proof"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Rare Perfection 15 Years Old",
+   "old": "d9c24ecfd0469c32",
+   "facts": [
+    "Sourced from: an undisclosed distillery in Canada",
+    "Mash bill: undisclosed"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Rittenhouse Bottled-In-Bond Straight Rye Whisky 25 Years",
+   "old": "e2c468073ca49cb7",
+   "facts": [
+    "Casks: single barrel",
+    "Distilled: 1984"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Heaven Hill"
+  },
+  {
+   "bottle": "Stellum Rye",
+   "old": "91e43c28ce214640",
+   "facts": [
+    "Sourced from: Indiana, Tennessee and Kentucky",
+    "Mash bill: undisclosed",
+    "Blend: straight ryes"
+   ],
+   "keep": [],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Suntory Toki",
+   "old": "670f95da3bdf975e",
+   "facts": [
+    "Blend: Hakushu malt (American oak), Chita grain and Yamazaki malt (American and Spanish oak)"
+   ],
+   "keep": [],
+   "source": "House of Suntory"
+  },
+  {
+   "bottle": "Very Olde St. Nick Ancient Cask Bourbon Whiskey \"Immaculata\"",
+   "old": "556609d8ab74e3b2",
+   "facts": [
+    "Sourced from: Indiana and Kentucky",
+    "Mash bill: undisclosed",
+    "Blend: up to 15 years old",
+    "Bottled by: Preservation Distillery",
+    "Strength: an estimate, from a published batch at 118.1 proof"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Very Olde St. Nick Ancient Cask Rye Whiskey \"Faith + Conviction\"",
+   "old": "e5dee9fb0d8a18d1",
+   "facts": [
+    "Sourced from: Indiana",
+    "Mash bill: undisclosed",
+    "Bottled by: Preservation Distillery",
+    "Strength: an estimate, from a published batch at 109.2 proof"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Very Olde St. Nick Cask Strength Summer Rye Whiskey",
+   "old": "45e3c0b3c3ced191",
+   "facts": [
+    "Bottled by: Preservation Distillery",
+    "Strength: an estimate, from a published batch at 117.5 proof"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Whistlepig Piggy Back 6 Year Rye",
+   "old": "07a2d8235774f4b3",
+   "facts": [
+    "Sourced from: Canada (Alberta Distillers, not named on the label)"
+   ],
+   "keep": [
+    1
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Wild Turkey Rare Breed Barrel Proof Bourbon",
+   "old": "17ba418c1afc30d8",
+   "facts": [
+    "Blend: 6, 8 and 12 years old",
+    "Entry proof: 107 to 115"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Wilderness Trail Small Batch Bottled-In-Bond (North of Bourbon Store Pick)",
+   "old": "31064039b7e314c8",
+   "facts": [
+    "Fermentation: sweet mash",
+    "Entry proof: 110",
+    "Filtration: not chill-filtered"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Wilderness Trail"
+  },
+  {
+   "bottle": "Willett Straight Rye Whiskey",
+   "old": "2daf725bfc1866cf",
+   "facts": [
+    "Strength: an estimate, from the 4-year small batch at 111.2 proof"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Willett Rye Barrel No. 97 \"Bourbon Bonanza Benefit 2018\"",
+   "old": "c021de98863c4658",
+   "facts": [
+    "Casks: single barrel 97"
+   ],
+   "keep": [
+    0
+   ],
+   "source": "bonanza page, earlier audit"
+  },
+  {
+   "bottle": "Granor Hopper Single Barrel Cask Strength Straight Rye Whiskey",
+   "old": "1aacc0cd0edb1745",
+   "facts": [
+    "Made at: Granor Farm, Michigan",
+    "Mash bill: certified organic Hazlett rye grown at Granor",
+    "Casks: single barrel 12, 53 gallons, made in Michigan",
+    "Filtration: straight from the barrel, no water added",
+    "Distilled: 2021",
+    "Bottles: 201"
+   ],
+   "keep": [],
+   "source": "label"
+  },
+  {
+   "bottle": "Still Austin Straight Bourbon Whiskey “The Musician”",
+   "old": "18d1eaceafa5d236",
+   "facts": [
+    "Mash bill: white corn, Elbon rye and Wildfire malted barley, all grown in Texas",
+    "Distillation: 42-foot copper column still named Nancy"
+   ],
+   "keep": [],
+   "source": "Breaking Bourbon; Still Austin"
+  },
+  {
+   "bottle": "Redwood Empire Emerald Giant Cask Strength Rye Whiskey",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Sourced from: MGP in Indiana, blended with Redwood Empire's own California rye",
+    "Filtration: not chill-filtered"
+   ],
+   "keep": [],
+   "source": "Bitters & Bottles"
+  },
+  {
+   "bottle": "Peerless Single Barrel Straight Rye “Pineapple Upside-Down Cake”",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Fermentation: sweet mash",
+    "Casks: new oak with a no. 3 char, single barrel",
+    "Entry proof: 107",
+    "Filtration: not chill-filtered"
+   ],
+   "keep": [],
+   "source": "Peerless; Breaking Bourbon"
+  },
+  {
+   "bottle": "Jack Daniel's Single Barrel Barrel Proof Rye",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Casks: single barrel, at least 4 years"
+   ],
+   "keep": [],
+   "source": "Breaking Bourbon"
+  },
+  {
+   "bottle": "Barrell Seagrass",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Sourced from: Indiana, Tennessee, Kentucky and Canada",
+    "Mash bill: undisclosed",
+    "Filtration: not chill-filtered"
+   ],
+   "keep": [],
+   "source": "Barrell; Breaking Bourbon"
+  },
+  {
+   "bottle": "Barrell Whiskey Triple Rum Cask Finish",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Sourced from: Indiana, Tennessee and Canada",
+    "Mash bill: undisclosed",
+    "Casks: each whiskey was finished in rum barrels from one island",
+    "Blend: 18 to 25 years old before finishing",
+    "Filtration: not chill-filtered",
+    "Bottled: released November 2025",
+    "Bottles: 2,745"
+   ],
+   "keep": [],
+   "source": "Barrell; Breaking Bourbon"
+  },
+  {
+   "bottle": "Found North Cask Strength Whisky T8KE-04",
+   "old": "e02724ca1008b0a9",
+   "facts": [
+    "Blend: rye aged 10, 12 and 20 years; corn aged 14 and 16 years",
+    "Good to know: codenamed \"Johannes\", blended with Nick Taylor (T8KE) for r/bourbon"
+   ],
+   "keep": [],
+   "source": "label"
+  },
+  {
+   "bottle": "00 Cyril Zangs Cider Eau De Vie",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Made at: Pays d'Auge",
+    "Base: cider from over 30 apple varieties (70% bitter and bittersweet, 20% sweet, 10% sour), 10 months on its lees",
+    "Distillation: twice by Jean-Roger Groult in a 1,200 liter wood-fired copper pot still",
+    "Additives: none"
+   ],
+   "keep": [],
+   "source": "PM Spirits"
+  },
+  {
+   "bottle": "Amaro Averna",
+   "old": "2c51fb9e1e2a1121",
+   "facts": [
+    "Made at: Caltanissetta",
+    "Since: 1868, from a recipe of the monks of San Spirito Abbey",
+    "Flavored with: herbs, dried flowers, spices and licorice",
+    "Good to know: owned by ILLVA Saronno"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Amaro dell'Erborista",
+   "old": "da0c8e5669613d79",
+   "facts": [
+    "Made at: Muccia",
+    "Flavored with: mountain herbs, roots and barks, cooked over a wood fire",
+    "Filtration: none",
+    "Sweetness: honey only"
+   ],
+   "keep": [],
+   "source": "Varnelli"
+  },
+  {
+   "bottle": "Amaro dell'Etna",
+   "old": "3f7c4d83f1ce3824",
+   "facts": [
+    "Made at: Catania",
+    "Since: a 1901 recipe",
+    "Flavored with: 26 botanicals, among them bitter orange and wild plants from Etna",
+    "Casks: chestnut wood from Etna"
+   ],
+   "keep": [],
+   "source": "Agrosan; Difford's Guide"
+  },
+  {
+   "bottle": "Amaro di Angostura",
+   "old": "c19b5c19651d4062",
+   "facts": [
+    "Since: 2014",
+    "Base: neutral alcohol",
+    "Flavored with: Angostura aromatic bitters and more spices"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Amaro Nonino Quintessentia",
+   "old": "50399523a276b580",
+   "facts": [
+    "Made at: Percoto",
+    "Base: ÙE grape distillate, which replaced grappa in 1992",
+    "Flavored with: herbs",
+    "Casks: at least 12 months"
+   ],
+   "keep": [],
+   "source": "Nonino"
+  },
+  {
+   "bottle": "Amaro Sfumato Rabarbaro",
+   "old": "371348af14280bb5",
+   "facts": [
+    "Made at: Aldeno, by Antica Erboristeria Cappelletti (founded 1906)",
+    "Flavored with: rhubarb grown in Trentino, Alto Adige and Veneto, and alpine herbs"
+   ],
+   "keep": [],
+   "source": "Cappelletti; Haus Alpenz"
+  },
+  {
+   "bottle": "Amaro Sibilla",
+   "old": "fe756fe34ccd2538",
+   "facts": [
+    "Made at: Muccia",
+    "Since: 1868",
+    "Flavored with: herbs, roots and barks, cooked over a wood fire",
+    "Casks: long aging and settling",
+    "Sweetness: the family's own honey"
+   ],
+   "keep": [],
+   "source": "Varnelli"
+  },
+  {
+   "bottle": "Ancho Reyes Verde Chile Poblano Liqueur",
+   "old": "d95ea3ee0a9cc1fe",
+   "facts": [
+    "Made at: Puebla",
+    "Flavored with: poblano chiles picked green, some of them roasted over fire, then mashed and macerated"
+   ],
+   "keep": [],
+   "source": "Distiller"
+  },
+  {
+   "bottle": "Aperol",
+   "old": "cbd1950fe9da5362",
+   "facts": [
+    "Since: 1919, by the Barbieri brothers in Padua",
+    "Flavored with: 16 ingredients, among them bitter orange, gentian, cinchona and rhubarb",
+    "Sweetness: 234 g/L"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Artonic Melon",
+   "old": "d1f9c10f298b0448",
+   "facts": [
+    "Made at: Drôme Provençale"
+   ],
+   "keep": [],
+   "source": "Artonic"
+  },
+  {
+   "bottle": "Bitter Quintal Digestivo",
+   "old": "53ba8a385fb72069",
+   "facts": [
+    "Flavored with: gentian and other herbs"
+   ],
+   "keep": [],
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Branca Menta",
+   "old": "6466a0ddaaa3714a",
+   "facts": [
+    "Made at: Milan",
+    "Since: 1965",
+    "Flavored with: the 30-odd herbs and spices of Fernet-Branca, plus peppermint oil"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Bruto Americano",
+   "old": "f4db7cd373cb0ff5",
+   "facts": [
+    "Made at: Alameda, California",
+    "Flavored with: gentian, Seville orange, balsam fir and cascara sagrada, steeped hot and cold",
+    "Additives: cochineal, for color"
+   ],
+   "keep": [],
+   "source": "St. George Spirits"
+  },
+  {
+   "bottle": "Bénédictine D.O.M.",
+   "old": "aa6de72ba1131301",
+   "facts": [
+    "Made at: Fécamp",
+    "Base: neutral spirit",
+    "Flavored with: 27 herbs and spices, among them angelica, hyssop and lemon balm",
+    "Distillation: three distillations and one maceration, aged apart, then blended and aged again",
+    "Good to know: owned by Bacardi"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Campari",
+   "old": "eb021aa30596fca4",
+   "facts": [
+    "Since: 1860",
+    "Flavored with: a secret recipe, said to have 68 ingredients",
+    "Casks: none; steeped in alcohol and water for about 2 weeks"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Caravedo Pisco",
+   "old": "ad36a529eb3dd21d",
+   "facts": [
+    "Made at: Hacienda La Caravedo, Ica Valley, working since 1684",
+    "Grapes: Quebranta",
+    "Distillation: once in a copper pot still, no water added",
+    "Casks: none; pisco may not touch wood"
+   ],
+   "keep": [],
+   "source": "Distiller; earlier audit"
+  },
+  {
+   "bottle": "Chartreuse Elixir 1605",
+   "old": "79677e449347f6b5",
+   "facts": [
+    "Made at: Aiguenoire, with the plants blended by the Carthusian monks",
+    "Since: 2005",
+    "Flavored with: 130 plants"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "China-China",
+   "old": "66a4634dcf4c7427",
+   "facts": [
+    "Made at: Bigallet",
+    "Since: 1875",
+    "Base: beet alcohol",
+    "Flavored with: sweet and bitter orange peel, macerated and distilled again, with gentian and cinchona",
+    "Additives: caramel color",
+    "Good to know: owned by Giffard"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Chinola Passion Fruit",
+   "old": "0242256961e4152c",
+   "facts": [
+    "Base: neutral cane spirit",
+    "Flavored with: passion fruit from Majagual",
+    "Sweetness: cane sugar"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Christian Drouin Calvados Sélection",
+   "old": "6d91e9d3936edc2e",
+   "facts": [
+    "Made at: distilled in the Domfrontais",
+    "Base: 70% apples, 30% pears",
+    "Distillation: once in a column still",
+    "Casks: used 225 liter oak casks"
+   ],
+   "keep": [],
+   "source": "PM Spirits; Christian Drouin"
+  },
+  {
+   "bottle": "Cocchi Americano",
+   "old": "d0141f52291e0728",
+   "facts": [
+    "Since: 1891",
+    "Base: white wine from Piedmont",
+    "Flavored with: cinchona, gentian and citrus",
+    "Casks: rested for a year"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Combier Liqueur de Violette",
+   "old": "f9ad717cbef3eaae",
+   "facts": [
+    "Made at: Saumur",
+    "Base: neutral alcohol",
+    "Flavored with: violets from the Côte d'Azur",
+    "Sweetness: beet sugar",
+    "Additives: no stabilizers or preservatives"
+   ],
+   "keep": [],
+   "source": "Combier"
+  },
+  {
+   "bottle": "Cynar",
+   "old": "413b13a23ea145d4",
+   "facts": [
+    "Since: 1952",
+    "Flavored with: artichoke leaves and 12 other plants"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Dolin Blanc",
+   "old": "75320db50d2e2f7d",
+   "facts": [
+    "Made at: Chambéry",
+    "Base: Ugni Blanc white wine",
+    "Flavored with: 32 herbs",
+    "Sweetness: 130 g/L"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Dolin Dry",
+   "old": "f6a07ab9fcd2d036",
+   "facts": [
+    "Made at: Chambéry",
+    "Base: Ugni Blanc white wine",
+    "Flavored with: 15 botanicals, among them wormwood, genepy, verbena, cinchona, rose and orange peel",
+    "Sweetness: 25 g/L"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Dolin Rouge",
+   "old": "994cc952177cb760",
+   "facts": [
+    "Made at: Chambéry",
+    "Base: Ugni Blanc white wine",
+    "Flavored with: 35 herbs",
+    "Sweetness: 130 g/L"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Domaine de Canton",
+   "old": "47a4cd97c82c0a3a",
+   "facts": [
+    "Made at: Jarnac",
+    "Base: cognac",
+    "Flavored with: fresh baby ginger, Tunisian ginseng, Tahitian vanilla and Provence honey",
+    "Good to know: owned by Heaven Hill"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Dow's Fine Tawny Porto",
+   "old": "aaed65d4243fc29d",
+   "facts": [
+    "Made at: Pinhão, aged in Vila Nova de Gaia",
+    "Blend: about 3 years old",
+    "Good to know: owned by the Symington family"
+   ],
+   "keep": [],
+   "source": "Fells (Dow's importer)"
+  },
+  {
+   "bottle": "Dry Curaçao",
+   "old": "a36a2173567dfacf",
+   "facts": [
+    "Since: 2012, by Alexandre Gabriel and David Wondrich",
+    "Flavored with: Laraha bitter orange, sweet orange and lemon peel"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Eastern Kille Genepy L’Epicea",
+   "old": "560bbc45f0c63afc",
+   "facts": [
+    "Made at: Rockford, Michigan",
+    "Flavored with: 25 botanicals, among them spruce tips from Michigan forests"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Fernet Branca",
+   "old": "292da2a5cdca164b",
+   "facts": [
+    "Made at: Milan",
+    "Since: 1845",
+    "Flavored with: about 30 roots and herbs"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Galliano L'Autentico",
+   "old": "7a900653656facf9",
+   "facts": [
+    "Made at: Chieri, by Maraschi & Quirici",
+    "Since: 1896, by Arturo Vaccari in Livorno",
+    "Flavored with: about 30 botanicals, among them vanilla and star anise"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Giffard Crème de Cacao",
+   "old": "8187810595b287f8",
+   "facts": [
+    "Made at: Avrillé",
+    "Flavored with: distilled cocoa beans",
+    "Good to know: this is the brown version"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Grand Marnier",
+   "old": "259398ad615b8d2f",
+   "facts": [
+    "Since: 1880",
+    "Base: 51% cognac, about 3 years old on average",
+    "Flavored with: bitter orange peel",
+    "Sweetness: 214 g/L"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Hendrick's Gin",
+   "old": "66b92b374266a710",
+   "facts": [
+    "Made at: Girvan",
+    "Flavored with: juniper, angelica, coriander, cubeb, orris, chamomile, caraway, elderflower, meadowsweet, lemon and orange peel; rose and cucumber are added after distilling",
+    "Distillation: Bennett pot still and Carter-Head still"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Henriques & Henriques Madeira",
+   "old": "5b1ced60a5ced21e",
+   "facts": [
+    "Fermentation: the wine is heated to about 45°C for 90 days before aging"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Licor 43",
+   "old": "62be4e7d47adc5ba",
+   "facts": [
+    "Made at: Cartagena",
+    "Flavored with: 43 herbs, fruits and spices, among them citrus, vanilla, coriander and tea"
+   ],
+   "keep": [],
+   "source": "Licor 43; Difford's Guide"
+  },
+  {
+   "bottle": "Lillet Blanc",
+   "old": "33cbbc770b0d059d",
+   "facts": [
+    "Made at: Podensac",
+    "Base: 85% Sémillon and Sauvignon Blanc wine, 15% fruit liqueurs",
+    "Flavored with: sweet, bitter and green oranges, and cinchona"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Lillet Rosé",
+   "old": "019fce4ef77f92be",
+   "facts": [
+    "Made at: Podensac",
+    "Since: 2012",
+    "Base: Sémillon, Sauvignon Blanc and Muscat wine with fruit liqueurs and a little Lillet Rouge",
+    "Flavored with: sweet and bitter orange peel, and cinchona"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Limoncello",
+   "old": "d94f275d462f659b",
+   "facts": [
+    "Base: neutral spirit",
+    "Flavored with: lemon peel"
+   ],
+   "keep": [],
+   "source": "homemade"
+  },
+  {
+   "bottle": "Linie Aquavit",
+   "old": "bb6299e58377b52a",
+   "facts": [
+    "Base: potato spirit",
+    "Flavored with: caraway, dill, anise, fennel and coriander",
+    "Casks: shipped across the equator twice"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Lo-Fi Gentian Amaro",
+   "old": "8f78547f93145723",
+   "facts": [
+    "Made at: Napa",
+    "Base: California white wine fortified with grape spirit",
+    "Flavored with: gentian, anise, cinchona, orange oil, hibiscus, grapefruit, ginger and rosewood"
+   ],
+   "keep": [],
+   "source": "Lo-Fi Aperitifs"
+  },
+  {
+   "bottle": "Lombardo Marsala Fine IP Ambra Dry",
+   "old": "bd07ca76a3e58d87",
+   "facts": [
+    "Grapes: Grillo, with some Inzolia and Catarratto",
+    "Casks: over 15 months"
+   ],
+   "keep": [],
+   "source": "Vino Fino"
+  },
+  {
+   "bottle": "Lustau Amontillado Los Arcos",
+   "old": "3a206da9041581ec",
+   "facts": [
+    "Casks: about 4 years under flor, then about 4 years with air"
+   ],
+   "keep": [],
+   "source": "Skurnik"
+  },
+  {
+   "bottle": "Luxardo Maraschino",
+   "old": "ecb0c5ded6b96863",
+   "facts": [
+    "Made at: Torreglia",
+    "Flavored with: marasca cherries and their crushed pits, distilled together"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Mathilde Crème de Cassis",
+   "old": "6a14411f0276261b",
+   "facts": [
+    "Flavored with: Noir de Bourgogne blackcurrants from Burgundy and Royal de Naples from the Loire, infused in alcohol",
+    "Additives: no stabilizers or preservatives"
+   ],
+   "keep": [],
+   "source": "Maison Ferrand; La Maison du Whisky"
+  },
+  {
+   "bottle": "Midori Melon",
+   "old": "5f4f54dd3f9ffd80",
+   "facts": [
+    "Since: 1964 in Japan as Hermes, 1978 as Midori",
+    "Flavored with: Yubari and musk melons from Japan"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Nixta Licor de Elote",
+   "old": "9ad4fdf97c847af7",
+   "facts": [
+    "Made at: Destilería y Bodega Abasolo",
+    "Flavored with: cacahuazintle corn from the foot of Nevado de Toluca, cooked with lime (nixtamalized)"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Pimm's No. 1",
+   "old": "4d70bd701711330d",
+   "facts": [
+    "Since: 1823, by James Pimm in London",
+    "Base: gin",
+    "Flavored with: herbs, spices and fruit",
+    "Good to know: owned by Diageo"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Quinta de la Rosa White Porto",
+   "old": "3c4284f703571e44",
+   "facts": [
+    "Made at: Pinhão, aged at the estate in the Douro",
+    "Grapes: Viosinho, Gouveio, Rabigato and Malvasia Fina",
+    "Sweetness: 25 g/L"
+   ],
+   "keep": [],
+   "source": "Grape to Glass"
+  },
+  {
+   "bottle": "Reyka Vodka",
+   "old": "720e075b39ef5f2d",
+   "facts": [
+    "Made at: Borgarnes",
+    "Base: barley spirit",
+    "Distillation: Carter-Head copper still",
+    "Filtration: lava rock",
+    "Good to know: made with water from the Grábrók spring"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Rothman & Winter Orchard Apricot",
+   "old": "6ffab45f362b70e5",
+   "facts": [
+    "Made at: Destillerie Purkhart",
+    "Flavored with: juice and eau-de-vie of Klosterneuburger apricots"
+   ],
+   "keep": [],
+   "source": "Haus Alpenz"
+  },
+  {
+   "bottle": "Sathenay Crème de Banane",
+   "old": "719df1cae6ecf2af",
+   "facts": [
+    "Flavored with: bananas"
+   ],
+   "keep": [],
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "St. Elizabeth Allspice Dram",
+   "old": "818c6cabc8ff565b",
+   "facts": [
+    "Base: Jamaican pot still rum",
+    "Flavored with: allspice (pimento) berries"
+   ],
+   "keep": [],
+   "source": "Haus Alpenz"
+  },
+  {
+   "bottle": "St. Germain",
+   "old": "47321fa88aaa96f2",
+   "facts": [
+    "Base: eau-de-vie from Chardonnay and Gamay",
+    "Flavored with: fresh elderflowers, macerated within 48 hours of picking",
+    "Sweetness: 180 g/L"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Suze",
+   "old": "8812d4644ec6e7f1",
+   "facts": [
+    "Since: 1889",
+    "Flavored with: fresh gentian root, macerated and then distilled twice",
+    "Casks: 18 months in used casks"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Tempus Fugit Crème de Moka",
+   "old": "e25267a246a16a5c",
+   "facts": [
+    "Base: neutral eau-de-vie",
+    "Flavored with: distilled and cold-brewed coffee from southern Ethiopia",
+    "Sweetness: cane sugar",
+    "Good to know: based on a recipe from 1755"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Tempus Fugit Crème de Noyaux",
+   "old": "3f8ecfa887e8fce0",
+   "facts": [
+    "Flavored with: distilled apricot and cherry pit kernels, and bitter almonds",
+    "Additives: cochineal, for color"
+   ],
+   "keep": [],
+   "source": "Difford's Guide"
+  },
+  {
+   "bottle": "Valdespino El Candado PX",
+   "old": "e3fe4039b0e11ec8",
+   "facts": [
+    "Grapes: 100% Pedro Ximénez, dried in the sun for at least two weeks",
+    "Casks: three criaderas and a solera",
+    "Sweetness: 405 g/L"
+   ],
+   "keep": [],
+   "source": "Grape to Glass"
+  },
+  {
+   "bottle": "Yellow Chartreuse",
+   "old": "1e685cda46f40612",
+   "facts": [
+    "Since: 1840",
+    "Flavored with: 130 plants, blended by the Carthusian monks",
+    "Additives: none, the color comes from the plants"
+   ],
+   "keep": [],
+   "source": "Chartreuse"
+  },
+  {
+   "bottle": "Yuzu Dry Curaçao",
+   "old": "dcb3c037f10685f0",
+   "facts": [
+    "Flavored with: yuzu and bitter orange peel"
+   ],
+   "keep": [],
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Zirbenz Stone Pine Liqueur",
+   "old": "e96fb14e5ad713f1",
+   "facts": [
+    "Base: eau-de-vie",
+    "Flavored with: young cones of the Arolla stone pine, picked fresh at high altitude",
+    "Good to know: Josef Hofer has distilled since 1797"
+   ],
+   "keep": [],
+   "source": "Haus Alpenz; Difford's Guide"
+  },
+  {
+   "bottle": "Brennivín",
+   "old": "fe41d3259a97e1a6",
+   "facts": [
+    "Since: 1935",
+    "Flavored with: caraway, in a basket during the second distillation",
+    "Filtration: not chill-filtered"
+   ],
+   "keep": [],
+   "source": "Skurnik"
+  },
+  {
+   "bottle": "Oxford Botanic Garden Physic Gin",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Since: 2018",
+    "Flavored with: 25 botanicals, among them wormwood, rue and sweet woodruff"
+   ],
+   "keep": [],
+   "source": "Master of Malt"
+  },
+  {
+   "bottle": "Très Pomme de Christian Drouin",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Made at: Pays d'Auge",
+    "Casks: chosen from casks two years old",
+    "Bottles: about 900"
+   ],
+   "keep": [],
+   "source": "La Maison du Whisky; Astor"
+  },
+  {
+   "bottle": "Cheoum Cheoreom",
+   "old": "c654e1d595b7e57b",
+   "facts": [
+    "Base: rice and tapioca spirit",
+    "Sweetness: xylitol"
+   ],
+   "keep": [],
+   "source": "earlier audit"
+  },
+  {
+   "bottle": "Pantalones Tequila Blanco",
+   "old": "8f9afb6cd180ab64",
+   "facts": [
+    "Made at: Amatitán, in a certified organic family distillery",
+    "Good to know: founded by Matthew and Camila McConaughey in 2023"
+   ],
+   "keep": [],
+   "source": "PR Newswire; Distiller"
+  },
+  {
+   "bottle": "Por Siempre Sotol",
+   "old": "e3b0c44298fc1c14",
+   "facts": [
+    "Made at: Janos, by sixth-generation distillers",
+    "Agave: wild plants 8 to 15 years old, cut so that the plant grows back",
+    "Cooking: roasted underground for 3 to 4 days",
+    "Milling: crushed with axes",
+    "Fermentation: wild, 4 to 8 days in open vats",
+    "Distillation: twice in copper pot stills"
+   ],
+   "keep": [],
+   "source": "Mezcal Reviews; Skurnik"
+  },
+  {
+   "bottle": "Seoul Night",
+   "old": "7a5e98561591367f",
+   "facts": [
+    "Base: golden plums (maesil) in neutral cane spirit",
+    "Flavored with: juniper berries, added in the still",
+    "Distillation: twice, in a vacuum still",
+    "Sweetness: honey from Jeju Island"
+   ],
+   "keep": [],
+   "source": "Cream Wine Company"
+  },
+  {
+   "bottle": "Tequila Ocho Plata",
+   "old": "891fe1a5545139d5",
+   "facts": [
+    "Distilled by: Carlos Camarena, NOM 1474",
+    "Made at: Arandas",
+    "Agave: one estate and one vintage per bottling",
+    "Cooking: stone ovens",
+    "Fermentation: wooden vats, no commercial yeast",
+    "Distillation: twice in pot stills"
+   ],
+   "keep": [],
+   "source": "BevNET; K&L"
+  },
+  {
+   "bottle": "Vago Elote Mezcal",
+   "old": "f4e3caf6ac5f836a",
+   "facts": [
+    "Distilled by: Aquilino García López",
+    "Made at: Candelaria Yegolé",
+    "Flavored with: roasted corn from the family farm, infused before the third distillation",
+    "Distillation: three times in copper",
+    "Additives: none"
+   ],
+   "keep": [],
+   "source": "Mezcal Reviews; Difford's Guide"
+  },
+  {
+   "bottle": "Sinai Mezcal Artesanal",
+   "old": "d5b419a5cb7680d2",
+   "facts": [
+    "Made at: San Dionisio Ocotepec",
+    "Cooking: conical pit oven",
+    "Fermentation: wooden vats",
+    "Distillation: twice in copper pots",
+    "Altitude: 1,670 m",
+    "Batch: 04SI"
+   ],
+   "keep": [],
+   "source": "label"
+  },
+  {
+   "bottle": "Pechotierra Ensamble",
+   "old": "4183d2711bceb18b",
+   "facts": [
+    "Distilled by: Jorge Luis Torres Casas",
+    "Made at: Laguna de Sánchez, Santiago",
+    "Cooking: conical pit oven",
+    "Milling: by hand with a wooden mallet",
+    "Fermentation: wild, started with pulque from Agave gentryi, no water added",
+    "Distillation: twice in a copper alembic",
+    "Altitude: about 1,900 m"
+   ],
+   "keep": [],
+   "source": "label; Flask Wines"
+  },
+  {
+   "bottle": "Fiesta en la Montaña",
+   "old": "a3b80b5f21e6a152",
+   "facts": [
+    "Cooking: conical pit oven",
+    "Milling: by machine",
+    "Fermentation: wild yeast in a stone tank",
+    "Distillation: clay pots",
+    "Batch: 2",
+    "Bottled: October 31, 2025",
+    "Bottles: number 46"
+   ],
+   "keep": [],
+   "source": "label"
+  },
+  {
+   "bottle": "Pechotierra Maguey Cenizo",
+   "old": "3907ce07b6725cf0",
+   "facts": [
+    "Distilled by: Jorge Luis Torres Casas",
+    "Made at: Laguna de Sánchez, Santiago",
+    "Cooking: conical pit oven",
+    "Milling: by hand with a wooden mallet",
+    "Fermentation: wild, started with pulque from Agave gentryi, no water added",
+    "Distillation: twice in a copper alembic",
+    "Altitude: about 1,900 m"
+   ],
+   "keep": [],
+   "source": "label; Flask Wines"
+  }
+ ],
+ "distilleries": {
+  "edit": [
+   {
+    "id": "clairin-pignon",
+    "field": "name",
+    "old": "Distillerie Malas Auguste (Clairin Pignon)",
+    "new": "Distillerie Meles Augustin (Clairin Pignon)",
+    "source": "Rum X 26443"
+   }
+  ],
+  "add": []
+ }
+}

@@ -149,14 +149,32 @@ function facts(b) {
   return `<dl class="t-facts">${rows.map(([l, v, sub, wide]) => `<div${wide ? ' class="wide"' : ''}><dt>${l}</dt><dd>${esc(v)}${sub && sub !== v ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('')}</dl>`;
 }
 // How it was made, from the bottle's spirit details. Empty when Lloid knows nothing beyond the distillery.
+// Notes that start with "Label: value" lines join the table; a fact about a field already there goes under it.
+const UNDER = {Distillation: 'Still', Fermentation: 'Made from', 'Mash bill': 'Mash bill', Agave: 'Agave', Casks: 'Barrel'};
+function factLines(notes) {
+  const lines = (notes || '').split('\n'), out = [];
+  while (lines.length) {
+    const m = /^([A-Z][A-Za-z ]{2,17}): (\S.*)$/.exec(lines[0]);
+    if (!m) break;
+    out.push([m[1], m[2]]);
+    lines.shift();
+  }
+  return [out, lines.join('\n').trim()];
+}
 function made(b) {
   const d = b.sd || {}, list = v => [].concat(v || []).map(x => D.opts[x] || cap(String(x).replace(/-/g, ' '))).join(', ');
   const mash = m => (m || []).map(r => r.grain + (r.pct != null ? ` ${r.pct}%` : '')).join(', ');
   const rows = [['Still', list(d.still_type)], ['Made from', list(d.fermentation_materials)], ['Agave', list(d.agave_species)], ['Mash bill', cap(mash(d.mash_bill))],
-    ...(d.blend_components || []).map((c, i) => [i ? '' : 'Blend', [c.pct != null ? c.pct + '%' : '', c.age, c.origin, c.style].filter(Boolean).join(' '), cap(mash(c.mash_bill))]),
-    ['Barrel', list(d.barrel_type)], ['Barrel fill', list(d.barrel_fill)], ['Time in barrel', d.barrel_duration], ['Aging climate', list(d.barrel_climate)]].filter(r => r[1]);
-  if (!rows.length && !d.notes) return '';
-  return `<h2>How it’s made</h2>${rows.length ? `<dl class="t-made">${rows.map(([l, v, sub]) => `<div><dt>${l}</dt><dd>${esc(v)}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}${d.notes ? `<p class="t-sm" style="white-space:pre-line">${esc(d.notes)}</p>` : ''}`;
+    ...(d.blend_components || []).map((c, i) => [i ? '' : 'Blend', [c.pct != null ? c.pct + '%' : '', (c.age || '').replace(/^(\d+) years?$/, '$1-year-old'), c.origin, c.style].filter(Boolean).join(' '), cap(mash(c.mash_bill))]),
+    ['Barrel', cap(d.barrel_type || '')], ['Barrel fill', list(d.barrel_fill)], ['Time in barrel', d.barrel_duration], ['Aging climate', list(d.barrel_climate)]].filter(r => r[1]);
+  const [known, words] = factLines(d.notes);
+  for (const [l, v] of known) {
+    const at = rows.find(r => r[0] === UNDER[l]);
+    if (at) at[2] = [at[2], cap(v)].filter(Boolean).join('. ');
+    else rows.push([l, cap(v)]);
+  }
+  if (!rows.length && !words) return '';
+  return `<h2>How it’s made</h2>${rows.length ? `<dl class="t-made">${rows.map(([l, v, sub]) => `<div><dt>${l}</dt><dd>${esc(v)}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}${words ? `<p class="t-sm" style="white-space:pre-line">${esc(words)}</p>` : ''}`;
 }
 const USES = {'Neat Only': 'For drinking neat', 'Premium Cocktail': 'For premium cocktails'};
 const shelf = b => `<div class="t-row t-stock">${HOST ? `<button class="stock-toggle ${b.st ? 'stock-toggle-on' : ''}" role="switch" aria-checked="${b.st}" aria-label="In stock" data-a="stock" data-v="${esc(b.n)}"><span class="stock-toggle-knob"></span></button>` : ''}<b>${b.st ? 'In stock' : 'Out of stock'}</b><span class="t-dim">${USES[b.use] || 'For cocktails'}</span></div>`;

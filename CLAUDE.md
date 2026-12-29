@@ -111,6 +111,8 @@ Stored in `bottle_notes.spirit_details`. Structure:
 
 Valid fermentation materials for rum: `molasses`, `cane-juice`, `cane-syrup`, `turbinado`, `piloncillo`, `dunder`, `muck`
 
+`notes` starts with facts, one per line as `Label: value`, then a blank line and Ian's own remarks. The bottle page shows the facts as rows (`factLines()` in `tasting.js`); Casks, Distillation, Fermentation and Mash bill go under the field they belong to. Labels in order: Distilled by, Made at, Sourced from, Since, Marque, Esters, Base, Flavored with, Grapes, Cane, Agave, Mash bill, Cooking, Milling, Fermentation, Distillation, Casks, Blend, Entry proof, Filtration, Sweetness, Additives, Altitude, Distilled, Batch, Bottled, Bottled by, Bottles, Strength, Good to know. Several casks in a row go in Casks. Only verified facts; an estimated strength says so. Wording: barrel types in sentence case ("New charred oak", "Ex-bourbon"), no fill for new oak, no climate on unaged spirits, ages as "7–9 years" or NAS, grains in lower case. `tools/bottle_deep_dive.json` holds the facts with their sources.
+
 When `blend_components` is present (sourced blends, collaborative series), omit the top-level `mash_bill` — the per-component mash bills in `blend_components` are the source of truth. Each component should have `pct`, `age`, `origin`, `style`, and `mash_bill`.
 
 ## Ingredient matching and "Can Make"

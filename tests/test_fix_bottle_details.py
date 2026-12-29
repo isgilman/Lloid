@@ -124,3 +124,30 @@ def test_the_real_list_is_well_formed(name):
         seen = [(c['bottle'], c[key]) for c in ch[kind]]
         assert len(seen) == len(set(seen))
         assert all(c['old'] != c['new'] for c in ch[kind])
+
+
+def test_facts_keep_ians_words_and_undo(data):
+    conn = sqlite3.connect(data / 'lloid.db')
+    conn.execute('DROP TABLE bottle_notes')
+    conn.execute("CREATE TABLE bottle_notes (bottle_name TEXT, in_stock INT DEFAULT 1, nose TEXT DEFAULT '', palate TEXT DEFAULT '', "
+                 "finish TEXT DEFAULT '', flavor_tags TEXT DEFAULT '[]', spirit_details TEXT DEFAULT '{}', updated_at TEXT)")
+    old = 'From X | my own; words'
+    conn.execute('INSERT INTO bottle_notes (bottle_name, spirit_details) VALUES (?,?)', ('C', json.dumps({'notes': old})))
+    conn.commit()
+    dump = lambda: sqlite3.connect(data / 'lloid.db').execute(
+        'SELECT bottle_name, in_stock, spirit_details FROM bottle_notes ORDER BY 1').fetchall()
+    before = dump()
+    facts = [{'bottle': 'C', 'old': fix.fingerprint(old), 'facts': ['Base: X', 'Bottles: 9'], 'keep': [1]},
+             {'bottle': 'A “B”', 'old': fix.fingerprint(''), 'facts': ['Base: Y'], 'keep': []}]     # has no notes row yet
+    changes = {'csv': [], 'details': [], 'notes': [], 'distilleries': {'edit': [], 'add': []}, 'facts': facts}
+    folder = fix.run(data, changes, True)[3]
+    got = {n: json.loads(d)['notes'] for n, _, d in dump()}
+    assert got == {'C': 'Base: X\nBottles: 9\n\nmy own; words', 'A “B”': 'Base: Y'}
+    _, left, total, _ = fix.run(data, changes, True)
+    assert total == 0 and all(x[3] for x in left)
+    fix.run(data, fix.reverse(json.loads((folder / 'changes.json').read_text())), True)
+    assert dump() == before
+    conn.execute("UPDATE bottle_notes SET spirit_details='{\"notes\": \"edited\"}' WHERE bottle_name='C'")
+    conn.commit()
+    _, left, _, _ = fix.run(data, changes, False)
+    assert ('C', 'notes', '', False) in left                       # edited since: left alone

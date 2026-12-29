@@ -6,14 +6,17 @@
     python3 tools/fix_bottle_details.py --undo FOLDER   put back what one run changed
     --list NAME.json   use another list in tools/ (bottle_details.json is the first audit,
                        bottle_answers.json is Ian's answers to what it left open,
-                       bottle_labels.json comes from approved US labels at ttbonline.gov)
+                       bottle_labels.json comes from approved US labels at ttbonline.gov,
+                       bottle_deep_dive.json has every bottle's facts in one format)
 
 A value changes only if the shelf still holds the old one, so anything edited
 since the check is left alone. Stock, Use, tasting notes, flavor tags and rankings
 are never edited. A list may also rename a bottle or merge a duplicate (`renames`,
-`merges`); notes, tags, tastings and rankings then follow the bottle. Run it on the Mac, where the live data is.
+`merges`); notes, tags, tastings and rankings then follow the bottle. `facts` rewrites
+the production notes as "Label: value" lines and keeps Ian's own remarks word for word.
+The repo is public, so a list names those remarks by position and never quotes them. Run it on the Mac, where the live data is.
 """
-import argparse, csv, json, os, sqlite3, sys, tempfile
+import argparse, csv, hashlib, json, os, sqlite3, sys, tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -71,6 +74,16 @@ def named_rows(conn, names):
     return out
 
 
+def fingerprint(text):
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def with_facts(text, c):
+    """The notes as fact lines, a blank line, then the kept parts of the old text."""
+    parts = text.split(' | ')
+    return '\n\n'.join(t for t in ('\n'.join(c['facts']), '\n'.join(parts[i] for i in c['keep'])) if t)
+
+
 def rename(conn, tables, old, new):
     for table in tables:
         for col in NAMED[table]:
@@ -108,7 +121,7 @@ def reverse(ch):
     return {**{k: [{**c, 'old': c['new'], 'new': c['old']} for c in ch[k]] for k in ('csv', 'details', 'notes')},
             'distilleries': {'edit': [{**c, 'old': c['new'], 'new': c['old']} for c in d['edit']],
                              'add': [], 'remove': d['add']},
-            'restore': ch.get('moved')}
+            'restore': ch.get('moved'), 'drop': ch.get('created', [])}
 
 
 def run(data, changes, apply):
@@ -131,7 +144,7 @@ def run(data, changes, apply):
     here = {r['Name'] for r in rows}
     now = {r['old']: r['new'] for r in changes.get('renames', []) if r['old'] not in here and r['new'] in here}
     changes = {**changes, **{k: [{**c, 'bottle': now.get(c['bottle'], c['bottle'])} for c in changes[k]]
-                             for k in ('csv', 'details', 'notes')}}
+                             for k in ('csv', 'details', 'notes', 'facts') if k in changes}}
     for c in changes['csv']:
         same = [r for r in rows if r['Name'] == c['bottle']]
         if c['field'] not in FIELDS:
@@ -179,10 +192,14 @@ def run(data, changes, apply):
                     for row in restore['before'][table]:
                         conn.execute(f"INSERT INTO {table} VALUES ({','.join('?' * len(row))})", row)
         notes = {}
-        for name in {c['bottle'] for k in ('details', 'notes') for c in changes[k]}:
+        shelf_now, created = {r['Name'] for r in rows}, []
+        for name in {c['bottle'] for k in ('details', 'notes', 'facts') for c in changes.get(k, [])}:
             row = conn.execute('SELECT spirit_details FROM bottle_notes WHERE bottle_name=?', (name,)).fetchone()
             if row:
                 notes[name] = json.loads(row[0] or '{}')
+            elif name in shelf_now:             # a shelf bottle without notes yet; the app treats it as in stock
+                notes[name] = {}
+                created.append(name)
         touched = set()
         for c in changes['details']:
             held = notes.get(c['bottle'])
@@ -195,6 +212,15 @@ def run(data, changes, apply):
                 held[c['key']] = c['new']
             touched.add(c['bottle'])
             done['details'].append(c)
+        for c in changes.get('facts', []):
+            text = (notes.get(c['bottle']) or {}).get('notes') or ''
+            if c['bottle'] not in notes or fingerprint(text) != c['old']:
+                left.append((c['bottle'], 'notes', '', text.startswith('\n'.join(c['facts']) or '\0')))
+                continue
+            new = with_facts(text, c)
+            notes[c['bottle']]['notes'] = new
+            touched.add(c['bottle'])
+            done['details'].append({'bottle': c['bottle'], 'key': 'notes', 'old': text or None, 'new': new or None})
         for c in changes['notes']:
             text = (notes.get(c['bottle']) or {}).get('notes') or ''
             if not c['old'] and c['bottle'] in notes and c['new'] not in text:      # add a line
@@ -236,9 +262,16 @@ def run(data, changes, apply):
             source = sqlite3.connect(db, timeout=20)   # reads what was there before this run
             backup_db(source, folder / 'lloid.db')
             source.close()
+            done['created'] = sorted(set(created) & touched)
+            for name in done['created']:
+                conn.execute('INSERT INTO bottle_notes (bottle_name, updated_at) VALUES (?,?)',
+                             (name, datetime.now().isoformat(timespec='seconds')))
             for name in touched:
                 conn.execute('UPDATE bottle_notes SET spirit_details=? WHERE bottle_name=?',
                              (json.dumps(notes[name], ensure_ascii=False), name))
+            for name in changes.get('drop', []):    # undo: a row this tool added, if nothing else is in it
+                conn.execute("DELETE FROM bottle_notes WHERE bottle_name=? AND in_stock=1 AND nose='' AND palate='' "
+                             "AND finish='' AND flavor_tags='[]' AND spirit_details='{}'", (name,))
             if moves['renames'] or moves['merges']:
                 names = sorted({r[k] for r in moves['renames'] for k in ('old', 'new')}
                                | {m[k] for m in moves['merges'] for k in ('keep', 'gone')})
