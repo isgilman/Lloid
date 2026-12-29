@@ -95,17 +95,17 @@ DEFAULT_PANTRY_STANDARD = [
     'basil', 'bitters', 'black walnut bitters', 'buttermilk',
     'cane syrup', 'cardamom bitters', 'chocolate bitters',
     'club soda', 'coconut cream', 'cola', 'cream', 'cucumber',
-    'demerara sugar', 'demerara syrup', 'egg', 'egg white', 'falernum',
+    'egg', 'egg white', 'falernum',
     'fees bitters', 'fresh lemon juice', 'fresh lime juice',
     'ginger ale', 'ginger beer', 'grapefruit juice', 'grenadine',
     'heavy cream', 'honey syrup', 'honey-ginger syrup', 'ice', 'jalapeño',
     'lemon juice', 'lime juice', 'mint', 'mole bitters',
     'orange bitters', 'orange juice', 'orgeat', 'pastis',
     "peychaud's bitters", 'pineapple juice', 'raspberry syrup',
-    'rich demerara syrup', 'rich simple syrup', 'rosemary',
+    'rich simple syrup', 'rich turbinado syrup', 'rosemary',
     'saline', 'saline solution', 'salt', 'simple syrup',
     'soda water', 'sparkling water', 'sugar', 'sugar cube',
-    'thyme', 'tonic water', 'water',
+    'thyme', 'tonic water', 'turbinado sugar', 'turbinado syrup', 'water',
 ]
 
 # Ingredient name → shelf styles. Used for typical strengths and shelf search links;
@@ -443,6 +443,8 @@ _METHOD_DILUTION_OZ = {
     'stir':         1.0,
     'stirred':      1.0,
     'swizzle':      0.75,
+    'swizzled':     0.75,
+    'whipped':      1.25,
     'build':        0.5,
     'built':        0.5,
     'blended':      2.0,
@@ -1172,7 +1174,7 @@ _GLASS_SHAPES = [
     ('bowl',  ('punch bowl', 'pitcher')),
     ('tiki',  ('tiki', 'coconut', 'mug', 'hurricane', 'julep')),
     ('flute', ('flute',)),
-    ('tall',  ('highball', 'collins', 'pilsner', 'fizz', 'sling', 'toddy', 'belgium')),
+    ('tall',  ('highball', 'collins', 'pilsner', 'fizz', 'sling', 'toddy', 'belgi')),
     ('coupe', ('coupe', 'nick', 'cocktail', 'martini', 'port', 'snifter')),
 ]
 # First match wins, so the strongest colourings come first.
@@ -2388,7 +2390,7 @@ def cocktails():
     style_tags = [{'value': v, 'label': l} for v, l in STYLE_TAG_DEFS if v in present_tags]
 
     # Normalize method variants so "Build"/"Built", "Stir"/"Stirred" etc. collapse
-    _method_norm = {'Build': 'Built', 'Shake': 'Shaken', 'Stir': 'Stirred'}
+    _method_norm = {'Build': 'Built', 'Shake': 'Shaken', 'Stir': 'Stirred', 'Swizzle': 'Swizzled'}
     for c in all_cocktails:
         raw = (c.get('method') or '').strip()
         c['method_norm'] = _method_norm.get(raw, raw)
