@@ -146,3 +146,11 @@ def test_tasting_flavors_become_shelf_tags(lloid, client, T):
 
     taste(client, 'Bar Rum Tags', tid='tags-test-2')
     assert client.post('/bottles/tried/shelve', json={'name': 'Bar Rum Tags'}).get_json()['tags'] == ['banana']
+
+
+def test_taste_page_carries_spirit_details(lloid, client):
+    name = lloid.load_inventory()[2]['Name']
+    lloid._db.set_bottle_note(name, spirit_details={'still_type': ['pot'], 'notes': 'Made in a shed'})
+    page = client.get('/taste').get_data(as_text=True)
+    data = json.JSONDecoder().raw_decode(page[page.index('const TASTE = ') + 14:])[0]
+    assert next(b for b in data['bottles'] if b['n'] == name)['sd'] == {'still_type': ['pot'], 'notes': 'Made in a shed'}

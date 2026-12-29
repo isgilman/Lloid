@@ -2178,15 +2178,20 @@ def _taste_page(view):
     bottles = all_bottles()
     notes, houses = _db.get_all_bottle_notes(), {d['id']: d['name'] for d in load_distilleries()}
 
+    def made(b):
+        return ((notes.get(b['Name']) if b['on_shelf'] else b) or {}).get('spirit_details') or {}
+
     def distillery(b):
-        details = (notes.get(b['Name']) if b['on_shelf'] else b) or {}
-        return ', '.join(houses.get(d, d) for d in (details.get('spirit_details') or {}).get('distilleries') or [])
+        return ', '.join(houses.get(d, d) for d in made(b).get('distilleries') or [])
     data = {
         'view': view, 'host': is_host(),
         'bottles': [{'n': b['Name'], 'c': b.get('Category') or 'Other Spirit', 's': b.get('Style', ''),
                      'o': b.get('Country', ''), 'g': b.get('Region', ''), 'a': b.get('Age', ''),
                      'v': b.get('ABV', ''), 'p': b.get('Producer', ''), 'own': b['on_shelf'], 'dis': distillery(b),
+                     'sd': made(b) if is_host() else {k: v for k, v in made(b).items() if k != 'notes'},
                      'src': b.get('sources') or {}} for b in bottles],
+        'opts': {o['value']: o['label'] for group in json.loads(_db.get_setting('custom_spirit_options', '{}')).values()
+                 for o in group},
         'rank': _tastings.orders(), 'lists': _tastings.lists(bottles),
         'verdicts': _tastings.verdicts() if is_host() else {}, 'tastings': [], 'axes': {}, 'tags': {}, 'words': [],
         'tree': json.loads((Path(app.root_path) / 'static' / 'flavor-tree.json').read_text(encoding='utf-8')),

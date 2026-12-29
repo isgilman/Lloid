@@ -67,6 +67,11 @@
 .t-facts dt { font-size: 13px; color: var(--text-sec); }
 .t-facts dd { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
 .t-facts small { display: block; font-size: 14px; font-weight: 500; color: var(--text-sec); }
+.t-made { margin: 0 0 12px; }
+.t-made div { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.t-made dt { color: var(--text-sec); font-size: 14px; }
+.t-made dd { margin: 0; overflow-wrap: anywhere; }
+.t-made small { display: block; font-size: 14px; color: var(--text-sec); }
 .t-note .t-link { min-height: 0 !important; padding: 0; }
 .t-ct { font-size: 13px; opacity: .7; }
 .t-chip b { color: var(--accent-light); }

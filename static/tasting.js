@@ -148,6 +148,16 @@ function facts(b) {
   const rows = [['Style', b.s || b.c], ['Country', b.o, b.g], ['ABV', b.v], ['Age', age], ['Distillery', b.dis, '', 1], ['Producer', same ? '' : b.p, '', 1]].filter(x => x[1]);
   return `<dl class="t-facts">${rows.map(([l, v, sub, wide]) => `<div${wide ? ' class="wide"' : ''}><dt>${l}</dt><dd>${esc(v)}${sub && sub !== v ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('')}</dl>`;
 }
+// How it was made, from the bottle's spirit details. Empty when Lloid knows nothing beyond the distillery.
+function made(b) {
+  const d = b.sd || {}, list = v => [].concat(v || []).map(x => D.opts[x] || cap(String(x).replace(/-/g, ' '))).join(', ');
+  const mash = m => (m || []).map(r => r.grain + (r.pct != null ? ` ${r.pct}%` : '')).join(', ');
+  const rows = [['Still', list(d.still_type)], ['Made from', list(d.fermentation_materials)], ['Agave', list(d.agave_species)], ['Mash bill', cap(mash(d.mash_bill))],
+    ...(d.blend_components || []).map((c, i) => [i ? '' : 'Blend', [c.pct != null ? c.pct + '%' : '', c.age, c.origin, c.style].filter(Boolean).join(' '), cap(mash(c.mash_bill))]),
+    ['Barrel', list(d.barrel_type)], ['Barrel fill', list(d.barrel_fill)], ['Time in barrel', d.barrel_duration], ['Aging climate', list(d.barrel_climate)]].filter(r => r[1]);
+  if (!rows.length && !d.notes) return '';
+  return `<h2>How it’s made</h2>${rows.length ? `<dl class="t-made">${rows.map(([l, v, sub]) => `<div><dt>${l}</dt><dd>${esc(v)}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}${d.notes ? `<p class="t-sm" style="white-space:pre-line">${esc(d.notes)}</p>` : ''}`;
+}
 function about(b, big) {
   const guesses = Object.keys(F).filter(f => (b.src || {})[f] === 'inferred' && b[F[f]]).map(f => f.toLowerCase());
   return (big ? `<h1>${esc(b.n)}</h1>` : `<b class="t-name">${esc(b.n)}</b>`) +
@@ -257,6 +267,7 @@ const V = {
     const b = bot(S.b), pl = places(b), ts = T.filter(t => t.b === b.n && !(t.old && t.x.every(x => !x.f.length && !x.r))), tags = bottleTags(b.n), mine = D.lists.filter(l => !l.auto);
     return [back(''), about(b, 1) + (HOST ? `<div class="t-stack" style="margin:16px 0"><div class="t-row"><button class="btn btn-primary t-grow" data-a="start" data-v="${esc(b.n)}">${ts.length ? 'Taste again' : 'Taste'}</button><button class="btn t-grow" data-a="rank" data-v="${esc(b.n)}">${pl.length ? 'Rank again' : 'Rank it'}</button></div>
       ${b.own ? `<a class="btn" href="/inventory?open=${encodeURIComponent(b.n)}">Open on the shelf</a>` : `<div class="t-row"><button class="btn t-grow" data-a="own" data-v="${esc(b.n)}">Add to my shelf</button><button class="btn t-grow" data-a="details" data-v="${esc(b.n)}">Edit details</button></div>`}</div>` : '') +
+      made(b) +
       (HOST ? `${tags.length ? `<h2>Tags</h2>${labels(tags)}` : ''}<h2>Tastings</h2>${ts.map(tcard).join('') || '<p class="t-dim">No tastings yet.</p>'}` : '') +
       (pl.length ? `<h2>Where it ranks</h2>${pchips(pl)}` : '') +
       (HOST && pl.length ? `${!mine.length ? '' : S.lists === b.n ? `<h2>Your lists</h2><p class="t-sm t-dim" style="margin-bottom:10px">Tap a list to put this bottle on it or take it off.</p><div class="t-wrap">${mine.map(l => { const on = l.members.includes(b.n); return `<button class="t-chip" data-a="member" data-v="${esc(l.id)}" aria-pressed="${on}">${on ? '✓' : PLUS} ${esc(l.name)}</button>`; }).join('')}</div>` : `<button class="t-link" style="margin-top:8px;display:block" data-a="lists">Change which of your lists it’s on</button>`}<button class="t-link" style="margin-top:8px" data-a="unrank">${S.sure === 'unrank' ? 'Tap again to take it out of the rankings' : 'Take out of the rankings'}</button>` : ''), ''];
