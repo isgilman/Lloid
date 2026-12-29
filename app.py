@@ -937,18 +937,35 @@ def regular_cocktails():
 
 
 def add_pro_versions():
-    """Add each recipe in tools/pro_versions.json once. A deleted one stays deleted."""
+    """Add each card and recipe in tools/pro_versions.json once. A deleted one stays deleted."""
     path = BASE_DIR / 'tools' / 'pro_versions.json'
     if not path.exists():
         return
     plan = json.loads(path.read_text(encoding='utf-8'))
     done = set(json.loads(_db.get_setting('pro_versions_added', '') or '[]'))
     before = set(done)
+    new_cards = [c for c in plan['pantry'] if f"card:{c['id']}" not in done]
+    if new_cards:
+        with _file_lock:
+            pantry = load_pantry()
+            have = {s['id'] for s in pantry['specialty']}
+            pantry['specialty'] += [{**c, 'in_stock': False, 'created_at': f'{date.today()}'}
+                                    for c in new_cards if c['id'] not in have]
+            pantry['specialty'].sort(key=lambda s: s['name'].lower())
+            save_pantry(pantry)
+        done |= {f"card:{c['id']}" for c in new_cards}
     for pro_id, regular_id in plan['links'].items():
         pro = _db.get_cocktail(pro_id)
         if pro_id not in done and pro and _db.get_cocktail(regular_id):
-            if not pro.get('pro_of'):
-                _db.save_cocktail({**pro, 'pro_of': regular_id}, note='linked as pro version')
+            # Its first draft spelled the acid out; now the juice is an ingredient with its own card.
+            for ing in pro['ingredients']:
+                if ing['name'] == 'Orange Juice' and 'acid-adjusted' in ing.get('notes', ''):
+                    ing.update(name='Orange Juice Adjusted to Lemon', notes='', type='specialty',
+                               pantry_id='orange-juice-adjusted-to-lemon')
+            if pro.get('notes', '').startswith('Draft to taste and adjust'):
+                pro['notes'] = ('A whiskey sour in which adjusted orange juice takes the place of the lemon. '
+                                'If it is thin, add 1 barspoon simple syrup.')
+            _db.save_cocktail({**pro, 'pro_of': regular_id}, note='linked as pro version')
             done.add(pro_id)
     for recipe in plan['recipes']:
         if recipe['id'] not in done and _db.get_cocktail(recipe['pro_of']):
@@ -2660,7 +2677,13 @@ def cocktail_detail(cocktail_id):
                                        if n in ing_norm or ing_norm in n), None)
         if ing['pantry_item'] and level:
             ing['source'] = 'pantry'
-        if not level and not is_premium:
+        if not ing['pantry_item']:
+            # Written by name only, or as "Pineapple Juice (acid-adjusted to lime acidity)":
+            # link the card without changing what counts as in stock.
+            adjusted = re.search(r'adjusted to (lime|lemon)', ing.get('notes') or '')
+            name = f"{ing['name']} adjusted to {adjusted[1]}" if adjusted else ing['name']
+            ing['card'] = specialty_by_name.get(normalize(name))
+        if not level and not is_premium and not ing['pantry_item']:
             # Say so when the only thing in the way is that the bottle is marked premium.
             ing['premium_option'] = stock(ing['name'], True)[1]
 

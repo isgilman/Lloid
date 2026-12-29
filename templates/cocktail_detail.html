@@ -120,6 +120,8 @@
                       title="{% if ing.pantry_item.in_stock %}In stock — click to toggle{% else %}Out of stock — click to toggle{% endif %}">
                 {% if ing.pantry_item.in_stock %}In stock{% else %}Out of stock{% endif %}
               </button>
+            {% elif ing.card %}
+              <a href="{{ url_for('pantry') }}#card-{{ ing.card.id }}" class="ing-pantry-link">{{ ing.name }}</a>
             {% elif ing.source and ing.source != 'pantry' %}
               {# Matched a bottle — search by style so all bottles in that category appear #}
               <a href="{{ url_for('inventory') }}?search={{ ing.search_term | urlencode }}" class="ing-inv-link">{{ ing.name }}</a>

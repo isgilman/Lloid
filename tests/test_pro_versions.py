@@ -5,7 +5,9 @@ import pytest
 def pros(lloid):
     """The starting pro versions, on whichever regular recipes this data has."""
     if not lloid._db.get_cocktail('ward-8-pro'):
-        lloid._db.save_cocktail({'id': 'ward-8-pro', 'name': 'Ward 8 (Acid-Adjusted)', 'ingredients': []})
+        lloid._db.save_cocktail({
+            'id': 'ward-8-pro', 'name': 'Ward 8 (Acid-Adjusted)', 'notes': 'Draft to taste and adjust: ...',
+            'ingredients': [{'name': 'Orange Juice', 'amount': '¾', 'unit': 'oz', 'notes': 'acid-adjusted to lemon strength'}]})
     lloid.add_pro_versions()
     return lloid
 
@@ -22,7 +24,6 @@ def test_pro_is_reached_from_its_regular_and_not_listed(pros, client):
 
 
 def test_untested_note_goes_once_tried(pros, client):
-    client.post('/cocktails/jungle-bird-pro/feedback', json={'tried': True}, data=None)
     pros._db.set_feedback('jungle-bird-pro', tried=True)
     assert 'Not tasted yet' not in client.get('/cocktails/jungle-bird-pro').get_data(as_text=True)
 
@@ -33,6 +34,8 @@ def test_deleted_pro_stays_deleted_and_regular_is_untouched(pros):
     pros.add_pro_versions()
     assert pros._db.get_cocktail('killdevil-punch-pro') is None
     assert pros._db.get_cocktail('killdevil-punch') == before
+    pros._db.set_setting('pro_versions_added', '[]')
+    pros.add_pro_versions()
 
 
 def test_new_pro_version_from_the_recipe_page_and_edit_keeps_the_link(pros, client):
@@ -48,3 +51,32 @@ def test_new_pro_version_from_the_recipe_page_and_edit_keeps_the_link(pros, clie
 def test_pro_shows_up_again_if_its_regular_is_deleted(pros):
     listed, found = pros.split_pro([{'id': 'a', 'pro_of': 'gone'}, {'id': 'b'}, {'id': 'c', 'pro_of': 'b'}])
     assert [c['id'] for c in listed] == ['a', 'b'] and found['b']['id'] == 'c'
+
+
+def test_prepared_juices_are_ingredients_with_their_own_card(pros, client):
+    cards = {s['id']: s for s in pros.load_pantry()['specialty']}
+    for recipe_id in ('killdevil-punch-pro', 'jungle-bird-pro', 'ward-8-pro'):
+        recipe = pros._db.get_cocktail(recipe_id)
+        linked = [i['pantry_id'] for i in recipe['ingredients'] if i.get('pantry_id')]
+        assert linked and all(i in cards for i in linked)
+        assert 'citric' not in str(recipe).lower() and 'pectinex' not in str(recipe).lower()
+        page = client.get(f'/cocktails/{recipe_id}').get_data(as_text=True)
+        assert all(f'/pantry#card-{i}' in page for i in linked)
+    assert 'citric acid' in cards['pineapple-juice-adjusted-to-lime']['recipe']
+
+
+def test_older_wording_links_to_the_card_too(pros, client):
+    pros._db.save_cocktail({'id': 'old-words', 'name': 'Old Words', 'ingredients': [
+        {'name': 'Pineapple Juice', 'amount': '1', 'unit': 'oz', 'notes': 'acid-adjusted to lime acidity'}]})
+    page = client.get('/cocktails/old-words').get_data(as_text=True)
+    pros._db.delete_cocktail('old-words')
+    assert '/pantry#card-pineapple-juice-adjusted-to-lime' in page
+
+
+def test_cards_are_added_once(pros):
+    p = pros.load_pantry()
+    p['specialty'] = [s for s in p['specialty'] if s['id'] != 'orange-juice-adjusted-to-lemon']
+    pros.save_pantry(p)
+    pros.add_pro_versions()
+    ids = [s['id'] for s in pros.load_pantry()['specialty']]
+    assert 'orange-juice-adjusted-to-lemon' not in ids and ids.count('clarified-lime-juice') == 1

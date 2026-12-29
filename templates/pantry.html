@@ -267,6 +267,18 @@ async function toggleStock(id, btn) {
   }
 }
 
+// Coming from an ingredient in a recipe: open that card's recipe
+(function() {
+  const card = location.hash.startsWith('#card-') && document.getElementById(location.hash.slice(1));
+  const recipe = card && card.querySelector('details');
+  if (!recipe) return;
+  recipe.open = true;
+  // Cards above only get their real height once drawn, so aim again after the page has settled.
+  const aim = function() { card.scrollIntoView({ block: 'center' }); };
+  aim();
+  window.addEventListener('load', function() { aim(); setTimeout(aim, 100); setTimeout(aim, 300); });
+})();
+
 // Wire up pantry staple toggles
 document.querySelectorAll('.pantry-tag-toggle').forEach(function(btn) {
   btn.addEventListener('click', function() { toggleStandard(btn); });
