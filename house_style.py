@@ -581,6 +581,12 @@ def tags(items, ingredients):
 
 # ── A whole recipe ───────────────────────────────────────────────────────────
 
+def creator(text):
+    """A place is one credit: "The Port of Call, Mystic, CT" -> "The Port of Call (Mystic, CT)".
+    Commas outside brackets separate people, so it used to be filed under three names."""
+    return re.sub(r'^([^(),]+), ([^(),]+, [A-Z]{2})$', r'\1 (\2)', plain(text))
+
+
 def recipe(data, keep_steps=False):
     """keep_steps leaves the instructions exactly as they are (Ian's own rewrites)."""
     data = dict(data)
@@ -603,6 +609,8 @@ def recipe(data, keep_steps=False):
     if about and about not in (data.get('notes') or ''):
         data['notes'] = f"{plain_end(data.get('notes'))}{about}"
     data['garnish'] = garnish(data.get('garnish'))
+    if data.get('creator'):
+        data['creator'] = creator(data['creator'])
     if (data.get('category') or '').islower():
         data['category'] = data['category'].title()
     data['tags'] = tags(data.get('tags'), data['ingredients'])

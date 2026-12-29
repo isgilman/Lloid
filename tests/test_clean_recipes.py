@@ -210,3 +210,25 @@ def test_monthly_run_waits_for_the_first_clean_up(lloid, client):
     conn.close()
     assert lloid.tidy_if_due() is True and lloid.tidy_if_due() is False
     assert client.get('/tidy').status_code == client.get('/').status_code == 200
+
+
+def test_credits(data):
+    credits = load('fix_credits')
+    fixes = [{'id': i, 'name': i, 'was': {'creator': ''}, 'set': {'creator': 'Ann (Bar, Town)'}, 'why': ''} for i in ('wrong', 'mine', 'gone')]
+    fixes.append({'id': 'keep', 'name': 'keep', 'was': {'creator': 'Someone'}, 'set': {'creator': 'Bo'}, 'why': ''})
+    conn = sqlite3.connect(data / 'lloid.db')
+    before = rows(data, 'SELECT id, name, data FROM cocktails ORDER BY id')
+    p = credits.plan(conn, data, fixes)
+    assert ([c['id'] for c in p['cocktails']], [f['id'] for f in p['held']], len(p['skipped'])) == (['wrong'], ['mine'], 1)
+    folder = clean.apply(conn, data, p, credits.NOTE)
+    assert not credits.plan(conn, data, fixes)['cocktails']
+    assert [c['id'] for c in credits.plan(conn, data, fixes, personal=True)['cocktails']] == ['mine']
+    assert clean.undo(conn, data, folder) == []
+    clean.close(conn)
+    assert rows(data, 'SELECT id, name, data FROM cocktails ORDER BY id') == before
+
+
+def test_a_bar_is_one_creator():
+    assert H.creator('The Port of Call, Mystic, CT') == 'The Port of Call (Mystic, CT)'
+    for same in ('Ann Lee, Bo Kim and Cy Poe (NoMad, NYC)', 'Ann Lee, Bo Kim', 'Ian', ''):
+        assert H.creator(same) == same
