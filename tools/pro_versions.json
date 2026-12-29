@@ -167,6 +167,12 @@
      "notes": ""
     },
     {
+     "name": "Sweet Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
      "name": "Campari",
      "amount": "¾",
      "unit": "oz",
@@ -189,8 +195,8 @@
    ],
    "instructions": "To serve up, shake with ice for 12 to 15 seconds. Double strain into a chilled coupe. To serve down, shake for 8 to 10 seconds. Double strain into a rocks glass over a large ice cube. Garnish with pineapple fronds.",
    "garnish": "Pineapple fronds",
-   "notes": "The adjusted pineapple takes the place of both the lime and the pineapple. Go down to ¾ oz for a less tart drink. A barspoon of amaro or coffee liqueur is a good riff. Up, it drinks like a daiquiri. For a clear one, clarify the pineapple first and stir instead of shaking.",
-   "rev": 2
+   "notes": "The adjusted pineapple takes the place of both the lime and the pineapple. Go down to ¾ oz for a less tart drink. A barspoon of amaro or coffee liqueur is a good riff. With the vermouth it lands between an aged daiquiri and a Negroni. It comes to about 5¾ oz, so serving up takes a large coupe. For a clear one, clarify the pineapple first and stir instead of shaking.",
+   "rev": 3
   },
   {
    "id": "paloma-pro",
