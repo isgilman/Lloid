@@ -2952,6 +2952,154 @@
      "notes": ""
     }
    ]
+  },
+  {
+   "id": "paper-plane",
+   "was": [
+    [
+     "5",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "¾",
+     "oz",
+     "Lemonn Juice"
+    ],
+    [
+     "¾",
+     "oz",
+     "Aperol"
+    ],
+    [
+     "¾",
+     "oz",
+     "Bourbon"
+    ],
+    [
+     "¾",
+     "oz",
+     "Amaro Nonino"
+    ]
+   ],
+   "was_instructions": "Shake with ice. Double strain into a chilled coupe.",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Lemon Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aperol",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Bourbon",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Amaro Nonino",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "fig-and-thistle",
+   "was": [
+    [
+     "5",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "2",
+     "dashes",
+     "Aromatic Bitters"
+    ],
+    [
+     "½",
+     "oz",
+     "Fig Leaf Syrup"
+    ],
+    [
+     "½",
+     "oz",
+     "Lemon Juice"
+    ],
+    [
+     "1",
+     "oz",
+     "Cardamaro"
+    ],
+    [
+     "1½",
+     "oz",
+     "Earl Grey Tea Washed Excellia Blanco Tequila"
+    ],
+    [
+     "1",
+     "barspoon",
+     "Honey Syrup"
+    ]
+   ],
+   "was_instructions": "Dry shake, then shake with ice. Strain into a double rocks glass over cracked ice.",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Aromatic Bitters",
+     "amount": "2",
+     "unit": "dashes",
+     "notes": "Bitter Truth"
+    },
+    {
+     "name": "Fig Leaf Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Lemon Juice",
+     "amount": "½",
+     "unit": "oz",
+     "notes": "scant"
+    },
+    {
+     "name": "Cardamaro",
+     "amount": "1",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Earl Grey-Milk Washed Blanco Tequila",
+     "amount": "1½",
+     "unit": "oz",
+     "notes": "Excellia"
+    },
+    {
+     "name": "Honey Syrup",
+     "amount": "1",
+     "unit": "barspoon",
+     "notes": ""
+    }
+   ]
   }
  ]
 }

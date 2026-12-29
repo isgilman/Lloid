@@ -1,0 +1,458 @@
+{
+ "cards": [
+  {
+   "id": "any-nut-orgeat",
+   "add": "Store in an airtight container, refrigerated, for up to 1 month."
+  },
+  {
+   "id": "avocado-oil-washed-tequila",
+   "name": [
+    "Avocado oil-washed tequila",
+    "Avocado Oil-Washed Tequila"
+   ],
+   "edits": [
+    [
+     "~6 oz/475 mL",
+     "~16 oz/475 mL"
+    ],
+    [
+     "solidify oil over night",
+     "solidify oil overnight"
+    ]
+   ]
+  },
+  {
+   "id": "banana-oleo-saccharum",
+   "name": [
+    "Banana oleo saccharum",
+    "Banana Oleo Saccharum"
+   ],
+   "edits": [
+    [
+     "dissolved' strain through",
+     "dissolved, then strain through"
+    ]
+   ]
+  },
+  {
+   "id": "banana-oloroso",
+   "edits": [
+    [
+     "1.5 mg Pectin X",
+     "1.5 mL Pectin X (such as Pectinex Ultra SP-L; the book prints mg, but this enzyme is dosed by the mL)"
+    ]
+   ]
+  },
+  {
+   "id": "cacao-infused-amaro",
+   "edits": [
+    [
+     "shaking betweek charges",
+     "shaking between charges"
+    ],
+    [
+     "black cardamom pod, crushed",
+     "black cardamom pods, crushed"
+    ]
+   ]
+  },
+  {
+   "id": "cacao-nib-infused-brandy",
+   "name": [
+    "Cacao Nib-Infused Brandy",
+    "Cacao Nib-Infused Cognac"
+   ]
+  },
+  {
+   "id": "cacao-nib-infused-blanco-tequila",
+   "name": [
+    "Cacao Nib-Infused Tequila",
+    "Cacao Nib-Infused Blanco Tequila"
+   ],
+   "description": [
+    "Cold-infused blanco tequila with cacao nibs",
+    "Blanco tequila and cacao nibs, infused in the iSi"
+   ],
+   "edits": [
+    [
+     "Source: NoMad",
+     "Source: NoMad's cacao nib-infused Cognac, made with tequila"
+    ]
+   ]
+  },
+  {
+   "id": "celery-rootinfused-blanc-vermouth",
+   "name": [
+    "Celery Root–Infused Blanc Vermouth",
+    "Celery Root-Infused Blanc Vermouth"
+   ]
+  },
+  {
+   "id": "chai-infused-cocchi-vermouth-di-torino",
+   "name": [
+    "Chai Infused Sweet Vermouth",
+    "Chai-Infused Sweet Vermouth"
+   ]
+  },
+  {
+   "id": "chai-turmeric-yogurt-syrup",
+   "edits": [
+    [
+     "Chai-Turmeric Syrup (preceding recipe)",
+     "Chai-Turmeric Syrup"
+    ],
+    [
+     "refrigerated, for up to 1 month",
+     "refrigerated, for up to 2 weeks (the book says 1 month, but opened yogurt keeps 1 to 2 weeks)"
+    ]
+   ]
+  },
+  {
+   "id": "charred-pineapple-syrup",
+   "edits": [
+    [
+     "black on\nboth",
+     "black on both"
+    ],
+    [
+     "cover with\novenproof",
+     "cover with ovenproof"
+    ],
+    [
+     "Steam in\nthe combi oven for 30 minutes at 70°C/158°F and 100 percent humidity.\nTransfer",
+     "Steam in a combi oven for 30 minutes at 70°C/158°F and 100 percent humidity, or cook sous vide at the same temperature. Transfer"
+    ],
+    [
+     "until\ncompletely",
+     "until completely"
+    ],
+    [
+     "1 part demerara\nsyrup",
+     "1 part turbinado syrup"
+    ],
+    [
+     "2 parts pineapple juice. Store in an airtight\ncontainer",
+     "2 parts of the strained pineapple. Store in an airtight container"
+    ]
+   ],
+   "source": "NoMad, scaled from 8 pineapples"
+  },
+  {
+   "id": "chicken-jus",
+   "edits": [
+    [
+     "for up to 3 days or freeze",
+     "for up to 2 days (the book says 3) or freeze"
+    ]
+   ]
+  },
+  {
+   "id": "cinnamon-orange-tea-infused-sweet-vermouth",
+   "source": "Death & Co."
+  },
+  {
+   "id": "coconut-oil-washed-bourbon",
+   "name": [
+    "Coconut oil-washed bourbon",
+    "Coconut Oil-Washed Bourbon"
+   ]
+  },
+  {
+   "id": "coffee-infused-angostura-bitters",
+   "name": [
+    "Coffee Infused Angostura Bitters",
+    "Coffee-Infused Angostura Bitters"
+   ]
+  },
+  {
+   "id": "coffee-infused-dry-vermouth",
+   "name": [
+    "Coffee Infused Dry Vermouth",
+    "Coffee-Infused Dry Vermouth"
+   ]
+  },
+  {
+   "id": "corn-syrup",
+   "edits": [
+    [
+     "This recipe need to be redone, but in the mean time, here a passable product made follow Dave Arnold's any nut orgeat",
+     "This recipe needs to be redone, but in the meantime, here is a passable version that follows Dave Arnold's any nut orgeat"
+    ]
+   ]
+  },
+  {
+   "id": "donns-remix",
+   "edits": [
+    [
+     "occassionaly",
+     "occasionally"
+    ],
+    [
+     "Let cool and string through",
+     "Let cool and strain through"
+    ]
+   ]
+  },
+  {
+   "id": "donns-spices-2",
+   "source": "Death & Co."
+  },
+  {
+   "id": "eucalyptus-bay-leaf-syrup",
+   "edits": [
+    [
+     "- 0.15 g eucalyptus oil",
+     "- 0.13 g food-grade eucalyptus oil"
+    ],
+    [
+     "it is very potent.)",
+     "it is very potent, and toxic in more than tiny amounts.)"
+    ]
+   ]
+  },
+  {
+   "id": "falernum",
+   "add": "Store in an airtight container, refrigerated, for up to 6 months."
+  },
+  {
+   "id": "falernum-bitters",
+   "description": [
+    "Tropical Standard/Sunken Harbor Club house falernum",
+    "The spiced rum base of the Falernum card, before the juice and syrups"
+   ],
+   "edits": [
+    [
+     "mortal and pestle",
+     "mortar and pestle"
+    ]
+   ],
+   "source": "Tropical Standard (p. 232)"
+  },
+  {
+   "id": "fermented-aroma",
+   "add": "Keep it at cool room temperature, let out any gas that builds up, and throw it out if it grows fuzzy mold or smells rotten. Refrigerate once strained."
+  },
+  {
+   "id": "gardenia-syrup",
+   "edits": [
+    [
+     "MAKES ~200 mL (scaled from 2 L batch)",
+     "MAKES ~350 mL (a tenth of the book's batch; the book says 2 L, but its ingredients come to more)"
+    ]
+   ]
+  },
+  {
+   "id": "grapefruit-oleo-saccharum",
+   "edits": [
+    [
+     "dissolved' strain through",
+     "dissolved, then strain through"
+    ]
+   ]
+  },
+  {
+   "id": "green-tea-syrup",
+   "edits": [
+    [
+     "- 5 g green tea",
+     "- 5 g genmaicha green tea"
+    ]
+   ]
+  },
+  {
+   "id": "green-tea-yogurt-syrup-1",
+   "edits": [
+    [
+     "Green Tea Syrup (preceding recipe)",
+     "Green Tea Syrup"
+    ],
+    [
+     "refrigerated, for up to 1 month",
+     "refrigerated, for up to 2 weeks (the book says 1 month, but opened yogurt keeps 1 to 2 weeks)"
+    ]
+   ]
+  },
+  {
+   "id": "grenadine",
+   "add": "Store in an airtight container, refrigerated, for up to 2 weeks."
+  },
+  {
+   "id": "jalape-o-infused-agave-syrup",
+   "name": [
+    "Jalapeño Infused Agave Syrup",
+    "Jalapeño-Infused Agave Syrup"
+   ]
+  },
+  {
+   "id": "jalape-o-infused-tequila",
+   "name": [
+    "Jalapeño Infused Tequila",
+    "Jalapeño-Infused Blanco Tequila"
+   ]
+  },
+  {
+   "id": "kabocha-squash-syrup-1",
+   "edits": [
+    [
+     "Kabocha Squash Water (following recipe)",
+     "Kabocha Squash Water"
+    ]
+   ]
+  },
+  {
+   "id": "kabocha-squash-syrup",
+   "edits": [
+    [
+     "refrigerated, for up to 1 week",
+     "refrigerated, for 3 to 4 days (the book says 1 week)"
+    ]
+   ]
+  },
+  {
+   "id": "lacto-strawberry-juice",
+   "add": "Keep it at cool room temperature, let out any gas that builds up, and throw it out if it grows fuzzy mold or smells rotten. Refrigerate once strained."
+  },
+  {
+   "id": "lapsang-souchong-infused-crème-de-cacao",
+   "edits": [
+    [
+     "- 10 g Lapsang",
+     "- 11 g Lapsang"
+    ]
+   ]
+  },
+  {
+   "id": "lavender-infused-honey-syrup",
+   "name": [
+    "Lavender Honey Syrup",
+    "Lavender-Infused Honey Syrup"
+   ],
+   "edits": [
+    [
+     "Let the syrup cool to room temperature and store",
+     "Let the syrup cool to room temperature, strain out the flowers, and store"
+    ]
+   ]
+  },
+  {
+   "id": "lemon-verbenainfused-buttermilk",
+   "name": [
+    "Lemon Verbena–Infused Buttermilk",
+    "Lemon Verbena-Infused Buttermilk"
+   ],
+   "edits": [
+    [
+     "Lemon Verbena Syrup (preceding recipe)",
+     "Lemon Verbena Syrup"
+    ],
+    [
+     "refrigerated, for up to 1 month",
+     "refrigerated, for up to 2 weeks (the book says 1 month, but opened buttermilk keeps about 2 weeks)"
+    ]
+   ]
+  },
+  {
+   "id": "lemongrass-syrup",
+   "name": [
+    "Lemongrass syrup",
+    "Lemongrass Syrup"
+   ]
+  },
+  {
+   "id": "lime-cordial",
+   "edits": [
+    [
+     "mali acid",
+     "malic acid"
+    ]
+   ],
+   "add": "Store in an airtight container, refrigerated, for up to 2 weeks."
+  },
+  {
+   "id": "lime-oleo-saccharum",
+   "name": [
+    "Lime oleo saccharum",
+    "Lime Oleo Saccharum"
+   ],
+   "edits": [
+    [
+     "dissolved' strain through",
+     "dissolved, then strain through"
+    ]
+   ]
+  },
+  {
+   "id": "mango-puree",
+   "name": [
+    "Mango puree",
+    "Mango Purée"
+   ],
+   "edits": [
+    [
+     "granulatd",
+     "granulated"
+    ]
+   ]
+  },
+  {
+   "id": "mushroom-broth",
+   "edits": [
+    [
+     "refrigerated, for up to 1 week",
+     "refrigerated, for 3 to 4 days (the book says 1 week)"
+    ]
+   ]
+  },
+  {
+   "id": "sarsaparilla-tincture",
+   "edits": [
+    [
+     "Dried sarsaparilla root steeped in high-proof neutral spirit for 2 weeks; strain and dilute to taste.",
+     "- 50 g dried sarsaparilla root\n- 100 g vodka or Everclear\n\nCombine in an airtight container and leave at room temperature for 10 days. Longer makes it woody and tannic. Strain. Keeps at room temperature indefinitely."
+    ],
+    [
+     "bitters are an easier options.",
+     "bitters are an easier option."
+    ]
+   ],
+   "source": "NoMad, scaled from 500 g"
+  },
+  {
+   "id": "spiced-molasses-syrup",
+   "name": [
+    "Spiced molasses syrup",
+    "Spiced Molasses Syrup"
+   ],
+   "edits": [
+    [
+     "1 start anise",
+     "1 star anise"
+    ]
+   ]
+  },
+  {
+   "id": "thai-bird-chile-infused-aperol",
+   "name": [
+    "Thai Bird Chile–Infused Aperol",
+    "Thai Bird Chile-Infused Aperol"
+   ]
+  },
+  {
+   "id": "watermelon-syrup-50-brix",
+   "name": [
+    "Watermelon syrup (50 brix)",
+    "Watermelon Syrup (50 Brix)"
+   ]
+  }
+ ],
+ "drop": {
+  "green-tea-yogurt-syrup": "Strained full-fat yogurt sweetened with green tea–infused 2:1 simple syrup"
+ },
+ "staples_with_card": [
+  "clarified grapefruit juice",
+  "clarified lemon juice",
+  "clarified lime juice",
+  "grenadine",
+  "maple shrub"
+ ]
+}
