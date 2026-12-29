@@ -203,7 +203,7 @@ Always end bulk DB scripts with those three lines. `conn.commit()` + `conn.close
 
 ## Pro versions
 
-A pro version (clarified, acid-adjusted, carbonated...) is a separate recipe whose `pro_of` holds the regular recipe's id. Only drinks that gain from it get one. Lists, counts, Mood and Surprise use `regular_cocktails()`, which leaves pro versions out; the recipe page switches between the two. `prep` holds make-ahead steps as plain lines. Clarified and acid-adjusted juices are plain ingredients linked (`pantry_id`) to their own house-made pantry card; acids, enzymes and spinning live only on that card. `tools/pro_versions.json` (cards and recipes) is added once each at startup.
+A pro version (clarified, acid-adjusted, carbonated...) is a separate recipe whose `pro_of` holds the regular recipe's id. Only drinks that gain from it get one. Lists, counts, Mood and Surprise use `regular_cocktails()`, which leaves pro versions out; the recipe page switches between the two. `prep` holds make-ahead steps as plain lines. Clarified and acid-adjusted juices are plain ingredients linked (`pantry_id`) to their own house-made pantry card; acids, enzymes and spinning live only on that card. `tools/pro_versions.json` (cards and recipes) is added once each at startup; raising a recipe's `rev` there corrects an installed one, unless Ian has edited it. Pro drinks should be clear when possible: clarified juices, stirred, never shaken.
 
 ## Key patterns to maintain
 
