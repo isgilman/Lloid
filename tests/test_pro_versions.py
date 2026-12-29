@@ -102,7 +102,7 @@ def test_a_new_rev_corrects_only_an_unedited_recipe(pros):
 
 def test_every_pro_recipe_is_complete(pros, client):
     plan = pros.json.loads((pros.BASE_DIR / 'tools' / 'pro_versions.json').read_text(encoding='utf-8'))
-    cards = {c['id']: c['name'] for c in plan['pantry']}
+    cards = {c['id']: c['name'] for c in pros.load_pantry()['specialty'] + plan['pantry']}
     for r in plan['recipes']:
         for i in r['ingredients']:
             if i.get('pantry_id'):
@@ -111,3 +111,26 @@ def test_every_pro_recipe_is_complete(pros, client):
             assert client.get(f"/cocktails/{r['id']}").status_code == 200
         if r['method'] == 'Carbonated':
             assert 'never glass' in r['prep'] and any(i['name'] == 'Water' for i in r['ingredients'])
+
+
+def test_an_approved_change_skips_an_edited_recipe(pros):
+    db = pros._db
+    plan = pros.json.loads((pros.BASE_DIR / 'tools' / 'pro_versions.json').read_text(encoding='utf-8'))
+    change = next(c for c in plan['changes'] if c['id'] == 'shipwrecked')
+    was = [{'amount': a, 'unit': u, 'name': n, 'notes': ''} for a, u, n in change['was']]
+
+    def run(ingredients):
+        db.save_cocktail({'id': 'shipwrecked', 'name': 'Shipwrecked', 'creator': 'Someone', 'year': '2020',
+                          'instructions': change['was_instructions'], 'ingredients': ingredients})
+        done = [k for k in pros.json.loads(db.get_setting('pro_versions_added')) if k != 'change:shipwrecked']
+        db.set_setting('pro_versions_added', pros.json.dumps(done))
+        pros.add_pro_versions()
+        return db.get_cocktail('shipwrecked')
+    edited = [{**was[0], 'amount': '2'}] + was[1:]
+    assert run(edited)['ingredients'] == edited
+    changed = run(was)
+    assert changed['ingredients'] == change['ingredients']
+    assert (changed['creator'], changed['year']) == ('Someone', '2020')
+    db.save_cocktail({**changed, 'ingredients': was})
+    pros.add_pro_versions()
+    assert db.get_cocktail('shipwrecked')['ingredients'] == was

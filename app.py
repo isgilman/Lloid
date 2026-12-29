@@ -982,6 +982,19 @@ def add_pro_versions():
         if untouched or (not have and recipe['id'] not in done):
             _db.save_cocktail(recipe, note='pro version')
         done |= {recipe['id'], key}
+    for change in plan.get('changes', []):
+        # Changes to standard recipes Ian approved. Applied once, and only if the recipe is still as it was.
+        key = f"change:{change['id']}"
+        have = None if key in done else _db.get_cocktail(change['id'])
+        if not have:
+            continue
+        if ([[i.get('amount'), i.get('unit'), i.get('name')] for i in have['ingredients']] == change['was']
+                and have.get('instructions') == change['was_instructions']):
+            new = {k: change[k] for k in ('ingredients', 'instructions') if k in change}
+            _db.save_cocktail({**have, **new}, note='approved change')
+        else:
+            print(f"Left {have['name']} alone: it was edited since the change was written.")
+        done.add(key)
     if done != before:
         _db.set_setting('pro_versions_added', json.dumps(sorted(done)))
 

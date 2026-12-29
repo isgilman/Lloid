@@ -107,6 +107,12 @@
    "name": "Clarified Acid-Adjusted Apple Juice",
    "description": "Clear apple juice sour enough to need no lemon",
    "recipe": "- 400 mL Fuji apple juice, strained, at room temperature\n- 1 mL Pectinex Ultra SP-L\n- 2 g malic acid per 100 mL of clear juice\n\nStir in the Pectinex and leave it alone for 30 minutes. Pour into the Spinzall rotor, no higher than its fill line, and spin in batch mode for 6–15 minutes. If it is still cloudy, spin it longer. Strain through a coffee filter.\n\nMeasure the clear juice and stir in the acid until dissolved. Fresh apple browns fast, so start clarifying as soon as it is juiced.\n\nSource: a first draft, using the Spinzall manual's pineapple method"
+  },
+  {
+   "id": "coconut-oil-washed-jamaican-rum",
+   "name": "Coconut Oil-Washed Jamaican Rum",
+   "description": "Aged Jamaican rum with the flavor of coconut and none of the cream",
+   "recipe": "- 3 oz unrefined coconut oil, melted\n- 375 mL aged Jamaican rum, such as Smith & Cross\n\nCombine in a glass container, shake to mix, and leave at room temperature for 6 hours. Freeze overnight so the oil sets. Lift out the oil and strain the rum through a coffee filter until clear.\n\nSource: a first draft, using the amounts of your coconut oil-washed bourbon"
   }
  ],
  "links": {
@@ -882,6 +888,725 @@
    ],
    "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with the brandied cherry.",
    "notes": "A whiskey sour in which adjusted orange juice takes the place of the lemon. If it is thin, add 1 barspoon simple syrup."
+  },
+  {
+   "id": "the-cask-of-pinallado-pro",
+   "pro_of": "the-cask-of-pinallado",
+   "name": "The Cask of Piñallado (Pro)",
+   "category": "Tiki",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "tiki",
+    "tropical"
+   ],
+   "garnish": "Grated nutmeg",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Pineapple Oleo",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Cinnamon Syrup",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Pineapple Juice Adjusted to Lime",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-pineapple-juice-adjusted-to-lime"
+    },
+    {
+     "name": "Amontillado Sherry",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aged St. Lucia Rum",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Pineapple-Infused Rum",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with nutmeg.",
+   "notes": "A smaller, clear version of the regular, at about 4¼ oz. There is no 151 float, because it would sit as a hot layer on a drink this size. If the pineapple rum is hazy, strain it through a coffee filter first."
+  },
+  {
+   "id": "pi-a-colada-pro",
+   "pro_of": "pi-a-colada",
+   "name": "Piña Colada (Pro)",
+   "category": "Tiki",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Coupe or Rocks",
+   "method": "Stirred",
+   "tags": [
+    "tiki",
+    "tropical"
+   ],
+   "garnish": "Pineapple fronds",
+   "ingredients": [
+    {
+     "name": "Angostura Bitters",
+     "amount": "1",
+     "unit": "dash",
+     "notes": ""
+    },
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Coconut Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "coconut-syrup"
+    },
+    {
+     "name": "Clarified Pineapple Juice Adjusted to Lime",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-pineapple-juice-adjusted-to-lime"
+    },
+    {
+     "name": "Aged 151 Rum",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": "Demerara"
+    },
+    {
+     "name": "Amontillado Sherry",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Rhum Agricole Blanc",
+     "amount": "½",
+     "unit": "oz",
+     "notes": "Rhum Clément Première Canne"
+    },
+    {
+     "name": "Coconut Oil-Washed Jamaican Rum",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "coconut-oil-washed-jamaican-rum"
+    }
+   ],
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube. Garnish with pineapple fronds.",
+   "notes": "A clear piña colada, at about 4¼ oz. The coconut comes from the washed rum and from syrup made with coconut water, so there is no cream. The same three rums as the regular, but the 151 is stirred in: floated, it would sit as a hot layer on a drink this size."
+  },
+  {
+   "id": "shipwrecked-pro",
+   "pro_of": "shipwrecked",
+   "name": "Shipwrecked (Pro)",
+   "category": "Tiki",
+   "source": "Originals",
+   "created_at": "2026-12-28",
+   "glass": "Highball",
+   "method": "Carbonated",
+   "tags": [
+    "tiki",
+    "tropical"
+   ],
+   "garnish": "Lime wheel, mint sprig",
+   "prep": "Carbonate\n1. Mix everything and chill until almost freezing.\n2. Pour into a plastic soda bottle, never glass, at most three-quarters full. A 1 L bottle holds 4 drinks. Squeeze out the air and screw on the carbonation cap.\n3. Set the regulator to 45 psi or less. Connect the gas, keep the bottle upright and shake hard for 30 seconds.\n4. Disconnect, rest 1 minute, then open slowly. Do this 3 times in all, and keep it ice cold.",
+   "ingredients": [
+    {
+     "name": "Absinthe",
+     "amount": "1",
+     "unit": "dash",
+     "notes": ""
+    },
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Angostura Bitters",
+     "amount": "2",
+     "unit": "dashes",
+     "notes": ""
+    },
+    {
+     "name": "Honey Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Pineapple Juice Adjusted to Lime",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-pineapple-juice-adjusted-to-lime"
+    },
+    {
+     "name": "Rhubarb Amaro",
+     "amount": "⅓",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aged Jamaican Rum",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aged Molasses Rum",
+     "amount": "1",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Water",
+     "amount": "2½",
+     "unit": "oz",
+     "notes": ""
+    }
+   ],
+   "instructions": "Pour the carbonated drink gently into a highball glass over 1 long, very cold ice cube. Garnish with a lime wheel and mint sprig.",
+   "notes": "Clear and sparkling. The water stands in for melting ice. Honey can leave a slight haze."
+  }
+ ],
+ "changes": [
+  {
+   "id": "the-cask-of-pinallado",
+   "was": [
+    [
+     "5",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "¼",
+     "oz",
+     "Pineapple Oleo"
+    ],
+    [
+     "½",
+     "oz",
+     "Cinnamon Syrup"
+    ],
+    [
+     "¾",
+     "oz",
+     "Lime Juice"
+    ],
+    [
+     "1",
+     "oz",
+     "Pineapple Juice"
+    ],
+    [
+     "½",
+     "oz",
+     "Amontillado Sherry"
+    ],
+    [
+     "½",
+     "oz",
+     "Aged 151 Rum"
+    ],
+    [
+     "1",
+     "oz",
+     "Aged St. Lucia Rum"
+    ],
+    [
+     "1",
+     "oz",
+     "Pineapple-Infused Rum"
+    ]
+   ],
+   "was_instructions": "Shake everything except the 151 with ice. Open pour into a hurricane glass. Fill with crushed ice and float the 151. Grate nutmeg on top.",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": "20%"
+    },
+    {
+     "name": "Pineapple Oleo",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Cinnamon Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Pineapple Juice Adjusted to Lime",
+     "amount": "1",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "pineapple-juice-adjusted-to-lime"
+    },
+    {
+     "name": "Amontillado Sherry",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aged 151 Rum",
+     "amount": "½",
+     "unit": "oz",
+     "notes": "float garnish"
+    },
+    {
+     "name": "Aged St. Lucia Rum",
+     "amount": "1",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Pineapple-Infused Rum",
+     "amount": "1",
+     "unit": "oz",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "shipwrecked",
+   "was": [
+    [
+     "1",
+     "dash",
+     "Absinthe"
+    ],
+    [
+     "5",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "2",
+     "dashes",
+     "Angostura Bitters"
+    ],
+    [
+     "½",
+     "oz",
+     "Honey Syrup"
+    ],
+    [
+     "½",
+     "oz",
+     "Lime Juice"
+    ],
+    [
+     "1½",
+     "oz",
+     "Pineapple Juice"
+    ],
+    [
+     "⅓",
+     "oz",
+     "Rhubarb Amaro"
+    ],
+    [
+     "½",
+     "oz",
+     "Aged Jamaican Rum"
+    ],
+    [
+     "1",
+     "oz",
+     "Aged Molasses Rum"
+    ]
+   ],
+   "was_instructions": "Shake with ice. Open pour into a tiki mug. Top with crushed ice and garnish with mint and lime wheel.",
+   "ingredients": [
+    {
+     "name": "Absinthe",
+     "amount": "1",
+     "unit": "dash",
+     "notes": ""
+    },
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Angostura Bitters",
+     "amount": "2",
+     "unit": "dashes",
+     "notes": ""
+    },
+    {
+     "name": "Honey Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Pineapple Juice Adjusted to Lime",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "pineapple-juice-adjusted-to-lime"
+    },
+    {
+     "name": "Rhubarb Amaro",
+     "amount": "⅓",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aged Jamaican Rum",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Aged Molasses Rum",
+     "amount": "1",
+     "unit": "oz",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "tuscan-toucan",
+   "was": [
+    [
+     "10",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "¾",
+     "oz",
+     "Grapefruit Juice"
+    ],
+    [
+     "¾",
+     "oz",
+     "Pineapple Juice"
+    ],
+    [
+     "½",
+     "oz",
+     "Don's Remix"
+    ],
+    [
+     "¾",
+     "oz",
+     "Aged 151 Rum"
+    ],
+    [
+     "1",
+     "oz",
+     "Unaged Jamaican Overproof Rum"
+    ],
+    [
+     "1½",
+     "oz",
+     "Amaro"
+    ]
+   ],
+   "was_instructions": "Flash blend all ingredients (except 151) over a few small ice. Open pour into a sling glass. Fill with crushed ice and garnish with the mint and citrus wheel. Float 151 on top.",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "10",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Don's Remix",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Pineapple Juice Adjusted to Lime",
+     "amount": "1",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "pineapple-juice-adjusted-to-lime"
+    },
+    {
+     "name": "Aged 151 Rum",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "float garnish"
+    },
+    {
+     "name": "Unaged Jamaican Overproof Rum",
+     "amount": "1",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Amaro",
+     "amount": "1½",
+     "unit": "oz",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "killer-bird",
+   "was": [
+    [
+     "2",
+     "dashes",
+     "Angostura Bitters"
+    ],
+    [
+     "10",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "½",
+     "oz",
+     "Lime Juice"
+    ],
+    [
+     "1",
+     "oz",
+     "Coconut Cream"
+    ],
+    [
+     "1",
+     "oz",
+     "Orange Juice"
+    ],
+    [
+     "1½",
+     "oz",
+     "Pineapple Juice"
+    ],
+    [
+     "¾",
+     "oz",
+     "Campari"
+    ],
+    [
+     "¾",
+     "oz",
+     "Aged Molasses Rum"
+    ],
+    [
+     "¾",
+     "oz",
+     "Aged Jamaican Rum"
+    ],
+    [
+     "¾",
+     "oz",
+     "Aged Overproof Rum"
+    ],
+    [
+     "2",
+     "oz",
+     "Aged Jamaican Rum"
+    ]
+   ],
+   "was_instructions": "Mix the ingredients of each drink in separate shakers with ice. Fill two hurricane glasses with crushed ice. Shake the Painkiller and strain half into each glass. Shake the Jungle Bird and gently layer it on top of each Painkiller. Torch cinnamon sticks until smoldering, extinguish, and garnish.",
+   "ingredients": [
+    {
+     "name": "Angostura Bitters",
+     "amount": "2",
+     "unit": "dashes",
+     "notes": "Painkiller"
+    },
+    {
+     "name": "Saline Solution",
+     "amount": "10",
+     "unit": "drops",
+     "notes": "5 for each component"
+    },
+    {
+     "name": "Pineapple Juice Adjusted to Lime",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "Jungle Bird",
+     "type": "specialty",
+     "pantry_id": "pineapple-juice-adjusted-to-lime"
+    },
+    {
+     "name": "Coconut Cream",
+     "amount": "1",
+     "unit": "oz",
+     "notes": "Painkiller"
+    },
+    {
+     "name": "Orange Juice",
+     "amount": "1",
+     "unit": "oz",
+     "notes": "Painkiller — acid-adjusted to lime acidity"
+    },
+    {
+     "name": "Campari",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "Jungle Bird"
+    },
+    {
+     "name": "Aged Molasses Rum",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "Painkiller"
+    },
+    {
+     "name": "Aged Jamaican Rum",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "Painkiller"
+    },
+    {
+     "name": "Aged Overproof Rum",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "Painkiller"
+    },
+    {
+     "name": "Aged Jamaican Rum",
+     "amount": "2",
+     "unit": "oz",
+     "notes": "Jungle Bird"
+    }
+   ]
+  },
+  {
+   "id": "pi-a-colada",
+   "was": [
+    [
+     "2–3",
+     "dashes",
+     "Angostura Bitters"
+    ],
+    [
+     "½",
+     "oz",
+     "Cream of Coconut"
+    ],
+    [
+     "¾",
+     "oz",
+     "Lime Juice"
+    ],
+    [
+     "1",
+     "oz",
+     "Pineapple Juice"
+    ],
+    [
+     "½",
+     "oz",
+     "Amontillado Sherry"
+    ],
+    [
+     "½",
+     "oz",
+     "Lightly Aged Rum"
+    ],
+    [
+     "¾",
+     "oz",
+     "Aged Overproof Rum"
+    ],
+    [
+     "1",
+     "oz",
+     "Aged Jamaican Rum"
+    ]
+   ],
+   "was_instructions": "Flash blend everything over crushed or pebble ice. Open pour into a large glass, such as a hurricane, snifter, or tiki mug, and then top with more ice. Garnish with a mint sprig, pineapple spear, and fronds.",
+   "ingredients": [
+    {
+     "name": "Angostura Bitters",
+     "amount": "2–3",
+     "unit": "dashes",
+     "notes": ""
+    },
+    {
+     "name": "Cream of Coconut",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Pineapple Juice Adjusted to Lime",
+     "amount": "1",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "pineapple-juice-adjusted-to-lime"
+    },
+    {
+     "name": "Amontillado Sherry",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Rhum Agricole Blanc",
+     "amount": "½",
+     "unit": "oz",
+     "notes": "Rhum Clément Première Canne"
+    },
+    {
+     "name": "Aged 151 Rum",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "Demerara, float"
+    },
+    {
+     "name": "Aged Jamaican Rum",
+     "amount": "1",
+     "unit": "oz",
+     "notes": "Smith & Cross Navy Strength"
+    }
+   ],
+   "instructions": "Flash blend everything except the 151 over crushed ice. Open pour into a large glass, such as a hurricane, snifter, or tiki mug, and then top with more ice. Float the 151. Garnish with a mint sprig, pineapple spear, and fronds."
   }
  ]
 }
