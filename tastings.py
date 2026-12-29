@@ -222,7 +222,7 @@ def rename(old, new, category=None):
             # Same standing in the new spirit: a bottle halfway down stays halfway down.
             old_n = conn.execute("SELECT COUNT(*) FROM rankings WHERE category=?", (row['category'],)).fetchone()[0]
             names = _order(conn, category)
-            names.insert(round(row['position'] / max(old_n, 1) * len(names)), new)
+            names.insert(int((row['position'] + .5) / max(old_n, 1) * len(names) + .5), new)
             _write(conn, category, names)
         conn.commit()
 
