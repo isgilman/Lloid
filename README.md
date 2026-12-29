@@ -139,7 +139,7 @@ templates/              Jinja2 templates (one per page + base.html)
 Data/                   Flat-file data (inventory CSV, distilleries JSON, pantry JSON, cocktail catalog)
 harmonize.py            Bulk-normalizes cocktails.json (auto-saline, field cleanup)
 prune_history.py        Drops version-history rows that record no change (report only unless --apply)
-flavors.py              Flavor words for the Find page
+flavors.py              Flavor words for the Mood page
 tests/                  python -m pytest tests (uses a temporary copy of the data)
 reorder_ingredients.py  One-shot: reorder recipe ingredients by build tier
 import_rumx.py          Import tasting data from RumX CSV export

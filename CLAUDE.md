@@ -29,7 +29,7 @@ app.py          Flask routes + all business logic
 db.py           SQLite persistence layer
 matching.py     What each ingredient or bottle *is*, and which kinds can stand in for each other
 bottle_lookup.py Works out what a bottle is from a photo, barcode or name
-flavors.py      Flavor words for the Find page, worked out from ingredients, amounts and ABV
+flavors.py      Flavor words for the Mood page, worked out from ingredients, amounts and ABV
 reset_pin.py    Clears a forgotten host PIN (run on the Mac)
 static/
   style.css     All styles (dark theme, CSS custom properties)
@@ -129,9 +129,9 @@ Pantry staples go through `pantry_staple_matches()`: a staple covers a cut of it
 - A live camera scanner needs https, and Lloid runs on http, so barcodes are read from a photo
 - `LLOID_LOOKUP_MODEL` overrides the model. New request options go through `extra_body`, because the Mac's `anthropic` package may be older
 
-## Find a drink (flavor words)
+## Mood page (flavor words)
 
-`/find` shows a cloud of words (boozy, bitter, fruity...). `flavors.py` works them out on every page load, so a corrected recipe corrects its words and nothing is stored. To change what a word means, edit `_RULES`; to add or drop a word, edit `WORDS` and `ORDER` in `find.html`. "Booze-free" is a promise to someone who isn't drinking: it needs a `non-alcoholic` tag AND only ingredients on the `_ZERO` list. Don't loosen it. Ask Lloid (`/ask`) opens from Find.
+`/find` (labeled "Mood" in the menus) shows a cloud of words (boozy, bitter, fruity...). `flavors.py` works them out on every page load, so a corrected recipe corrects its words and nothing is stored. To change what a word means, edit `_RULES`; to add or drop a word, edit `WORDS` and `ORDER` in `find.html`. "Booze-free" is a promise to someone who isn't drinking: it needs a `non-alcoholic` tag AND only ingredients on the `_ZERO` list. Don't loosen it. Ask Lloid (`/ask`) opens from it.
 
 ## Host and guests
 
