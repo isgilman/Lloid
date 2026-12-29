@@ -151,7 +151,7 @@
    "name": "Jungle Bird (Pro)",
    "category": "Classic",
    "source": "Originals",
-   "glass": "Rocks",
+   "glass": "Coupe or Rocks",
    "method": "Shaken",
    "premium": true,
    "created_at": "2026-12-28",
@@ -187,9 +187,10 @@
      "notes": ""
     }
    ],
-   "instructions": "Shake with ice. Double strain into a rocks glass over a large cube. Garnish with pineapple fronds.",
+   "instructions": "To serve up, shake with ice for 12 to 15 seconds. Double strain into a chilled coupe. To serve down, shake for 8 to 10 seconds. Double strain into a rocks glass over a large ice cube. Garnish with pineapple fronds.",
    "garnish": "Pineapple fronds",
-   "notes": "The adjusted pineapple takes the place of both the lime and the pineapple. Go down to ¾ oz for a less tart drink. A barspoon of amaro or coffee liqueur is a good riff."
+   "notes": "The adjusted pineapple takes the place of both the lime and the pineapple. Go down to ¾ oz for a less tart drink. A barspoon of amaro or coffee liqueur is a good riff. Up, it drinks like a daiquiri. For a clear one, clarify the pineapple first and stir instead of shaking.",
+   "rev": 2
   },
   {
    "id": "paloma-pro",
@@ -345,7 +346,7 @@
    "name": "Blinker (Pro)",
    "category": "Classic",
    "source": "Originals",
-   "glass": "Coupe",
+   "glass": "Coupe or Rocks",
    "method": "Shaken",
    "created_at": "2026-12-28",
    "tags": [
@@ -385,9 +386,10 @@
      "notes": ""
     }
    ],
-   "instructions": "Shake with ice. Double strain into a chilled coupe. Garnish with the Scotch.",
+   "instructions": "To serve up, shake with ice for 12 to 15 seconds. Double strain into a chilled coupe. To serve down, shake for 8 to 10 seconds. Double strain into a rocks glass over a large ice cube. Garnish with the Scotch.",
    "garnish": "6 sprays Laphroaig 10-year Scotch",
-   "notes": "Adjusted grapefruit takes the place of both juices, and the rye goes up from 1½ oz to 2 oz."
+   "notes": "Adjusted grapefruit takes the place of both juices, and the rye goes up from 1½ oz to 2 oz.",
+   "rev": 2
   },
   {
    "id": "paper-crane-pro",
@@ -395,7 +397,7 @@
    "name": "Paper Crane (Pro)",
    "category": "Classic",
    "source": "Originals",
-   "glass": "Rocks",
+   "glass": "Coupe or Rocks",
    "method": "Shaken",
    "created_at": "2026-12-28",
    "tags": [
@@ -441,9 +443,10 @@
      "notes": ""
     }
    ],
-   "instructions": "Shake with ice. Double strain into a rocks glass over a large ice cube. Garnish with a mint sprig.",
+   "instructions": "To serve up, shake with ice for 12 to 15 seconds. Double strain into a chilled coupe. To serve down, shake for 8 to 10 seconds. Double strain into a rocks glass over a large ice cube. Garnish with a mint sprig.",
    "garnish": "Mint sprig",
-   "notes": "1 oz of adjusted pineapple takes the place of 2¼ oz of juice. Adapted from u/Pharaohline's recipe."
+   "notes": "1 oz of adjusted pineapple takes the place of 2¼ oz of juice. Adapted from u/Pharaohline's recipe. It comes to about 5½ oz, so serving up takes a large coupe.",
+   "rev": 2
   },
   {
    "id": "in-sandiary-pro",
@@ -499,7 +502,7 @@
    "name": "Last Word (Pro)",
    "category": "Classic",
    "source": "Originals",
-   "glass": "Coupe",
+   "glass": "Coupe or Rocks",
    "method": "Stirred",
    "created_at": "2026-12-28",
    "tags": [
@@ -541,9 +544,10 @@
      "notes": "Luxardo"
     }
    ],
-   "instructions": "Stir with ice until chilled. Strain into a chilled coupe.",
+   "instructions": "To serve up, stir with ice for about 30 seconds. Strain into a chilled coupe. To serve down, stir for about 15 seconds. Strain into a rocks glass over a large ice cube.",
    "garnish": "",
-   "notes": "Same amounts as the regular, but clear and silky because nothing is shaken."
+   "notes": "Same amounts as the regular, but clear and silky because nothing is shaken.",
+   "rev": 2
   },
   {
    "id": "blood-and-sand-pro",
@@ -551,7 +555,7 @@
    "name": "Blood and Sand (Pro)",
    "category": "Classic",
    "source": "Originals",
-   "glass": "Coupe",
+   "glass": "Coupe or Rocks",
    "method": "Shaken",
    "created_at": "2026-12-28",
    "tags": [
@@ -585,9 +589,10 @@
      "notes": "Springbank 10-Year"
     }
    ],
-   "instructions": "Shake with ice. Double strain into a chilled coupe. Garnish with the cherry.",
+   "instructions": "To serve up, shake with ice for 12 to 15 seconds. Double strain into a chilled coupe. To serve down, shake for 8 to 10 seconds. Double strain into a rocks glass over a large ice cube. Garnish with the cherry.",
    "garnish": "Brandied cherry",
-   "notes": "Sharper orange cuts the sweetness of the Heering. A little more Scotch than the regular."
+   "notes": "Sharper orange cuts the sweetness of the Heering. A little more Scotch than the regular.",
+   "rev": 2
   },
   {
    "id": "french-75-pro",
@@ -706,7 +711,7 @@
    "name": "Monkey Gland (Pro)",
    "category": "Classic",
    "source": "Originals",
-   "glass": "Coupe",
+   "glass": "Coupe or Rocks",
    "method": "Shaken",
    "created_at": "2026-12-28",
    "tags": [
@@ -740,9 +745,10 @@
      "notes": ""
     }
    ],
-   "instructions": "Shake with ice. Double strain into a chilled coupe. Garnish with an orange twist.",
+   "instructions": "To serve up, shake with ice for 12 to 15 seconds. Double strain into a chilled coupe. To serve down, shake for 8 to 10 seconds. Double strain into a rocks glass over a large ice cube. Garnish with an orange twist.",
    "garnish": "Orange twist",
-   "notes": "¾ oz of adjusted orange takes the place of 2 oz of juice. It needs more grenadine than the regular to balance the acid."
+   "notes": "¾ oz of adjusted orange takes the place of 2 oz of juice. It needs more grenadine than the regular to balance the acid.",
+   "rev": 2
   },
   {
    "id": "castle-to-castle-pro",
@@ -785,6 +791,51 @@
    "instructions": "Short shake with three ice cubes. Strain into a pilsner glass over crushed ice. Garnish with the basil sprig and serve with a straw.",
    "garnish": "Basil sprig",
    "notes": "All of the juice is apple, with no lemon. Adapted from Thomas Waugh's recipe (Death & Co.)."
+  },
+  {
+   "id": "ward-8-pro",
+   "rev": 2,
+   "pro_of": "ward-8",
+   "name": "Ward 8 (Acid-Adjusted)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Coupe or Rocks",
+   "method": "Shaken",
+   "created_at": "2026-12-28",
+   "tags": [
+    "sour"
+   ],
+   "garnish": "Brandied cherry",
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Grenadine",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Orange Juice Adjusted to Lemon",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "orange-juice-adjusted-to-lemon"
+    },
+    {
+     "name": "Rye Whiskey",
+     "amount": "2",
+     "unit": "oz",
+     "notes": "Rittenhouse Bonded"
+    }
+   ],
+   "instructions": "To serve up, shake with ice for 12 to 15 seconds. Double strain into a chilled coupe. To serve down, shake for 8 to 10 seconds. Double strain into a rocks glass over a large ice cube. Garnish with the brandied cherry.",
+   "notes": "A whiskey sour in which adjusted orange juice takes the place of the lemon. If it is thin, add 1 barspoon simple syrup."
   }
  ]
 }

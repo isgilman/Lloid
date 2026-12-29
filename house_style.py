@@ -82,7 +82,7 @@ def unit(text, amount_text):
 # ── Glasses and methods ──────────────────────────────────────────────────────
 
 _GLASS = {
-    'cocktail glass': 'Coupe', 'cocktail': 'Coupe', 'martini': 'Martini', 'martini glass': 'Martini',
+    'coupe or rocks': 'Coupe or Rocks', 'cocktail glass': 'Coupe', 'cocktail': 'Coupe', 'martini': 'Martini', 'martini glass': 'Martini',
     'single rocks': 'Rocks', 'single rocks glass': 'Rocks', 'old fashioned': 'Double Rocks', 'old-fashioned': 'Double Rocks',
     'negroni': 'Double Rocks', 'negroni or double rocks': 'Double Rocks', 'rocks or negroni': 'Double Rocks',
     'mai tai': 'Double Rocks', 'fizz': 'Fizz', 'champagne flute': 'Flute', 'nick & nora or coupe': 'Nick & Nora',

@@ -937,6 +937,9 @@ def regular_cocktails():
     return split_pro(_db.get_cocktails())[0]
 
 
+_OWN_NOTES = {'pro version', 'linked as pro version', 'recipe clean-up', 'monthly tidy'}
+
+
 def add_pro_versions():
     """Add each card and recipe in tools/pro_versions.json once (again when its rev goes up). A deleted one stays deleted."""
     path = BASE_DIR / 'tools' / 'pro_versions.json'
@@ -974,8 +977,8 @@ def add_pro_versions():
         if key in done or not _db.get_cocktail(recipe['pro_of']):
             continue
         have = _db.get_cocktail(recipe['id'])
-        # A newer rev replaces only what this function wrote, never an edited or deleted recipe.
-        untouched = have and all(h['note'] == 'pro version' for h in _db.get_history(recipe['id']))
+        # A newer rev replaces only what Lloid's own runs wrote, never an edited or deleted recipe.
+        untouched = have and all(h['note'] in _OWN_NOTES for h in _db.get_history(recipe['id'], limit=1000))
         if untouched or (not have and recipe['id'] not in done):
             _db.save_cocktail(recipe, note='pro version')
         done |= {recipe['id'], key}
