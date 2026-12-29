@@ -201,6 +201,10 @@ conn.close()
 
 Always end bulk DB scripts with those three lines. `conn.commit()` + `conn.close()` alone is not sufficient — it leaves a 1.5MB+ WAL file that the server's open connection can't reconcile.
 
+## Pro versions
+
+A pro version (clarified, acid-adjusted, carbonated...) is a separate recipe whose `pro_of` holds the regular recipe's id. Only drinks that gain from it get one. Lists, counts, Mood and Surprise use `regular_cocktails()`, which leaves pro versions out; the recipe page switches between the two. `prep` holds make-ahead steps as plain lines. `tools/pro_versions.json` is added once each at startup.
+
 ## Key patterns to maintain
 
 - Address a bottle by name, not row number: `find_bottle()` on the server, `bottleForCard()` in `inventory.html`. Row numbers go stale when another device edits the shelf, and `BOTTLES` is sorted while the CSV is not

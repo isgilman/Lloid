@@ -58,6 +58,16 @@
     </div>
   </div>
 
+  {% if pro and regular %}
+  <nav class="version-switch" aria-label="Version">
+    <a href="{{ url_for('cocktail_detail', cocktail_id=regular.id) }}" {% if cocktail.id == regular.id %}class="active" aria-current="page"{% endif %}>Regular</a>
+    <a href="{{ url_for('cocktail_detail', cocktail_id=pro.id) }}" {% if cocktail.id == pro.id %}class="active" aria-current="page"{% endif %}>Pro</a>
+  </nav>
+  {% if cocktail.id == pro.id and not feedback.tried %}
+  <p class="untested-note"><strong>Not tasted yet.</strong> Treat the amounts as a starting point. This note goes away once the drink is marked as tried.</p>
+  {% endif %}
+  {% endif %}
+
   {% if cocktail.get('description') %}
   <p class="detail-description">{{ cocktail.description }}</p>
   {% endif %}
@@ -155,6 +165,13 @@
     </div>
 
     <div class="detail-recipe">
+      {% if cocktail.get('prep') %}
+      <div class="detail-block">
+        <h2 class="detail-section-title">Make ahead</h2>
+        <p class="detail-instructions detail-prep">{{ cocktail.prep }}</p>
+      </div>
+      {% endif %}
+
       {% if cocktail.get('instructions') %}
       <div class="detail-block">
         <h2 class="detail-section-title">Method</h2>
@@ -240,6 +257,7 @@
 
   <div class="recipe-footer-actions host-only">
     <a href="{{ url_for('cocktail_edit', cocktail_id=cocktail.id) }}" class="btn btn-ghost btn-sm">Edit</a>
+    {% if not pro %}<a href="{{ url_for('cocktail_new', pro_of=cocktail.id) }}" class="btn btn-ghost btn-sm">+ Pro version</a>{% endif %}
     <form method="post" action="{{ url_for('cocktail_delete', cocktail_id=cocktail.id) }}"
           data-confirm="Delete {{ cocktail.name }}?" style="display:inline">
       <button type="submit" class="btn btn-ghost btn-sm btn-danger">Delete</button>

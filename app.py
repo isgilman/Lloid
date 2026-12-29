@@ -915,6 +915,47 @@ def save_recipe(cocktail, before=None):
     return _db.save_cocktail(cocktail, is_local=True)
 
 
+# ── Pro versions ──────────────────────────────────────────────────────────────
+# A pro version is a recipe of its own (so it has its own stock check, history and
+# rating) whose pro_of holds the id of the regular recipe. Lists and counts show only
+# the regular one; the recipe page switches between them.
+
+def split_pro(cocktails):
+    """(recipes for lists and counts, {regular id: pro version}). A pro version whose
+    regular recipe is gone counts as an ordinary recipe, so it can't get lost."""
+    ids = {c['id'] for c in cocktails if not c.get('pro_of')}
+    pros = {c['pro_of']: c for c in cocktails if c.get('pro_of') in ids}
+    hidden = {c['id'] for c in pros.values()}
+    return [c for c in cocktails if c['id'] not in hidden], pros
+
+
+def regular_cocktails():
+    return split_pro(_db.get_cocktails())[0]
+
+
+def add_pro_versions():
+    """Add each recipe in tools/pro_versions.json once. A deleted one stays deleted."""
+    path = BASE_DIR / 'tools' / 'pro_versions.json'
+    if not path.exists():
+        return
+    plan = json.loads(path.read_text(encoding='utf-8'))
+    done = set(json.loads(_db.get_setting('pro_versions_added', '') or '[]'))
+    before = set(done)
+    for pro_id, regular_id in plan['links'].items():
+        pro = _db.get_cocktail(pro_id)
+        if pro_id not in done and pro and _db.get_cocktail(regular_id):
+            if not pro.get('pro_of'):
+                _db.save_cocktail({**pro, 'pro_of': regular_id}, note='linked as pro version')
+            done.add(pro_id)
+    for recipe in plan['recipes']:
+        if recipe['id'] not in done and _db.get_cocktail(recipe['pro_of']):
+            if not _db.get_cocktail(recipe['id']):
+                _db.save_cocktail(recipe, note='pro version')
+            done.add(recipe['id'])
+    if done != before:
+        _db.set_setting('pro_versions_added', json.dumps(sorted(done)))
+
+
 TIDY_DAYS = 30
 
 
@@ -1050,6 +1091,8 @@ def cocktail_from_form():
         'premium':      request.form.get('premium') == 'on',
         'creator':      creator,
         'year':         year,
+        'prep':         request.form.get('prep', '').replace('\r\n', '\n').strip(),
+        'pro_of':       request.form.get('pro_of', '').strip(),
     }
 
 
@@ -1315,7 +1358,7 @@ def _greeting():
 def index():
     inventory = load_inventory_with_notes()
     pantry    = load_pantry()
-    cocktails = _db.get_cocktails()
+    cocktails = regular_cocktails()
     _check    = make_availability_checker(inventory, pantry)
     statuses  = [get_makeable_status(c, inventory, pantry, _checker=_check) for c in cocktails]
     makeable  = sum(1 for ok, _, _ in statuses if ok)
@@ -2468,7 +2511,7 @@ def pantry_specialty_delete():
 def cocktail_random():
     inventory = load_inventory_with_notes()
     pantry    = load_pantry()
-    cocktails = _db.get_cocktails()
+    cocktails = regular_cocktails()
     _check    = make_availability_checker(inventory, pantry)
     makeable  = [c for c in cocktails if get_makeable_status(c, inventory, pantry, _checker=_check)[0]]
     pool = makeable if makeable else cocktails
@@ -2481,13 +2524,14 @@ def cocktail_random():
 def cocktails():
     inventory = load_inventory_with_notes()
     pantry = load_pantry()
-    all_cocktails = _db.get_cocktails()
+    all_cocktails, pros = split_pro(_db.get_cocktails())
     all_feedback = _db.get_all_feedback()
     blank_fb = {'tried': False, 'rating': None, 'favorited': False}
     _check = make_availability_checker(inventory, pantry)
     for c in all_cocktails:
         c['can_make'], c['missing'], c['subs'] = get_makeable_status(c, inventory, pantry, _checker=_check)
         c['feedback'] = all_feedback.get(c['id'], blank_fb)
+        c['has_pro'] = c['id'] in pros
         # The card shows what makes the drink itself, so basics come last.
         ings = [i['name'] for i in c.get('ingredients', [])]
         c['key_ingredients'] = sorted(ings, key=lambda n: bool(_BASICS.search(n)))[:4]
@@ -2574,7 +2618,10 @@ def cocktail_new():
         flash(f"'{cocktail['name']}' added to the database.", 'success')
         return redirect(url_for('cocktail_detail', cocktail_id=cocktail['id']))
     prefill = {}
-    if request.args.get('prefill'):
+    regular = _db.get_cocktail(request.args.get('pro_of', ''))
+    if regular and not regular.get('pro_of'):
+        prefill = {**regular, 'name': f"{regular['name']} (Pro)", 'pro_of': regular['id']}
+    elif request.args.get('prefill'):
         try:
             prefill = json.loads(request.args['prefill'])
         except Exception:
@@ -2670,11 +2717,14 @@ def cocktail_detail(cocktail_id):
     comments = _db.get_comments(cocktail_id)
     all_lists = _db.get_lists()
     cocktail_lists = _db.get_cocktail_lists(cocktail_id)
+    regular = _db.get_cocktail(cocktail['pro_of']) if cocktail.get('pro_of') else cocktail
+    pro = cocktail if cocktail.get('pro_of') else split_pro(_db.get_cocktails())[1].get(cocktail_id)
     return render_template('cocktail_detail.html',
                            cocktail=cocktail, can_make=can_make, missing=missing, subs=subs,
                            style_tag_values=STYLE_TAG_VALUES, history=history,
                            feedback=feedback, comments=comments,
                            all_lists=all_lists, cocktail_lists=cocktail_lists,
+                           regular=regular, pro=pro,
                            abv_pct=abv_pct, abv_basis=abv_basis)
 
 
@@ -3323,7 +3373,7 @@ def flavor_finder_drinks():
         except ValueError:
             pass
     drinks = []
-    for c in _db.get_cocktails():
+    for c in regular_cocktails():
         def abv(ing, premium=c.get('premium', False)):
             _, source, linked = check.resolve(ing, premium)
             return _ingredient_abv({**ing, 'source': 'pantry' if linked else source}, bottle_abv)
@@ -3480,6 +3530,10 @@ def ask_save():
 
 
 if __name__ == '__main__':
+    try:
+        add_pro_versions()
+    except Exception:            # never keep Lloid from starting
+        app.logger.exception('Adding the pro versions failed')
     # Debug mode serves an interactive Python console on error pages. Lloid listens
     # on the whole network, so it stays off unless asked for: LLOID_DEBUG=1.
     threading.Thread(target=_tidy_loop, daemon=True, name='tidy').start()
