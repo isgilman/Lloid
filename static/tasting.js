@@ -97,7 +97,7 @@ const years = b => {
   const n = [...(b.a || '').matchAll(/(\d+(?:\.\d+)?)(?!\s*%|\d|\.\d)/g)].map(m => +m[1]);
   return n.length ? Math.min(...n) / (/month/i.test(b.a) ? 12 : 1) : null;
 };
-const unaged = b => /unaged|\bblanco?\b|\bplata\b/i.test(b.s + ' ' + b.a) && !years(b);
+const unaged = b => /unaged|\bblanco?\b|\bplata\b/i.test([b.n, b.s, b.a].join(' ')) && !years(b);
 const band = (n, l) => (l.find(x => n < x[0]) || l[l.length - 1])[1];
 const PLACE = [[/^(united states.*|u\.?s\.?a?\.?)$/i, 'USA'], [/multi/i, 'Several countries'], [/^r[ée]union/i, 'Réunion'], [/^trinidad/i, 'Trinidad and Tobago']];
 const TYPES = [['Agricole', /agricole/i], ['Clairin', /clairin/i], ['Cachaça', /cacha/i], ['Charanda', /charanda/i], ['Aguardiente de caña', /ag[ui]*ardiente/i], ['Arrack', /arrack/i], ['High ester', /high ester|grand ar[oô]me/i], ['Pot still', /\bpot\b/i], ['Cane juice', /cane juice/i],
@@ -113,11 +113,11 @@ const PROOF = [[43, 'Under 43%'], [50, '43 to 49.9%'], [57, '50 to 56.9%'], [63,
 const FILT = {
   country: ['Country', b => { const o = tidy(b.o); return o ? [(PLACE.find(p => p[0].test(o)) || [0, o])[1]] : []; }],
   style: ['Style', styleOf],
-  aging: ['Aging', b => unaged(b) ? ['Unaged'] : years(b) || b.c === 'Whiskey' || /\baged|vieux|reposado|a[ñn]ejo/i.test(b.s) ? ['Aged'] : [], ['Unaged', 'Aged']],
+  aging: ['Aging', b => unaged(b) ? ['Unaged'] : years(b) || b.c === 'Whiskey' || /\baged|vieux|vsop|sous bois|reposado|a[ñn]ejo/i.test(b.n + ' ' + b.s) ? ['Aged'] : [], ['Unaged', 'Aged']],
   years: ['Age', b => years(b) ? [band(years(b), YEARS)] : [], YEARS.map(x => x[1])],
   abv: ['ABV', b => abv(b) ? [band(abv(b), PROOF)] : [], PROOF.map(x => x[1])],
-  region: ['Region', b => { const g = tidy((b.g || '').split(',').pop()); return g ? [g] : []; }],
-  maker: ['Producer', b => tidy(b.p) ? [tidy(b.p)] : []],
+  region: ['Region', b => { const g = tidy((b.g || '').split(',').pop().replace(/\(.*/, '')); return g ? [g] : []; }],
+  maker: ['Producer', b => tidy(b.p) ? [tidy(b.p).replace(/ (estate|distill(ery|ing|ers)( ltd)?|bourbon company|whiske?y co\.?)$/i, '')] : []],
   shelf: ['Bottle', b => [b.own ? 'On the shelf' : 'Not on the shelf'], ['On the shelf', 'Not on the shelf']]
 };
 const picked = () => Object.entries(S.fl).flatMap(([g, l]) => l.map(o => [g, o]));
@@ -513,7 +513,7 @@ const A = {
     const data = await api('/leagues/create', fd);
     if (!data) return false;
     D.lists.push({id: data.league.id, name: data.league.name, auto: false, members: []}); S.list = data.league.id; S.fl = {};
-    return A.back();
+    S.v = 'ranks'; S.st = [];
   },
   async droplist() { if (sure('list') && await api(`/leagues/${S.list}/delete`, {})) { D.lists = D.lists.filter(l => l.id !== S.list); S.list = ''; } },
   async member(id) {

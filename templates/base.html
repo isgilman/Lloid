@@ -26,7 +26,7 @@
         </a>
         <a href="{{ url_for('find') }}"
            class="nav-link {% if request.endpoint in ['find', 'ask'] %}active{% endif %}">
-          Find a Drink
+          Mood
         </a>
         <a href="{{ url_for('inventory') }}"
            class="nav-link {% if request.endpoint == 'inventory' %}active{% endif %}">
@@ -103,7 +103,7 @@
     <a href="{{ url_for('cocktails') }}" class="tab {% if ep in ['cocktails', 'cocktail_detail', 'cocktail_new', 'cocktail_edit', 'cocktails_deleted'] %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M4 5h16l-8 8.5zM12 13.5V20M8 20h8"/></svg>Cocktails</a>
     <a href="{{ url_for('find') }}" class="tab {% if ep in ['find', 'ask'] %}active{% endif %}">
-      <svg viewBox="0 0 24 24"><path d="M17 10.5a6.5 6.5 0 1 1-13 0a6.5 6.5 0 0 1 13 0zM15.5 15.5L20 20"/></svg>Find</a>
+      <svg viewBox="0 0 24 24"><path d="M12 3.5c3.5 4.2 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 2.5-6.3 6-10.5z"/></svg>Mood</a>
     {% if is_host %}
     <a href="{{ url_for('taste_page') }}" class="tab tab-taste {% if ep in ['taste_page', 'leagues_index'] %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M7 3h10l-1 9a4 4 0 0 1-8 0zM12 16v5M8 21h8M7.5 8h9"/></svg>Taste</a>
