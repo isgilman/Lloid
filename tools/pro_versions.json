@@ -174,13 +174,13 @@
     },
     {
      "name": "Campari",
-     "amount": "¾",
+     "amount": "½",
      "unit": "oz",
      "notes": ""
     },
     {
      "name": "Pineapple Juice Adjusted to Lime",
-     "amount": "1",
+     "amount": "¾",
      "unit": "oz",
      "notes": "",
      "type": "specialty",
@@ -188,15 +188,15 @@
     },
     {
      "name": "Aged Jamaican Rum",
-     "amount": "2",
+     "amount": "1½",
      "unit": "oz",
      "notes": ""
     }
    ],
    "instructions": "To serve up, shake with ice for 12 to 15 seconds. Double strain into a chilled coupe. To serve down, shake for 8 to 10 seconds. Double strain into a rocks glass over a large ice cube. Garnish with pineapple fronds.",
    "garnish": "Pineapple fronds",
-   "notes": "The adjusted pineapple takes the place of both the lime and the pineapple. Go down to ¾ oz for a less tart drink. A barspoon of amaro or coffee liqueur is a good riff. With the vermouth it lands between an aged daiquiri and a Negroni. It comes to about 5¾ oz, so serving up takes a large coupe. For a clear one, clarify the pineapple first and stir instead of shaking.",
-   "rev": 3
+   "notes": "The adjusted pineapple takes the place of both the lime and the pineapple. A barspoon of amaro or coffee liqueur is a good riff. With the vermouth it lands between an aged daiquiri and a Negroni. It comes to about 4½ oz, which fits a standard coupe. For a clear one, clarify the pineapple first and stir instead of shaking.",
+   "rev": 4
   },
   {
    "id": "paloma-pro",
