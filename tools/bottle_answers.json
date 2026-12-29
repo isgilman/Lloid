@@ -95,6 +95,62 @@
    "new": "58.75%",
    "why": "Best estimate: barrels run 110 to 125 proof",
    "source": "https://www.oldforester.com/products/old-forester-presidents-choice-bourbon/"
+  },
+  {
+   "bottle": "Peerless \"Saloon\" Single Barrel Bourbon",
+   "field": "ABV",
+   "old": "",
+   "new": "54.95%",
+   "why": "Best estimate: another single barrel at 109.9 proof",
+   "source": "https://seelbachs.com/products/peerless-distilling-single-barrel-bourbon-109-9-proof-selected-by-seelbachs"
+  },
+  {
+   "bottle": "Peerless \"Vintage Gumball\" Single Barrel Rye",
+   "field": "ABV",
+   "old": "",
+   "new": "55.55%",
+   "why": "Best estimate: another single barrel at 111.1 proof",
+   "source": "https://seelbachs.com/products/peerless-distilling-single-barrel-rye-whiskey-111-1-proof-selected-by-seelbachs"
+  },
+  {
+   "bottle": "Peerless Double Oak Bourbon",
+   "field": "ABV",
+   "old": "",
+   "new": "53.7%",
+   "why": "Best estimate: a reviewed batch at 107.4 proof",
+   "source": "https://breakingbourbon.com/review/kentucky-peerless-double-oak-bourbon"
+  },
+  {
+   "bottle": "Peerless Double Oak Rye",
+   "field": "ABV",
+   "old": "",
+   "new": "54.75%",
+   "why": "Best estimate: a published batch at 109.5 proof",
+   "source": "https://flaviar.com/products/peerless-double-oak-kentucky-straight-rye-whiskey-750"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Bourbon",
+   "field": "ABV",
+   "old": "",
+   "new": "54.75%",
+   "why": "Best estimate: a reviewed small batch at 109.5 proof",
+   "source": "https://breakingbourbon.com/review/peerless-small-batch-barrel-proof-bourbon"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Rye",
+   "field": "ABV",
+   "old": "",
+   "new": "54.85%",
+   "why": "Best estimate: a reviewed small batch at 109.7 proof",
+   "source": "https://whiskyadvocate.com/Kentucky-Peerless-4-year-old-Small-Batch-Barrel-Proof-Straight-Rye-NR150420204-54-85"
+  },
+  {
+   "bottle": "Michter's US 1 Barrel Strength Bourbon",
+   "field": "ABV",
+   "old": "",
+   "new": "55.6%",
+   "why": "Best estimate: a published barrel at 111.2 proof",
+   "source": "https://distiller.com/spirits/michter-s-us-1-barrel-strength-bourbon"
   }
  ],
  "details": [],
@@ -168,6 +224,55 @@
    "new": "Strength is an estimate: barrels run 110 to 125 proof.",
    "why": "Marks the estimate",
    "source": "https://www.oldforester.com/products/old-forester-presidents-choice-bourbon/"
+  },
+  {
+   "bottle": "Peerless \"Saloon\" Single Barrel Bourbon",
+   "old": "",
+   "new": "Strength is an estimate: another single barrel at 109.9 proof.",
+   "why": "Marks the estimate",
+   "source": "https://seelbachs.com/products/peerless-distilling-single-barrel-bourbon-109-9-proof-selected-by-seelbachs"
+  },
+  {
+   "bottle": "Peerless \"Vintage Gumball\" Single Barrel Rye",
+   "old": "",
+   "new": "Strength is an estimate: another single barrel at 111.1 proof.",
+   "why": "Marks the estimate",
+   "source": "https://seelbachs.com/products/peerless-distilling-single-barrel-rye-whiskey-111-1-proof-selected-by-seelbachs"
+  },
+  {
+   "bottle": "Peerless Double Oak Bourbon",
+   "old": "",
+   "new": "Strength is an estimate: a reviewed batch at 107.4 proof.",
+   "why": "Marks the estimate",
+   "source": "https://breakingbourbon.com/review/kentucky-peerless-double-oak-bourbon"
+  },
+  {
+   "bottle": "Peerless Double Oak Rye",
+   "old": "",
+   "new": "Strength is an estimate: a published batch at 109.5 proof.",
+   "why": "Marks the estimate",
+   "source": "https://flaviar.com/products/peerless-double-oak-kentucky-straight-rye-whiskey-750"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Bourbon",
+   "old": "",
+   "new": "Strength is an estimate: a reviewed small batch at 109.5 proof.",
+   "why": "Marks the estimate",
+   "source": "https://breakingbourbon.com/review/peerless-small-batch-barrel-proof-bourbon"
+  },
+  {
+   "bottle": "Peerless Single Barrel Small Batch Rye",
+   "old": "",
+   "new": "Strength is an estimate: a reviewed small batch at 109.7 proof.",
+   "why": "Marks the estimate",
+   "source": "https://whiskyadvocate.com/Kentucky-Peerless-4-year-old-Small-Batch-Barrel-Proof-Straight-Rye-NR150420204-54-85"
+  },
+  {
+   "bottle": "Michter's US 1 Barrel Strength Bourbon",
+   "old": "",
+   "new": "Strength is an estimate: a published barrel at 111.2 proof.",
+   "why": "Marks the estimate",
+   "source": "https://distiller.com/spirits/michter-s-us-1-barrel-strength-bourbon"
   }
  ],
  "distilleries": {
