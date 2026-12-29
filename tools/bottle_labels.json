@@ -1,0 +1,28 @@
+{
+ "csv": [],
+ "details": [
+  {
+   "bottle": "MHOBA Select Reserve French Cask Rum 2019",
+   "key": "barrel_type",
+   "old": "French oak",
+   "new": "French oak, ex-Cape red wine, re-toasted",
+   "why": "Printed on the label approved in 2019",
+   "source": "https://ttbonline.gov/colasonline/viewColaDetails.do?action=publicFormDisplay&ttbid=19235001000577"
+  },
+  {
+   "bottle": "MHOBA Select Reserve French Cask Rum 2019",
+   "key": "barrel_duration",
+   "old": null,
+   "new": "over 1 year",
+   "why": "Printed on the label approved in 2019",
+   "source": "https://ttbonline.gov/colasonline/viewColaDetails.do?action=publicFormDisplay&ttbid=19235001000577"
+  }
+ ],
+ "notes": [],
+ "distilleries": {
+  "edit": [],
+  "add": []
+ },
+ "renames": [],
+ "merges": []
+}

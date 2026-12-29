@@ -5,7 +5,8 @@
     python3 tools/fix_bottle_details.py --apply    back up, then correct
     python3 tools/fix_bottle_details.py --undo FOLDER   put back what one run changed
     --list NAME.json   use another list in tools/ (bottle_details.json is the first audit,
-                       bottle_answers.json is Ian's answers to what it left open)
+                       bottle_answers.json is Ian's answers to what it left open,
+                       bottle_labels.json comes from approved US labels at ttbonline.gov)
 
 A value changes only if the shelf still holds the old one, so anything edited
 since the check is left alone. Stock, Use, tasting notes, flavor tags and rankings

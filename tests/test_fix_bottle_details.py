@@ -116,7 +116,7 @@ def test_rename_and_merge_keep_everything_and_undo(data):
     assert dump() == before
 
 
-@pytest.mark.parametrize('name', ['bottle_details.json', 'bottle_answers.json'])
+@pytest.mark.parametrize('name', ['bottle_details.json', 'bottle_answers.json', 'bottle_labels.json'])
 def test_the_real_list_is_well_formed(name):
     ch = json.loads((ROOT / 'tools' / name).read_text(encoding='utf-8'))
     assert {c['field'] for c in ch['csv']} <= fix.FIELDS
