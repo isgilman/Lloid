@@ -11,16 +11,18 @@ gets the house wording (house_style.py). A personal recipe whose steps were
 rewritten by hand keeps those steps. Run it on the Mac, where the live data is.
 Running it again changes nothing.
 """
-import argparse, hashlib, json, re, shutil, sqlite3, sys
+import argparse, difflib, hashlib, json, re, shutil, sqlite3, sys
 from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE.parent), str(HERE)]
 import house_style as H                                             # noqa: E402
 from fix_bottle_details import backup_db, close, dump        # noqa: E402
 
 NOTE = 'recipe clean-up'
+AUTO = 'monthly tidy'
+WORDING_ONLY = {'corrections': [], 'merges': [], 'additions': []}
 META = ('id', 'is_local', 'created_at', 'updated_at')
 # Pantry entries are matched to recipes by name, so they are renamed with them.
 PANTRY = {'demerara sugar': 'turbinado sugar', 'demerara syrup': 'turbinado syrup', 'rich demerara syrup': 'rich turbinado syrup'}
@@ -43,6 +45,10 @@ def clean(data, keep_steps=False, fix=None):
     return new, None if all(new.get(k) == v for k, v in fix['set'].items()) else 'edited'
 
 
+def steps_of(d):
+    return str(d.get('instructions') or '').strip()
+
+
 def blob(c):
     return {k: v for k, v in c.items() if k not in META}
 
@@ -58,8 +64,12 @@ def flavor_words():
     return {w.lower() for groups in tree.values() for words in groups.values() for w in words}
 
 
-def plan(conn, data, todo):
-    """Everything that would change, as {'cocktails': [...], ...}. Reads only."""
+def plan(conn, data, todo, auto=False):
+    """Everything that would change, as {'cocktails': [...], ...}. Reads only.
+
+    auto is the app's own monthly run: it leaves alone a recipe that was put back
+    to an earlier version, and flavor tags picked by hand.
+    """
     conn.row_factory = sqlite3.Row
     fixes = {c['id']: c for c in todo['corrections']}
     rows = {r['id']: r for r in conn.execute('SELECT * FROM cocktails')}
@@ -76,14 +86,24 @@ def plan(conn, data, todo):
     steps = {}
     for r in conn.execute("SELECT cocktail_id, data FROM cocktail_history"):
         if r['cocktail_id'] in rows and rows[r['cocktail_id']]['is_local']:
-            steps.setdefault(r['cocktail_id'], set()).add((json.loads(r['data']).get('instructions') or '').strip())
-    final = {}
+            steps.setdefault(r['cocktail_id'], set()).add(steps_of(json.loads(r['data'])))
+    final, restored = {}, set()
+    if auto:
+        restored = {r['cocktail_id'] for r in conn.execute(
+            'SELECT cocktail_id, note FROM cocktail_history WHERE history_id IN (SELECT MAX(history_id) FROM cocktail_history GROUP BY cocktail_id)')
+            if r['note'] == 'restored from history'}
     for cid, r in rows.items():
         if cid in dropped:
             continue
         old = json.loads(r['data'])
-        keep = bool(r['is_local']) and bool(steps.get(cid, set()) - {(old.get('instructions') or '').strip()})
-        new, how = clean(old, keep, fixes.get(cid))
+        if cid in restored:
+            final[cid] = (old, r['is_local'])
+            continue
+        keep = bool(r['is_local']) and bool(steps.get(cid, set()) - {steps_of(old)})
+        try:
+            new, how = clean(old, keep, fixes.get(cid))
+        except (AttributeError, TypeError, ValueError):             # an oddly shaped recipe stays as it is
+            new, how = old, None
         if how == 'edited':
             out['skipped'].append(r['name'])
         final[cid] = (new, r['is_local'])
@@ -128,7 +148,7 @@ def plan(conn, data, todo):
     for r in conn.execute('SELECT bottle_name, nose, palate, finish, flavor_tags FROM bottle_notes'):
         texts = [r['nose'], r['palate'], r['finish']]
         tags = json.loads(r['flavor_tags'] or '[]')
-        new_tags = H.bottle_tags(tags, texts, known)
+        new_tags = H.bottle_tags(tags, [] if auto else texts, known)
         new = [H.note_text(t) for t in texts]
         for t in new_tags:
             used[t] = 1
@@ -171,14 +191,14 @@ def merge_rows(conn, old, keep, now):
     conn.execute('DELETE FROM recently_viewed WHERE cocktail_id=?', (old,))
 
 
-def history(conn, cid, name, data, action, now, note=NOTE):
+def history(conn, cid, name, data, action, now, note):
     conn.execute('INSERT INTO cocktail_history (cocktail_id, name, data, action, saved_at, note) VALUES (?,?,?,?,?,?)',
                  (cid, name, data, action, now, note))
 
 
-def apply(conn, data, p):
+def apply(conn, data, p, note=NOTE):
     stamp = datetime.now()
-    now, folder = stamp.strftime('%Y-%m-%dT%H:%M:%S'), data / f"recipe-clean-up-{stamp:%Y%m%d-%H%M%S-%f}.backup"
+    now, folder = stamp.strftime('%Y-%m-%dT%H:%M:%S'), data / f"{note.replace(' ', '-')}-{stamp:%Y%m%d-%H%M%S-%f}.backup"
     folder.mkdir()
     backup_db(conn, folder / 'lloid.db')
     for f in p['files']:
@@ -187,26 +207,29 @@ def apply(conn, data, p):
     for m in p['merged']:                                           # rows that --undo gives back to the duplicate
         kept[m['id']] = {t: [dict(r) for r in conn.execute(f'SELECT * FROM {t} WHERE cocktail_id=?', (m['id'],))]
                          for t in ('feedback', 'list_items', 'cocktail_comments')}
-    dump(folder / 'changes.json', {**p, 'files': sorted(p['files']), 'kept': kept})
+    dump(folder / 'changes.json', {**p, 'files': {f: digest(new) for f, new in p['files'].items()}, 'kept': kept, 'note': note})
     with conn:
         for c in p['cocktails']:
             text = json.dumps(c['data'], ensure_ascii=False)
             if c['old']:
-                conn.execute('UPDATE cocktails SET name=?, data=?, updated_at=? WHERE id=?', (c['name'], text, now, c['id']))
+                if not conn.execute('UPDATE cocktails SET name=?, data=?, updated_at=? WHERE id=? AND data=?',
+                                    (c['name'], text, now, c['id'], c['old']['data'])).rowcount:
+                    continue                                        # edited in the app since plan() read it
                 # The app shows the newest rows as earlier versions, so make sure the old one is among them.
                 last = conn.execute('SELECT data FROM cocktail_history WHERE cocktail_id=? ORDER BY history_id DESC LIMIT 1', (c['id'],)).fetchone()
                 if not last or json.loads(last['data']) != json.loads(c['old']['data']):
-                    history(conn, c['id'], c['old']['name'], c['old']['data'], 'update', now, f'before {NOTE}')
+                    history(conn, c['id'], c['old']['name'], c['old']['data'], 'update', now, f'before {note}')
             else:
                 conn.execute('INSERT INTO cocktails (id, name, data, is_local, created_at, updated_at) VALUES (?,?,?,?,?,?)',
                              (c['id'], c['name'], text, c['is_local'], now[:10], now))
-            history(conn, c['id'], c['name'], text, 'update' if c['old'] else 'create', now)
+            history(conn, c['id'], c['name'], text, 'update' if c['old'] else 'create', now, note)
         for m in p['merged']:
             merge_rows(conn, m['id'], m['into'], now)
-            history(conn, m['id'], m['row']['name'], m['row']['data'], 'delete', now, f"{NOTE}: same drink as {m['into']}")
+            history(conn, m['id'], m['row']['name'], m['row']['data'], 'delete', now, f"{note}: same drink as {m['into']}")
             conn.execute('DELETE FROM cocktails WHERE id=?', (m['id'],))
         for n in p['notes']:
-            conn.execute('UPDATE bottle_notes SET nose=?, palate=?, finish=?, flavor_tags=? WHERE bottle_name=?', (*n['new'], n['bottle']))
+            conn.execute('UPDATE bottle_notes SET nose=?, palate=?, finish=?, flavor_tags=? '
+                         'WHERE bottle_name=? AND nose=? AND palate=? AND finish=? AND flavor_tags=?', (*n['new'], n['bottle'], *n['old']))
         for s in p['settings']:
             conn.execute('INSERT INTO settings (key, value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value', (s['key'], s['new']))
         for f, new in p['files'].items():
@@ -214,10 +237,15 @@ def apply(conn, data, p):
     return folder
 
 
+def digest(content):
+    return hashlib.sha1(json.dumps(content, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
 def undo(conn, data, folder):
     """Put back each thing that still is what the run made it."""
     conn.row_factory = sqlite3.Row
     log = json.loads((folder / 'changes.json').read_text(encoding='utf-8'))
+    note = log.get('note', NOTE)
     now, left = datetime.now().strftime('%Y-%m-%dT%H:%M:%S'), []
     with conn:
         for c in log['cocktails']:
@@ -227,10 +255,10 @@ def undo(conn, data, folder):
             elif c['old']:
                 o = c['old']
                 conn.execute('UPDATE cocktails SET name=?, data=?, updated_at=? WHERE id=?', (o['name'], o['data'], now, c['id']))
-                history(conn, c['id'], o['name'], o['data'], 'update', now, f'undo {NOTE}')
+                history(conn, c['id'], o['name'], o['data'], 'update', now, f'undo {note}')
             else:
                 conn.execute('DELETE FROM cocktails WHERE id=?', (c['id'],))
-                conn.execute('DELETE FROM cocktail_history WHERE cocktail_id=? AND note=?', (c['id'], NOTE))
+                conn.execute('DELETE FROM cocktail_history WHERE cocktail_id=? AND note=?', (c['id'], note))
         for m in log['merged']:
             r = m['row']
             conn.execute(f"INSERT OR IGNORE INTO cocktails ({','.join(r)}) VALUES ({','.join('?' * len(r))})", list(r.values()))
@@ -246,9 +274,63 @@ def undo(conn, data, folder):
                          (*n['old'], n['bottle'], *n['new']))
         for s in log['settings']:
             conn.execute('UPDATE settings SET value=? WHERE key=? AND value=?', (s['old'] or '{}', s['key'], s['new']))
-        for f in log['files']:
-            shutil.copy2(folder / f, data / f)
+        for f, made in log['files'].items():
+            if digest(json.loads((data / f).read_text(encoding='utf-8'))) == made:
+                shutil.copy2(folder / f, data / f)
+            else:
+                left.append(f)
     return left
+
+
+def questions(conn):
+    """Things that need a person: [{'key', 'text', 'ids'}]. Changes nothing."""
+    conn.row_factory = sqlite3.Row
+    out, names, used = [], {}, {}
+    for r in conn.execute('SELECT id, name, data FROM cocktails ORDER BY name'):
+        d = json.loads(r['data'])
+        names.setdefault(re.sub(r'\W|_', '', H.key(r['name'])), []).append(r)
+        for g in d.get('ingredients') or []:
+            used.setdefault(H.plain(g.get('name')), []).append(r['id'])
+        steps = steps_of(d).strip(' .')
+        if not d.get('ingredients') or not steps:
+            out.append({'key': f"empty:{r['id']}", 'ids': [r['id']], 'text': f"{r['name']} has no {'steps' if d.get('ingredients') else 'ingredients'}."})
+        elif re.search(r'\b(?:with|the|an?|and|into|to|of|over)$', steps):
+            out.append({'key': f"cut:{r['id']}", 'ids': [r['id']], 'text': f"The steps for {r['name']} seem to stop halfway."})
+    for same in names.values():
+        if len(same) > 1:
+            ids = [r['id'] for r in same]
+            out.append({'key': 'same:' + '|'.join(sorted(ids)), 'ids': ids, 'text': f"{same[0]['name']} has {len(same)} entries."})
+    by_length = {}
+    for n in used:
+        by_length.setdefault(len(n.split()), []).append(n)
+    for rare, ids in sorted(used.items()):
+        if len(ids) > 2:
+            continue
+        words = rare.lower().split()
+        for other in by_length[len(words)]:
+            differ = [(a, b) for a, b in zip(words, other.lower().split()) if a != b]
+            if len(differ) == 1 and (len(used[other]), other) > (len(ids), rare) and min(map(len, differ[0])) > 3 \
+                    and set(differ[0]) != {'aged', 'unaged'} and difflib.SequenceMatcher(None, *differ[0]).ratio() >= .8:
+                out.append({'key': f'name:{rare}|{other}', 'ids': sorted(set(ids)), 'text': f'Is “{rare}” the same as “{other}”?'})
+                break
+    return out
+
+
+def tidy(db_path, data):
+    """The app's monthly run: wording only, never the book corrections. Returns what changed."""
+    conn = sqlite3.connect(db_path, timeout=30)
+    try:
+        p = plan(conn, data, WORDING_ONLY, auto=True)
+        if not p['cocktails']:                                      # that file only mirrors the recipes
+            p['files'].pop('cocktails.json', None)
+        folder = apply(conn, data, p, AUTO).name if changes(p) else ''
+    finally:
+        close(conn)
+    if folder:                                                      # each backup holds the whole database
+        mine = sorted(d for d in data.glob(f"{AUTO.replace(' ', '-')}-*.backup") if (d / 'changes.json').exists())
+        for old in mine[:-3]:
+            shutil.rmtree(old)
+    return {'recipes': sorted(c['name'] for c in p['cocktails']), 'bottles': sorted(n['bottle'] for n in p['notes']), 'folder': folder}
 
 
 def report(p):

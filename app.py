@@ -19,8 +19,10 @@ from pathlib import Path
 import bottle_lookup
 import db as _db
 import flavors
+import house_style
 import matching
 import tastings as _tastings
+from tools import clean_recipes
 from matching import CLOSE, EXACT, NONE, clean
 from flask import (Flask, render_template, request, jsonify, redirect,
                    url_for, Response, stream_with_context, flash, session, g)
@@ -891,6 +893,103 @@ def pantry_summary_text(pantry):
     return '\n'.join(lines)
 
 
+# ── House wording ─────────────────────────────────────────────────────────────
+
+def save_recipe(cocktail, before=None):
+    """Save a recipe in the house wording (house_style.py). before is the saved version, for an edit.
+
+    Steps that weren't touched stay as they are. So do steps typed the same way
+    again after the wording was changed: that is how to insist on your own words.
+    """
+    if isinstance(cocktail.get('instructions'), list):      # an imported recipe can come with a list of steps
+        cocktail = {**cocktail, 'instructions': ' '.join(map(str, cocktail['instructions']))}
+    if isinstance(cocktail.get('tags'), str):
+        cocktail = {**cocktail, 'tags': [t.strip() for t in cocktail['tags'].split(',')]}
+    try:
+        typed, saved = (((c or {}).get('instructions') or '').replace('\r\n', '\n').strip() for c in (cocktail, before))
+        keep = bool(typed) and before is not None and (typed == saved or house_style.steps(typed) == saved)
+        cocktail = house_style.recipe(cocktail, keep_steps=keep)
+        json.dumps(cocktail)
+    except Exception:                # an odd recipe is better saved as it came than lost
+        app.logger.exception('House wording failed for %r', cocktail.get('name'))
+    return _db.save_cocktail(cocktail, is_local=True)
+
+
+TIDY_DAYS = 30
+
+
+def _tidy_state():
+    return json.loads(_db.get_setting('tidy', '') or '{}')
+
+
+def _tidy_questions(state):
+    conn = _db._connect()
+    try:
+        return [q for q in clean_recipes.questions(conn) if q['key'] not in state.get('ignored', [])]
+    finally:
+        conn.close()
+
+
+def _cleaned_once():
+    """The first big clean-up (tools/clean_recipes.py) recognises a wrong recipe by its exact
+    old wording, so nothing may be reworded in bulk before it has run."""
+    conn = _db._connect()
+    try:
+        return conn.execute('SELECT 1 FROM cocktail_history WHERE note=? LIMIT 1', (clean_recipes.NOTE,)).fetchone() is not None
+    finally:
+        conn.close()
+
+
+def run_tidy():
+    with _file_lock:
+        result = clean_recipes.tidy(_db.DB_PATH, DATA_DIR)
+        state = {**_tidy_state(), **result, 'at': datetime.now().isoformat(timespec='seconds')}
+        state['open'] = len(_tidy_questions(state))
+        _db.set_setting('tidy', json.dumps(state, ensure_ascii=False))
+    return state
+
+
+def tidy_if_due():
+    if not _cleaned_once():
+        return False
+    at = _tidy_state().get('at')
+    if at and datetime.now() - datetime.fromisoformat(at) < timedelta(days=TIDY_DAYS):
+        return False
+    run_tidy()
+    return True
+
+
+def _tidy_loop():
+    while True:
+        try:
+            tidy_if_due()
+        except Exception:
+            app.logger.exception('The monthly tidy failed')
+        time.sleep(6 * 3600)
+
+
+@app.route('/tidy', methods=['GET', 'POST'])
+def tidy_page():
+    if request.method == 'POST':
+        key = request.form.get('leave', '')
+        if key:
+            state = _tidy_state()
+            state['ignored'] = sorted({*state.get('ignored', []), key})
+            state['open'] = len(_tidy_questions(state))
+            _db.set_setting('tidy', json.dumps(state, ensure_ascii=False))
+        elif _cleaned_once():
+            state = run_tidy()
+            n = len(state['recipes']) + len(state['bottles'])
+            flash(f"Tidied {n} recipe{'s' if n != 1 else ''} and bottles." if n else 'Everything was already tidy.', 'success')
+        return redirect(url_for('tidy_page'))
+    state = _tidy_state()
+    names = {c['id']: c['name'] for c in _db.get_cocktails()}
+    items = _tidy_questions(state)
+    at = datetime.fromisoformat(state['at']) if state.get('at') else None
+    return render_template('tidy.html', state=state, items=items, names=names, at=at, ready=_cleaned_once(),
+                           due=at + timedelta(days=TIDY_DAYS) if at else None)
+
+
 # ── Form helper ───────────────────────────────────────────────────────────────
 
 def cocktail_from_form():
@@ -990,7 +1089,7 @@ def classify_cocktail_spirit(cocktail):
 
 GUEST_ACTIONS = {'ask_stream', 'ask_save', 'cocktail_order', 'host_login'}
 HOST_PAGES = {'settings_page', 'import_page', 'cocktail_new', 'cocktail_edit', 'cocktails_deleted',
-              'suggestions_page', 'premium_review', 'taste_page'}
+              'suggestions_page', 'premium_review', 'taste_page', 'tidy_page'}
 _wrong_pins = {}     # address → times of recent wrong PINs
 
 
@@ -1020,7 +1119,8 @@ def _host_only():
 def _host_context():
     host = is_host()
     return {'is_host': host, 'pin_set': bool(_db.get_setting('host_pin_hash')),
-            'suggestion_count': _db.count_suggestions() if host else 0}
+            'suggestion_count': _db.count_suggestions() if host else 0,
+            'tidy_count': _tidy_state().get('open', 0) if host else 0}
 
 
 @app.route('/host', methods=['GET', 'POST'])
@@ -1114,7 +1214,7 @@ def suggestion_answer(suggestion_id, action):
         recipe['created_at'] = datetime.now().strftime('%Y-%m-%d')
         if s['guest']:
             recipe['creator'] = s['guest']
-        _db.save_cocktail(recipe, is_local=True)
+        save_recipe(recipe)
         flash(f"Added {recipe['name']}.", 'success')
         return redirect(url_for('cocktail_detail', cocktail_id=recipe['id']))
     else:
@@ -2456,7 +2556,7 @@ def cocktail_new():
         existing_ids = {c['id'] for c in _db.get_cocktails()}
         cocktail['id'] = unique_id(cocktail['name'], existing_ids)
         cocktail['created_at'] = datetime.now().strftime('%Y-%m-%d')
-        _db.save_cocktail(cocktail, is_local=True)
+        cocktail = save_recipe(cocktail)
         flash(f"'{cocktail['name']}' added to the database.", 'success')
         return redirect(url_for('cocktail_detail', cocktail_id=cocktail['id']))
     prefill = {}
@@ -2573,8 +2673,8 @@ def cocktail_edit(cocktail_id):
         updated = cocktail_from_form()
         updated['id'] = cocktail_id
         updated['created_at'] = existing.get('created_at', datetime.now().strftime('%Y-%m-%d'))
-        _db.save_cocktail(updated, is_local=True)
-        flash(f"'{updated['name']}' updated.", 'success')
+        saved = save_recipe(updated, existing)
+        flash(f"'{saved['name']}' updated.", 'success')
         return redirect(url_for('cocktail_detail', cocktail_id=cocktail_id))
     return render_template('new_cocktail.html', cocktail=existing, prefill={},
                            **_form_context())
@@ -2904,7 +3004,7 @@ def import_save():
             ing.setdefault('notes', '')
             ing.setdefault('amount', '')
             ing.setdefault('unit', '')
-        _db.save_cocktail(r, is_local=True)
+        save_recipe(r)
         saved.append({'id': r['id'], 'name': r['name']})
     return jsonify({'success': True, 'saved': saved})
 
@@ -3361,12 +3461,13 @@ def ask_save():
     existing_ids = {c['id'] for c in _db.get_cocktails()}
     cocktail_data['id'] = unique_id(cocktail_data['name'], existing_ids)
     cocktail_data['created_at'] = datetime.now().strftime('%Y-%m-%d')
-    _db.save_cocktail(cocktail_data, is_local=True)
+    save_recipe(cocktail_data)
     return jsonify({'success': True, 'id': cocktail_data['id']})
 
 
 if __name__ == '__main__':
     # Debug mode serves an interactive Python console on error pages. Lloid listens
     # on the whole network, so it stays off unless asked for: LLOID_DEBUG=1.
+    threading.Thread(target=_tidy_loop, daemon=True, name='tidy').start()
     app.run(debug=os.environ.get('LLOID_DEBUG') == '1', use_reloader=False, host='0.0.0.0',
             port=int(os.environ.get('PORT', 5001)), threaded=True)

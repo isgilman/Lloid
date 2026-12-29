@@ -44,9 +44,10 @@ Data/
 reorder_ingredients.py  One-shot script: reorder recipe ingredients by build tier
 harmonize.py    Bulk-normalizes cocktails.json
 tools/fix_bottle_details.py  Corrects, renames and merges bottles from a checked list, --list NAME.json (dry run unless --apply; has --undo). A new table that names bottles goes in its NAMED
-tools/house_style.py    How recipes, ingredients and tags are worded (pure functions; new recipes should already read this way)
+house_style.py          How recipes, ingredients and tags are worded (pure functions). `save_recipe()` in app.py applies it to every saved recipe; save through that, not `_db.save_cocktail`
 tools/clean_recipes.py  Book corrections from clean_recipes.json, merges, then house wording everywhere (dry run unless --apply; has --undo).
-                        Ian asked for personal recipes to be included; ones whose steps Ian rewrote keep those steps
+                        Ian asked for personal recipes to be included; ones whose steps Ian rewrote keep those steps.
+                        `tidy()` is the app's monthly run (/tidy): wording only, never corrections, and not before the first clean-up has run on that database
 prune_history.py        Drops no-change rows from version history (report only unless --apply)
 tests/test_app.py       `python -m pytest tests` (runs on a temporary copy of the data)
 ```

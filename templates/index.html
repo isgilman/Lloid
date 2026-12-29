@@ -18,6 +18,9 @@
   {% if is_host and not pin_set %}
   <a class="notice" href="{{ url_for('settings_page') }}#host-pin"><strong>Guests can still edit.</strong> Set a host PIN to stop that.</a>
   {% endif %}
+  {% if is_host and tidy_count %}
+  <a class="notice" href="{{ url_for('tidy_page') }}"><strong>{{ tidy_count }} recipe question{{ 's' if tidy_count != 1 }}</strong> from the last tidy-up.</a>
+  {% endif %}
   {% if is_host and suggestion_count %}
   <a class="notice" href="{{ url_for('suggestions_page') }}"><strong>{{ suggestion_count }} recipe suggestion{{ 's' if suggestion_count != 1 }}</strong> from guests to look at.</a>
   {% endif %}

@@ -7,18 +7,19 @@ from pathlib import Path
 
 import pytest
 
-TOOLS = Path(__file__).parent.parent / 'tools'
+ROOT = Path(__file__).parent.parent
+TOOLS = ROOT / 'tools'
 
 
-def load(name):
-    spec = importlib.util.spec_from_file_location(name, TOOLS / f'{name}.py')
+def load(name, folder=TOOLS):
+    spec = importlib.util.spec_from_file_location(name, folder / f'{name}.py')
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
 sys.path.insert(0, str(TOOLS))
-H, clean = load('house_style'), load('clean_recipes')
+H, clean = load('house_style', ROOT), load('clean_recipes')
 
 
 def recipe(name='Test Sour', amount='0.75', steps='Shake all the ingredients with ice, then strain into a coupe. No garnish.', **k):
@@ -147,3 +148,65 @@ def test_a_deleted_addition_stays_deleted(data):
     clean.close(conn)
     p, _ = run(data)
     assert not any(c['id'] == 'new' for c in p['cocktails'])
+
+
+def test_undo_keeps_a_pantry_changed_since(data):
+    _, folder = run(data)
+    clean.dump(data / 'pantry.json', {'standard': ['gin'], 'specialty': []})
+    conn = sqlite3.connect(data / 'lloid.db')
+    assert clean.undo(conn, data, folder) == ['pantry.json']
+    clean.close(conn)
+    assert json.loads((data / 'pantry.json').read_text())['standard'] == ['gin']
+
+
+def test_monthly_tidy(data):
+    conn = sqlite3.connect(data / 'lloid.db')
+    conn.execute("INSERT INTO cocktail_history (cocktail_id, name, data, action, saved_at, note) VALUES ('keep','Twin',?,'update','x','restored from history')", (json.dumps(recipe('Twin')),))
+    conn.execute("UPDATE bottle_notes SET flavor_tags='[\"figs\", \"smoky\"]'")
+    clean.close(conn)
+    first = clean.tidy(data / 'lloid.db', data)
+    assert first['recipes'] == ['Edited', 'Mine', 'Test Sour', 'Twin'] and first['bottles'] == ['B']
+    now = {i: json.loads(d) for i, d in rows(data, 'SELECT id, data FROM cocktails')}
+    assert now['wrong']['ingredients'][0]['amount'] == '¾'                  # wording only, never another amount
+    assert now['mine']['instructions'] == 'Shake it MY way.'
+    assert now['keep'] == recipe('Twin')                                    # put back by hand, so left alone
+    assert rows(data, 'SELECT flavor_tags FROM bottle_notes')[0][0] == '["fig", "smoky"]'     # hand-picked tags stay
+    assert clean.tidy(data / 'lloid.db', data) == {'recipes': [], 'bottles': [], 'folder': ''}
+
+
+def test_questions(data):
+    conn = sqlite3.connect(data / 'lloid.db')
+    for i, name in enumerate(['Orgeat Sirup', 'Orgeat Syrup', 'Orgeat Syrup', 'Orgeat Syrup']):
+        d = {**recipe(f'Q{i}', steps='Shake and strain into a.' if i == 1 else 'Shake.'), 'ingredients': [{'name': name}]}
+        conn.execute('INSERT INTO cocktails VALUES (?,?,?,0,?,?)', (f'q{i}', d['name'], json.dumps(d), 'x', 'x'))
+    texts = [q['text'] for q in clean.questions(conn)]
+    conn.close()
+    assert texts == ['The steps for Q1 seem to stop halfway.', 'Twin has 2 entries.', 'Is “Orgeat Sirup” the same as “Orgeat Syrup”?']
+
+
+def test_app_saves_in_house_wording(lloid, client):
+    form = {'name': 'House Test', 'method': 'Shake', 'instructions': 'Shake all the ingredients with ice, then strain into a coupe. No garnish.',
+            'ingredient_name': ['cinnamon bark syrup'], 'ingredient_amount': ['0.75'], 'ingredient_unit': ['ounces'], 'ingredient_notes': ['']}
+    cid = client.post('/cocktails/new', data=form).headers['Location'].rsplit('/', 1)[1]
+    got = lloid._db.get_cocktail(cid)
+    tidy = 'Shake with ice. Strain into a chilled coupe.'
+    assert got['ingredients'] == [{'name': 'Cinnamon Syrup', 'amount': '¾', 'unit': 'oz', 'notes': ''}]
+    assert (got['instructions'], got['method'], got['glass']) == (tidy, 'Shaken', 'Coupe')
+    client.post(f'/cocktails/{cid}/edit', data=form)                        # typed the same way again: Ian's words win
+    assert lloid._db.get_cocktail(cid)['instructions'] == form['instructions']
+    r = client.post('/import/save', json=[{'name': 'Odd', 'ingredients': [{'name': 'gin', 'amount': 2, 'unit': None}], 'tags': None, 'garnish': None, 'instructions': None}])
+    assert r.json['success']
+    saved = lloid._db.get_cocktail(r.json['saved'][0]['id'])
+    assert saved['ingredients'][0]['name'] == 'Gin' and saved['ingredients'][0]['amount'] == '2'
+    r = client.post('/import/save', json=[{'name': 'Odder', 'ingredients': [{'name': 5}], 'tags': 'sour', 'instructions': ['a', 'b']}])
+    assert lloid._db.get_cocktail(r.json['saved'][0]['id'])['instructions'] == 'A b.'
+
+
+def test_monthly_run_waits_for_the_first_clean_up(lloid, client):
+    assert lloid.tidy_if_due() is False
+    conn = lloid._db._connect()
+    conn.execute("INSERT INTO cocktail_history (cocktail_id, name, data, action, saved_at, note) VALUES ('x','X','{}','update','x',?)", (lloid.clean_recipes.NOTE,))
+    conn.commit()
+    conn.close()
+    assert lloid.tidy_if_due() is True and lloid.tidy_if_due() is False
+    assert client.get('/tidy').status_code == client.get('/').status_code == 200
