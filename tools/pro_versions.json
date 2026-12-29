@@ -29,6 +29,48 @@
    "name": "Orange Juice Adjusted to Lemon",
    "description": "Orange juice made as sour as lemon juice",
    "recipe": "- 100 mL orange juice, strained\n- 5.2 g citric acid\n\nStir until the acid is dissolved.\n\nMAKES 3 oz\nSource: Modernist Pantry"
+  },
+  {
+   "id": "clarified-lemon-juice",
+   "name": "Clarified Lemon Juice",
+   "description": "Clear lemon juice for stirred and carbonated drinks",
+   "recipe": "- 400 mL lemon juice, strained, at room temperature\n- 1 mL Pectinex Ultra SP-L\n- 1.6 mL kieselsol, in two halves\n- 0.8 mL chitosan\n\nStir in the Pectinex and half of the kieselsol. Wait 15 minutes. Stir in the chitosan and wait 15 minutes. Stir in the rest of the kieselsol. Pour into the Spinzall rotor, no higher than its fill line, and spin in batch mode for 10–15 minutes. If it is still cloudy, spin it longer. Strain through a coffee filter.\n\nFor less, keep the ratio: per liter, 2–4 mL Pectinex, 2 + 2 mL kieselsol and 2 mL chitosan. Lemon tastes tired within hours, so make it the day you use it.\n\nSource: Spinzall manual, scaled from 1 L"
+  },
+  {
+   "id": "clarified-grapefruit-juice",
+   "name": "Clarified Grapefruit Juice",
+   "description": "Clear grapefruit juice for stirred and carbonated drinks",
+   "recipe": "- 400 mL grapefruit juice, strained, at room temperature\n- 1 mL Pectinex Ultra SP-L\n- 1.6 mL kieselsol, in two halves\n- 0.8 mL chitosan\n\nStir in the Pectinex and half of the kieselsol. Wait 15 minutes. Stir in the chitosan and wait 15 minutes. Stir in the rest of the kieselsol. Pour into the Spinzall rotor, no higher than its fill line, and spin in batch mode for 10–15 minutes. If it is still cloudy, spin it longer. Strain through a coffee filter.\n\nFor less, keep the ratio: per liter, 2–4 mL Pectinex, 2 + 2 mL kieselsol and 2 mL chitosan. Best on the day you make it.\n\nSource: Spinzall manual, scaled from 1 L"
+  },
+  {
+   "id": "grapefruit-juice-adjusted-to-lime",
+   "name": "Grapefruit Juice Adjusted to Lime",
+   "description": "Grapefruit juice made as sour as lime juice",
+   "recipe": "- 100 mL grapefruit juice, strained\n- 2.7 g citric acid\n- 1.3 g malic acid\n\nStir until the acid is dissolved.\n\nMAKES 3 oz\nSource: Modernist Pantry"
+  },
+  {
+   "id": "pineapple-juice-adjusted-to-lemon",
+   "name": "Pineapple Juice Adjusted to Lemon",
+   "description": "Pineapple juice made as sour as lemon juice",
+   "recipe": "- 100 mL pineapple juice, strained\n- 5.2 g citric acid\n\nStir until the acid is dissolved.\n\nMAKES 3 oz\nSource: Modernist Pantry"
+  },
+  {
+   "id": "acid-adjusted-watermelon-juice",
+   "name": "Acid-Adjusted Watermelon Juice",
+   "description": "Watermelon juice sour enough to need no lime",
+   "recipe": "- 100 mL watermelon juice, strained\n- 0.8 g citric acid\n- 0.4 g malic acid\n\nStir until the acid is dissolved. Much weaker than lime on purpose, so a drink can hold a full pour of melon.\n\nMAKES 3 oz\nSource: a first draft; the acid matches ½ oz lime juice in a 2½ oz pour"
+  },
+  {
+   "id": "acid-adjusted-apple-juice",
+   "name": "Acid-Adjusted Apple Juice",
+   "description": "Apple juice sour enough to need no lemon",
+   "recipe": "- 100 mL Fuji apple juice, strained\n- 2 g malic acid\n\nStir until the acid is dissolved. Much weaker than lemon on purpose, so a drink can hold a full pour of apple.\n\nMAKES 3 oz\nSource: a first draft; the acid matches ¾ oz lemon juice in a 2 oz pour"
+  },
+  {
+   "id": "mint-infused-white-rum",
+   "name": "Mint-Infused White Rum",
+   "description": "Fast mint infusion in the iSi",
+   "recipe": "- 300 mL white rum, at room temperature\n- 20 g mint leaves\n\nPut both in the 500 mL iSi. Charge with 1 N2O (cream) charger, shake, add a second and shake for 60 seconds. Rest for 60 seconds, then vent quickly with the iSi upright. Strain through a coffee filter.\n\nMAKES ~300 mL\nSource: Old Town Alchemy, doubled"
   }
  ],
  "links": {
@@ -97,10 +139,11 @@
      "notes": "very cold"
     }
    ],
-   "prep": "Carbonate (1 L iSi; make half for the 500 mL)\n1. Chill the iSi. Stir everything except the champagne with ice until very cold, then strain it in. It comes to about 21 oz (620 mL).\n2. Use CO2 soda chargers, not cream chargers. Charge one, shake, then stand the iSi upright and press the lever until the hiss stops. This pushes out the air.\n3. Charge a second one and shake hard. In the 1 L, add a third and shake again.\n4. Refrigerate upright for 2 to 4 hours, and drink it the same day.\n5. To open, keep it upright and hold a cloth over the nozzle and press the lever gently until all the gas is out. Only then unscrew the head.",
+   "prep": "Carbonate\n1. Stir everything except the champagne with ice until very cold, then strain. It comes to about 21 oz (620 mL).\n2. Pour into a plastic soda bottle, never glass, at most three-quarters full. It fits a 1 L bottle. Squeeze out the air and screw on the carbonation cap.\n3. Set the regulator to 45 psi or less. Connect the gas, keep the bottle upright and shake hard for 30 seconds.\n4. Disconnect, rest 1 minute, then open slowly. Do this 3 times in all, and keep it ice cold.",
    "instructions": "Pour 3½ oz of the carbonated punch gently down the side of a chilled flute. Top with ½ oz champagne. Garnish with 2 raspberries.",
    "garnish": "2 raspberries per glass",
-   "notes": "Makes 6. Adapted from Phil Ward's punch (Death & Co.). Serve it from the iSi into flutes: a punch bowl with a block of ice knocks the bubbles out."
+   "notes": "Makes 6. Adapted from Phil Ward's punch (Death & Co.). Serve it from the bottle into flutes: a punch bowl with a block of ice knocks the bubbles out.",
+   "rev": 2
   },
   {
    "id": "jungle-bird-pro",
@@ -147,6 +190,601 @@
    "instructions": "Shake with ice. Double strain into a rocks glass over a large cube. Garnish with pineapple fronds.",
    "garnish": "Pineapple fronds",
    "notes": "The adjusted pineapple takes the place of both the lime and the pineapple. Go down to ¾ oz for a less tart drink. A barspoon of amaro or coffee liqueur is a good riff."
+  },
+  {
+   "id": "paloma-pro",
+   "pro_of": "paloma-nomad",
+   "name": "Paloma (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Highball",
+   "method": "Carbonated",
+   "created_at": "2026-12-28",
+   "tags": [
+    "classic"
+   ],
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lime Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lime-juice"
+    },
+    {
+     "name": "Clarified Grapefruit Juice",
+     "amount": "1",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-grapefruit-juice"
+    },
+    {
+     "name": "Agave Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Dry Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Mezcal",
+     "amount": "½",
+     "unit": "oz",
+     "notes": "Sombra"
+    },
+    {
+     "name": "Blanco Tequila",
+     "amount": "1½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Water",
+     "amount": "2¼",
+     "unit": "oz",
+     "notes": "in place of the club soda"
+    },
+    {
+     "name": "Kosher Salt",
+     "amount": "",
+     "unit": "",
+     "notes": "for the rim"
+    }
+   ],
+   "instructions": "Rim half of a highball glass with kosher salt. Pour the carbonated Paloma gently over 1 long, very cold ice cube. Garnish with a lime wedge.",
+   "garnish": "Lime wedge",
+   "notes": "The whole drink is fizzy, not just the soda. Dry vermouth is Ian's idea.",
+   "prep": "Carbonate\n1. Mix everything except the salt and chill until almost freezing.\n2. Pour into a plastic soda bottle, never glass, at most three-quarters full. A 1 L bottle holds 3 drinks. Squeeze out the air and screw on the carbonation cap.\n3. Set the regulator to 45 psi or less. Connect the gas, keep the bottle upright and shake hard for 30 seconds.\n4. Disconnect, rest 1 minute, then open slowly. Do this 3 times in all, and keep it ice cold."
+  },
+  {
+   "id": "spicy-paloma-pro",
+   "pro_of": "spicy-paloma",
+   "name": "Spicy Paloma (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Highball",
+   "method": "Carbonated",
+   "created_at": "2026-12-28",
+   "tags": [
+    "spicy"
+   ],
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Simple Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lime Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lime-juice"
+    },
+    {
+     "name": "Clarified Grapefruit Juice",
+     "amount": "1",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-grapefruit-juice"
+    },
+    {
+     "name": "Dry Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Jalapeño-Infused Blanco Tequila",
+     "amount": "2",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Water",
+     "amount": "2¼",
+     "unit": "oz",
+     "notes": "in place of the club soda"
+    },
+    {
+     "name": "Kosher Salt",
+     "amount": "",
+     "unit": "",
+     "notes": "for the rim"
+    }
+   ],
+   "instructions": "Rim a highball glass with kosher salt. Pour the carbonated Paloma gently over 1 long, very cold ice cube. Garnish with the lime wheel.",
+   "garnish": "Lime wheel",
+   "notes": "Adapted from Phil Ward's Spicy Paloma (Death & Co.). Dry vermouth is Ian's idea.",
+   "prep": "Carbonate\n1. Mix everything except the salt and chill until almost freezing.\n2. Pour into a plastic soda bottle, never glass, at most three-quarters full. A 1 L bottle holds 3 drinks. Squeeze out the air and screw on the carbonation cap.\n3. Set the regulator to 45 psi or less. Connect the gas, keep the bottle upright and shake hard for 30 seconds.\n4. Disconnect, rest 1 minute, then open slowly. Do this 3 times in all, and keep it ice cold."
+  },
+  {
+   "id": "blinker-pro",
+   "pro_of": "blinker",
+   "name": "Blinker (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Coupe",
+   "method": "Shaken",
+   "created_at": "2026-12-28",
+   "tags": [
+    "classic"
+   ],
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Cane Syrup",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Raspberry Syrup",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Grapefruit Juice Adjusted to Lime",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "grapefruit-juice-adjusted-to-lime"
+    },
+    {
+     "name": "Rye Whiskey",
+     "amount": "2",
+     "unit": "oz",
+     "notes": ""
+    }
+   ],
+   "instructions": "Shake with ice. Double strain into a chilled coupe. Garnish with the Scotch.",
+   "garnish": "6 sprays Laphroaig 10-year Scotch",
+   "notes": "Adjusted grapefruit takes the place of both juices, and the rye goes up from 1½ oz to 2 oz."
+  },
+  {
+   "id": "paper-crane-pro",
+   "pro_of": "paper-crane",
+   "name": "Paper Crane (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Rocks",
+   "method": "Shaken",
+   "created_at": "2026-12-28",
+   "tags": [
+    "tropical"
+   ],
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Turbinado Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Pineapple Juice Adjusted to Lemon",
+     "amount": "1",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "pineapple-juice-adjusted-to-lemon"
+    },
+    {
+     "name": "Campari",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Amaro Nonino",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Bourbon",
+     "amount": "1",
+     "unit": "oz",
+     "notes": ""
+    }
+   ],
+   "instructions": "Shake with ice. Double strain into a rocks glass over a large ice cube. Garnish with a mint sprig.",
+   "garnish": "Mint sprig",
+   "notes": "1 oz of adjusted pineapple takes the place of 2¼ oz of juice. Adapted from u/Pharaohline's recipe."
+  },
+  {
+   "id": "in-sandiary-pro",
+   "pro_of": "insandiaby",
+   "name": "In-Sandiary (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Highball",
+   "method": "Shaken",
+   "created_at": "2026-12-28",
+   "tags": [],
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Simple Syrup",
+     "amount": "¼",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Acid-Adjusted Watermelon Juice",
+     "amount": "2½",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "acid-adjusted-watermelon-juice"
+    },
+    {
+     "name": "Blanco Tequila",
+     "amount": "2",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Spicy Sugar and Salt",
+     "amount": "",
+     "unit": "",
+     "notes": "for the rim"
+    }
+   ],
+   "instructions": "Rim a highball glass with spicy sugar and salt. Shake the rest with ice. Strain into a highball glass over cracked ice. Serve with a straw.",
+   "garnish": "",
+   "notes": "All of the juice is watermelon, with no lime in the way. Adapted from Joaquin Simo's recipe (Death & Co.)."
+  },
+  {
+   "id": "last-word-pro",
+   "pro_of": "last-word",
+   "name": "Last Word (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Coupe",
+   "method": "Stirred",
+   "created_at": "2026-12-28",
+   "tags": [
+    "classic",
+    "equal parts",
+    "sour"
+   ],
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lime Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lime-juice"
+    },
+    {
+     "name": "Gin",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Green Chartreuse",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Maraschino Liqueur",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "Luxardo"
+    }
+   ],
+   "instructions": "Stir with ice until chilled. Strain into a chilled coupe.",
+   "garnish": "",
+   "notes": "Same amounts as the regular, but clear and silky because nothing is shaken."
+  },
+  {
+   "id": "blood-and-sand-pro",
+   "pro_of": "blood-and-sand",
+   "name": "Blood and Sand (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Coupe",
+   "method": "Shaken",
+   "created_at": "2026-12-28",
+   "tags": [
+    "classic"
+   ],
+   "ingredients": [
+    {
+     "name": "Orange Juice Adjusted to Lemon",
+     "amount": "½",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "orange-juice-adjusted-to-lemon"
+    },
+    {
+     "name": "Sweet Vermouth",
+     "amount": "½",
+     "unit": "oz",
+     "notes": "half Punt e Mes, half Dolin Rouge"
+    },
+    {
+     "name": "Cherry Heering",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Single Malt Scotch",
+     "amount": "1¼",
+     "unit": "oz",
+     "notes": "Springbank 10-Year"
+    }
+   ],
+   "instructions": "Shake with ice. Double strain into a chilled coupe. Garnish with the cherry.",
+   "garnish": "Brandied cherry",
+   "notes": "Sharper orange cuts the sweetness of the Heering. A little more Scotch than the regular."
+  },
+  {
+   "id": "french-75-pro",
+   "pro_of": "french-75",
+   "name": "French 75 (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Flute",
+   "method": "Carbonated",
+   "created_at": "2026-12-28",
+   "tags": [
+    "classic"
+   ],
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Cane Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lemon Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lemon-juice"
+    },
+    {
+     "name": "Gin",
+     "amount": "1½",
+     "unit": "oz",
+     "notes": "Plymouth"
+    },
+    {
+     "name": "Water",
+     "amount": "1",
+     "unit": "oz",
+     "notes": "in place of the melted ice"
+    },
+    {
+     "name": "Champagne",
+     "amount": "2",
+     "unit": "oz",
+     "notes": "very cold"
+    }
+   ],
+   "instructions": "Pour 3¾ oz of the carbonated base gently into a chilled flute. Top with champagne. Garnish with the lemon twist.",
+   "garnish": "Lemon twist",
+   "notes": "The gin base is as fizzy as the champagne, so nothing goes flat when they meet.",
+   "prep": "Carbonate\n1. Mix everything except the champagne and chill until almost freezing.\n2. Pour into a plastic soda bottle, never glass, at most three-quarters full. A 1 L bottle holds 6 drinks. Squeeze out the air and screw on the carbonation cap.\n3. Set the regulator to 45 psi or less. Connect the gas, keep the bottle upright and shake hard for 30 seconds.\n4. Disconnect, rest 1 minute, then open slowly. Do this 3 times in all, and keep it ice cold."
+  },
+  {
+   "id": "mojito-pro",
+   "pro_of": "mojito",
+   "name": "Mojito (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Highball",
+   "method": "Carbonated",
+   "created_at": "2026-12-28",
+   "tags": [
+    "classic",
+    "highball"
+   ],
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Simple Syrup",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Clarified Lime Juice",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "clarified-lime-juice"
+    },
+    {
+     "name": "Mint-Infused White Rum",
+     "amount": "2",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "mint-infused-white-rum"
+    },
+    {
+     "name": "Water",
+     "amount": "2½",
+     "unit": "oz",
+     "notes": "in place of the club soda"
+    }
+   ],
+   "instructions": "Pour the carbonated Mojito gently into a highball glass over 1 long, very cold ice cube. Garnish with a mint sprig.",
+   "garnish": "Mint sprig",
+   "notes": "Clear and fizzy all the way through, with no mint leaves in the straw.",
+   "prep": "Carbonate\n1. Mix everything and chill until almost freezing.\n2. Pour into a plastic soda bottle, never glass, at most three-quarters full. A 1 L bottle holds 4 drinks. Squeeze out the air and screw on the carbonation cap.\n3. Set the regulator to 45 psi or less. Connect the gas, keep the bottle upright and shake hard for 30 seconds.\n4. Disconnect, rest 1 minute, then open slowly. Do this 3 times in all, and keep it ice cold."
+  },
+  {
+   "id": "monkey-gland-pro",
+   "pro_of": "monkey-gland",
+   "name": "Monkey Gland (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Coupe",
+   "method": "Shaken",
+   "created_at": "2026-12-28",
+   "tags": [
+    "classic"
+   ],
+   "ingredients": [
+    {
+     "name": "Grenadine",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Orange Juice Adjusted to Lemon",
+     "amount": "¾",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "orange-juice-adjusted-to-lemon"
+    },
+    {
+     "name": "London Dry Gin",
+     "amount": "2",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Absinthe",
+     "amount": "1",
+     "unit": "barspoon",
+     "notes": ""
+    }
+   ],
+   "instructions": "Shake with ice. Double strain into a chilled coupe. Garnish with an orange twist.",
+   "garnish": "Orange twist",
+   "notes": "¾ oz of adjusted orange takes the place of 2 oz of juice. It needs more grenadine than the regular to balance the acid."
+  },
+  {
+   "id": "castle-to-castle-pro",
+   "pro_of": "castle-to-castle",
+   "name": "Castle to Castle (Pro)",
+   "category": "Classic",
+   "source": "Originals",
+   "glass": "Pilsner",
+   "method": "Shaken",
+   "created_at": "2026-12-28",
+   "tags": [],
+   "ingredients": [
+    {
+     "name": "Saline Solution",
+     "amount": "5",
+     "unit": "drops",
+     "notes": ""
+    },
+    {
+     "name": "Honey Syrup",
+     "amount": "½",
+     "unit": "oz",
+     "notes": ""
+    },
+    {
+     "name": "Acid-Adjusted Apple Juice",
+     "amount": "2",
+     "unit": "oz",
+     "notes": "",
+     "type": "specialty",
+     "pantry_id": "acid-adjusted-apple-juice"
+    },
+    {
+     "name": "Irish Whiskey",
+     "amount": "1½",
+     "unit": "oz",
+     "notes": "Knappogue Castle 12-Year"
+    }
+   ],
+   "instructions": "Short shake with three ice cubes. Strain into a pilsner glass over crushed ice. Garnish with the basil sprig and serve with a straw.",
+   "garnish": "Basil sprig",
+   "notes": "All of the juice is apple, with no lemon. Adapted from Thomas Waugh's recipe (Death & Co.)."
   }
  ]
 }

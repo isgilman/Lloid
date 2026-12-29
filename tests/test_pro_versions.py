@@ -80,3 +80,34 @@ def test_cards_are_added_once(pros):
     pros.add_pro_versions()
     ids = [s['id'] for s in pros.load_pantry()['specialty']]
     assert 'orange-juice-adjusted-to-lemon' not in ids and ids.count('clarified-lime-juice') == 1
+
+
+def test_a_new_rev_corrects_only_an_unedited_recipe(pros):
+    db = pros._db
+    def old_install(edited):
+        db.delete_cocktail('killdevil-punch-pro')
+        with db._connect() as conn:
+            conn.execute("DELETE FROM cocktail_history WHERE cocktail_id='killdevil-punch-pro'")
+        old = {'id': 'killdevil-punch-pro', 'name': 'Old', 'pro_of': 'killdevil-punch', 'ingredients': [], 'prep': 'iSi'}
+        db.save_cocktail(old, note='pro version')
+        if edited:
+            db.save_cocktail({**old, 'prep': 'my way'})
+        done = [k for k in pros.json.loads(db.get_setting('pro_versions_added')) if '@' not in k]
+        db.set_setting('pro_versions_added', pros.json.dumps(done))
+        pros.add_pro_versions()
+        return db.get_cocktail('killdevil-punch-pro')['prep']
+    assert old_install(edited=True) == 'my way'
+    assert 'carbonation cap' in old_install(edited=False)
+
+
+def test_every_pro_recipe_is_complete(pros, client):
+    plan = pros.json.loads((pros.BASE_DIR / 'tools' / 'pro_versions.json').read_text(encoding='utf-8'))
+    cards = {c['id']: c['name'] for c in plan['pantry']}
+    for r in plan['recipes']:
+        for i in r['ingredients']:
+            if i.get('pantry_id'):
+                assert cards[i['pantry_id']] == i['name']
+        if pros._db.get_cocktail(r['id']):
+            assert client.get(f"/cocktails/{r['id']}").status_code == 200
+        if r['method'] == 'Carbonated':
+            assert 'never glass' in r['prep'] and any(i['name'] == 'Water' for i in r['ingredients'])

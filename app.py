@@ -451,6 +451,7 @@ _METHOD_DILUTION_OZ = {
     'built':        0.5,
     'blended':      2.0,
     'flash-blended': 1.25,
+    'carbonated':   0,      # its water is listed as an ingredient
 }
 
 
@@ -937,7 +938,7 @@ def regular_cocktails():
 
 
 def add_pro_versions():
-    """Add each card and recipe in tools/pro_versions.json once. A deleted one stays deleted."""
+    """Add each card and recipe in tools/pro_versions.json once (again when its rev goes up). A deleted one stays deleted."""
     path = BASE_DIR / 'tools' / 'pro_versions.json'
     if not path.exists():
         return
@@ -968,10 +969,16 @@ def add_pro_versions():
             _db.save_cocktail({**pro, 'pro_of': regular_id}, note='linked as pro version')
             done.add(pro_id)
     for recipe in plan['recipes']:
-        if recipe['id'] not in done and _db.get_cocktail(recipe['pro_of']):
-            if not _db.get_cocktail(recipe['id']):
-                _db.save_cocktail(recipe, note='pro version')
-            done.add(recipe['id'])
+        rev = recipe.pop('rev', 1)
+        key = recipe['id'] if rev == 1 else f"{recipe['id']}@{rev}"
+        if key in done or not _db.get_cocktail(recipe['pro_of']):
+            continue
+        have = _db.get_cocktail(recipe['id'])
+        # A newer rev replaces only what this function wrote, never an edited or deleted recipe.
+        untouched = have and all(h['note'] == 'pro version' for h in _db.get_history(recipe['id']))
+        if untouched or (not have and recipe['id'] not in done):
+            _db.save_cocktail(recipe, note='pro version')
+        done |= {recipe['id'], key}
     if done != before:
         _db.set_setting('pro_versions_added', json.dumps(sorted(done)))
 
