@@ -34,7 +34,7 @@
         </a>
         {% if is_host %}
         <a href="{{ url_for('taste_page') }}"
-           class="nav-link {% if request.endpoint in ['taste_page', 'leagues_index'] %}active{% endif %}">
+           class="nav-link nav-taste {% if request.endpoint in ['taste_page', 'leagues_index'] %}active{% endif %}">
           Taste &amp; Rank
         </a>
         {% else %}

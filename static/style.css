@@ -107,7 +107,9 @@ h1, h2, h3 {
   transition: color var(--transition), background var(--transition);
 }
 .nav-link:hover { color: var(--text); background: rgba(255,255,255,.04); }
-.nav-link.active { color: var(--text); background: rgba(255,255,255,.06); }
+
+.nav-taste, .nav-taste:hover { background: var(--accent); color: var(--bg); font-weight: 650; }
+.nav-link.active:not(.nav-taste) { color: var(--text); background: rgba(255,255,255,.06); }
 
 .nav-ai { display: flex; align-items: center; gap: 6px; }
 .ai-tag {
@@ -3205,6 +3207,20 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent-light) !i
     stroke-linejoin: round;
   }
   .tab.active { color: var(--accent-light); }
+  /* Taste is the one thing to start from anywhere, so it stands out from the bar */
+  .tab-taste { color: var(--text); font-weight: 650; }
+  .tab-taste svg {
+    box-sizing: border-box;
+    width: 54px;
+    height: 54px;
+    margin-top: -26px;
+    padding: 13px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--bg);
+    stroke-width: 1.8;
+    box-shadow: 0 0 0 5px var(--surface);
+  }
 
   .more-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 110; }
   .more-sheet.open {

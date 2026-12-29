@@ -233,6 +233,7 @@ function news() {
 // ── Views: each returns [top, main, foot] ────────────────────────────────────
 const V = {
   pick: () => [home(), `<h1 style="margin:14px 0 12px">What are you drinking?</h1>
+    <p class="t-dim" style="margin:-4px 0 14px">Anything you like, here or out. It won’t go on your shelf unless you add it.</p>
     ${S.cur ? `<div class="t-card"><p class="t-sm t-dim">Not saved yet</p><b class="t-name">${esc(S.cur.b || 'Unnamed bottle')}</b><div class="t-row" style="margin-top:12px"><button class="btn btn-primary t-grow" data-a="resume">Continue</button><button class="btn" data-a="discard">${S.sure === 'draft' ? 'Tap again to discard' : 'Discard'}</button></div></div>` : ''}
     <input type="text" id="q" placeholder="Bottle name" autocomplete="off" aria-label="Bottle name" value="${esc(S.q)}">
     <button class="btn t-full" style="margin-top:10px" data-a="photo">${CAMERA}Photograph the label or barcode</button>
@@ -336,7 +337,7 @@ function draw(fromPop) {
   const sx = [...document.querySelectorAll('#t .t-scroll')].map(e => e.scrollLeft);
   const a = document.activeElement, sel = !a ? '' : a.id ? '#' + CSS.escape(a.id) : a.dataset.a ? `#t [data-a="${a.dataset.a}"]${a.dataset.v != null ? `[data-v="${CSS.escape(a.dataset.v)}"]` : ''}` : '';
   $('#t-top').innerHTML = t; $('#t-main').innerHTML = m; $('#t-foot').innerHTML = f;
-  document.body.classList.toggle('t-focus', !HOMES[S.v]);
+  document.body.classList.toggle('t-focus', !HOMES[S.v] && S.v !== 'bottle');
   if (id === last) {
     document.querySelectorAll('#t .t-scroll').forEach((e, i) => { e.scrollLeft = sx[i] || 0; });
     scrollTo({top: y, behavior: 'instant'});
@@ -633,6 +634,7 @@ document.addEventListener('keydown', e => {
 {
   const p = new URLSearchParams(location.search), l = D.lists.find(x => x.id === p.get('list'));
   if (l) { S.list = l.id; S.cat = Object.keys(R).find(c => R[c].some(n => l.members.includes(n))) || S.cat; }
+  S.q = (HOST && p.get('q')) || '';     // a name typed on the Shelf
   if (D.view === 'bottle') { S.b = p.get('name'); S.v = 'bottle'; } else if (p.size) history.replaceState({}, '', location.pathname);
   const [what] = ['start', 'rank', 'bottle'].filter(k => B.has(p.get(k)));
   if (what && (HOST || what === 'bottle')) A[what](p.get(what));

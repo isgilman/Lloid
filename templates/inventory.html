@@ -101,7 +101,10 @@
     {% endfor %}
   </div>
 
-  <p class="empty-filtered" id="inv-empty" style="display:none">No bottles match your search.</p>
+  <div class="empty-filtered" id="inv-empty" style="display:none">
+    <p>No bottles match your search.</p>
+    <a class="host-only btn btn-primary" style="margin-top:14px" href="{{ url_for('taste_page') }}" onclick="tasteInstead(this, 'inv-search')">Taste it without adding it</a>
+  </div>
 </div>
 
 <!-- Add Bottle Modal -->
@@ -140,6 +143,10 @@
         <div class="add-method-label">Manual entry</div>
         <div class="add-method-desc">Fill in the details yourself</div>
       </button>
+      <a class="add-method-btn" href="{{ url_for('taste_page') }}" onclick="tasteInstead(this, 'add-by-name-input')">
+        <div class="add-method-label">Just tasting it?</div>
+        <div class="add-method-desc">Review a bottle you don’t own. It stays off your shelf</div>
+      </a>
     </div>
 
     <!-- Form (shown after method is chosen or data pre-filled) -->
@@ -384,6 +391,12 @@ async function quickToggle(btn) {
   } catch(e) {
     showToast('Error updating stock', 'error');
   }
+}
+
+/** Links to Taste take along whatever name was already typed. */
+function tasteInstead(link, inputId) {
+  const q = document.getElementById(inputId).value.trim();
+  link.search = q ? '?q=' + encodeURIComponent(q) : '';
 }
 
 // ── Coming back from a bottle ─────────────────────────────────────────────────
