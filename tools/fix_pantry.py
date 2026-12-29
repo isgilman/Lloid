@@ -6,10 +6,11 @@
     python3 tools/fix_pantry.py --undo FOLDER    put pantry.json back
 
 Each fix replaces a few words, and only where those words still stand once, so a card
-edited since the check keeps its edits. Nothing changes what is marked in stock. Stop
+edited since the check keeps its edits. New cards start as not in stock. Nothing changes what is marked in stock. Stop
 Lloid first: it keeps no lock that a script can see.
 """
 import argparse, json, re, sqlite3, sys
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -66,6 +67,13 @@ def plan(conn, data, fixes):
         if new != card:
             changed.append((card, new))
         cards.append(new)
+    # Cards for what drinks use, once: never over one that is there under the same name.
+    have, ids = {clean(c['name']) for c in cards}, {c['id'] for c in cards}
+    for n in fixes.get('new', []):
+        cid = re.sub(r'[^a-z0-9]+', '-', clean(n['name']))
+        if clean(n['name']) not in have and cid not in ids:
+            cards.append({'id': cid, **n, 'in_stock': False, 'created_at': f'{date.today()}'})
+            changed.append((None, cards[-1]))
     cards.sort(key=lambda s: s['name'].lower())
     # A staple that also has a card shows its stock twice. Drop the staple if both say the same.
     out, stock = {clean(x) for x in old.get('standard_out_of_stock', [])}, {clean(c['name']): c['in_stock'] for c in cards}
@@ -91,8 +99,13 @@ def main():
         C.close(conn)
         return print('Left alone, because it was edited since: pantry.json' if left else 'Put back.')
     p, changed, twice = plan(conn, data, json.loads((HERE / 'pantry_fixes.json').read_text(encoding='utf-8')))
-    print(f"{len(changed)} cards change.")
+    added = [new['name'] for old, new in changed if not old]
+    print(f"{len(changed) - len(added)} cards change, {len(added)} are new.")
+    if added:
+        print(f"New, not in stock: {'; '.join(added)}")
     for old, new in changed:
+        if not old:
+            continue
         what = ', '.join(k for k in ('name', 'description', 'recipe') if new and new.get(k) != old.get(k))
         print(f"  {old['name']}: " + (what + (f" -> {new['name']}" if new['name'] != old['name'] else '') if new else 'dropped, a duplicate'))
     if twice:

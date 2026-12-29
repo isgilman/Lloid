@@ -454,5 +454,332 @@
   "clarified lime juice",
   "grenadine",
   "maple shrub"
+ ],
+ "new": [
+  {
+   "name": "Ancho Chile-Infused Sweet Vermouth",
+   "description": "",
+   "recipe": "- 1½ dried ancho chiles, stemmed and chopped\n- 375 mL Dolin Rouge vermouth\n\nCombine in a jar and leave at room temperature for 1¾ hours, stirring now and then. Strain through a fine sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Apricot-Infused Blended Scotch",
+   "description": "",
+   "recipe": "- 4 whole dried apricots, chopped\n- 375 mL Famous Grouse\n\nCombine in a jar and leave at room temperature for 24 hours, stirring now and then. Strain through a fine sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 1 L)\nSource: Death & Co."
+  },
+  {
+   "name": "Banana Chip-Infused Dark Rum",
+   "description": "",
+   "recipe": "- 1 heaping cup banana chips\n- 375 mL Gosling's Black Seal rum\n\nCombine in a jar and leave at room temperature for 24 hours, stirring now and then. Strain through a cheesecloth-lined sieve. Refrigerate overnight, then strain again the same way. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 1 L)\nSource: Death & Co."
+  },
+  {
+   "name": "Banana Syrup",
+   "description": "",
+   "recipe": "- ½ banana, sliced\n- 1 cup cane sugar\n- 1 cup water\n\nBring to a simmer, take off the heat, cover and let cool. Refrigerate overnight, then strain through a cheesecloth-lined sieve. Keeps 1 to 2 weeks refrigerated.\n\nMAKES about 1½ cups (half batch)\nSource: Death & Co."
+  },
+  {
+   "name": "Basil-Infused Blanc Vermouth",
+   "description": "",
+   "recipe": "- 12 fresh basil leaves\n- 375 mL Dolin Blanc vermouth\n\nCombine in a jar and leave at room temperature for 24 hours, covered, stirring now and then. Strain through a fine sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Bergerac Mix",
+   "description": "",
+   "recipe": "- 3 oz Bergerac red wine\n- ¾ oz Cruzan Black Strap rum\n- ¾ oz Cynar\n- ¼ oz Turbinado Syrup\n\nStir together. Keep refrigerated.\n\nMAKES 4¾ oz (half batch)\nSource: Death & Co."
+  },
+  {
+   "name": "Blueberry Syrup",
+   "description": "",
+   "recipe": "- 2½ cups blueberries\n- ½ cup sugar\n- ½ cup water\n- 1 tbsp apple cider vinegar\n\nCrush the berries with the sugar and water in a saucepan. Bring to a boil, then simmer for 15 minutes. Strain through a cheesecloth-lined sieve, pressing hard. Simmer the liquid for 10 minutes, add the vinegar and simmer for 2 more. Keeps 1 to 2 weeks refrigerated.\n\nSource: Death & Co., half batch"
+  },
+  {
+   "name": "Braeburn Apple Syrup",
+   "description": "",
+   "recipe": "- 1 cup water\n- 1 cup sugar\n- Peels and cores of 2–3 Braeburn apples\n\nBring the water and sugar to a simmer. Add the peels and cores and simmer for 30 minutes, stirring now and then. Let cool, then strain through a fine sieve. Keeps 1 to 2 weeks refrigerated.\n\nSource: Death & Co., half batch"
+  },
+  {
+   "name": "Cacao Nib-Infused Campari",
+   "description": "",
+   "recipe": "- 1½ tbsp cacao nibs\n- 375 mL Campari\n\nCombine in a jar and leave at room temperature for 1 hour, stirring now and then. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Chamomile-Infused Blanc Vermouth",
+   "description": "",
+   "recipe": "- 1½ heaping tbsp loose chamomile tea\n- 375 mL Martini Bianco vermouth\n\nCombine in a jar and leave at room temperature for 1¾ hours, stirring now and then. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Chamomile-Infused Rye Whiskey",
+   "description": "",
+   "recipe": "- 1½ heaping tbsp loose chamomile tea\n- 375 mL Old Overholt rye\n\nCombine in a jar and leave at room temperature for 1¾ hours, stirring now and then. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 1 L)\nSource: Death & Co."
+  },
+  {
+   "name": "Coconut Green Tea-Infused Blended Scotch",
+   "description": "",
+   "recipe": "- 3 heaping tsp loose green tea with coconut\n- 375 mL Famous Grouse\n\nCombine in a jar and leave at room temperature for 30 minutes, stirring now and then. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Coconut-Infused Bourbon",
+   "description": "",
+   "recipe": "- 75 g shredded coconut\n- 375 mL Michter's bourbon\n\nVacuum seal together and cook sous vide for 30 minutes at 60°C/140°F. Strain through a fine sieve. Freeze until the fat sets on top, lift it off, and strain through muslin. Keeps indefinitely refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL batch)\nSource: NoMad"
+  },
+  {
+   "name": "Coconut-Infused Vodka",
+   "description": "",
+   "recipe": "- 75 g shredded coconut\n- 375 mL Absolut Elyx vodka\n\nVacuum seal together and cook sous vide for 30 minutes at 60°C/140°F. Strain through a fine sieve. Freeze until the fat sets on top, lift it off, and strain through muslin. Keeps indefinitely refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL batch)\nSource: NoMad"
+  },
+  {
+   "name": "Coffee- and Chile-Infused Campari",
+   "description": "",
+   "recipe": "- 8 g dried puya chile, crumbled\n- 8 g dried morita chile, crumbled\n- 8 g dried mulato chile, crumbled\n- 3 heaping tsp whole coffee beans\n- 375 mL Campari\n\nCombine in a jar and leave at room temperature for 5 hours, stirring now and then. Strain through a fine sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 1 L)\nSource: Death & Co."
+  },
+  {
+   "name": "Coffee-Infused Sweet Vermouth",
+   "description": "",
+   "recipe": "- 1 heaping tbsp whole coffee beans\n- 375 mL Carpano Antica vermouth\n\nCombine in a jar and leave at room temperature for 24 hours, covered, stirring now and then. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 1 L)\nSource: Death & Co."
+  },
+  {
+   "name": "Cold Brew Coffee Concentrate",
+   "description": "",
+   "recipe": "- 115 g coffee, ground medium\n- 500 g water\n\nStir gently, just until all the grounds are wet; stirring more overextracts it. Cover and refrigerate for 18 hours. Strain through a coffee filter. Keeps up to 1 week refrigerated.\n\nMAKES ~450 g (scaled from 1.8 kg batch)\nSource: NoMad"
+  },
+  {
+   "name": "Cumin Syrup",
+   "description": "",
+   "recipe": "- 3 tbsp cumin seeds\n- 1 cup sugar\n- 1 cup water\n\nToast the seeds in a dry pan over medium-low heat until fragrant. Bring the sugar and water to a boil, stirring until dissolved. Take off the heat, add the seeds, cover and leave for 6 hours. Strain through a cheesecloth-lined sieve. Keeps 1 to 2 weeks refrigerated.\n\nMAKES about 1½ cups (half batch)\nSource: Death & Co."
+  },
+  {
+   "name": "Curried Ginger Syrup",
+   "description": "",
+   "recipe": "- 1 tbsp Tellicherry black peppercorns\n- 1 tbsp grains of paradise\n- 1 tbsp coriander seeds\n- ¾ cup turbinado sugar\n- ¼ cup superfine sugar\n- 1 cup hot water\n- 2 sprigs fresh curry leaves, muddled\n\nToast the spices in a saucepan over medium heat for 2–3 minutes. Add the sugars and water, bring to a boil while stirring, then simmer for 2 minutes. Take off the heat, add the curry leaves, cover and leave for 1 hour. Strain through a cheesecloth-lined sieve, pressing hard. The book lists no ginger here, despite the name. Keeps 1 to 2 weeks refrigerated.\n\nMAKES about 1½ cups (half batch)\nSource: Death & Co."
+  },
+  {
+   "name": "Donn's Mix #1",
+   "description": "",
+   "recipe": "- 2 parts grapefruit juice, ideally ruby red\n- 1 part Cinnamon Syrup\n\nStir together. Best on the day you make it.\n\nSource: Death & Co."
+  },
+  {
+   "name": "Dried Currant-Infused Rye Whiskey",
+   "description": "",
+   "recipe": "- 1½ cups dried currants\n- 375 mL Wild Turkey rye\n\nCombine in a jar and leave at room temperature for 48 hours, stirring daily. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Earl Grey-Infused Blanc Vermouth",
+   "description": "",
+   "recipe": "- 2 heaping tbsp loose Earl Grey tea\n- 375 mL Dolin Blanc vermouth\n\nCombine in a jar and leave at room temperature for 45 minutes, stirring now and then. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Espresso-Infused Turbinado Syrup",
+   "description": "",
+   "recipe": "- 2 oz espresso-roast coffee beans, coarsely ground\n- 1 cup water, at room temperature\n- Turbinado Syrup, to taste\n\nStir the coffee into the water, cover and leave for 12–16 hours. Strain through a fine sieve, then sweeten with the syrup to taste. Keeps 1 to 2 weeks refrigerated.\n\nSource: Death & Co., half batch"
+  },
+  {
+   "name": "Fuji Apple-Infused Blended Scotch",
+   "description": "",
+   "recipe": "- 1½ Fuji apples, chopped, with cores and peels\n- 375 mL Famous Grouse\n\nCombine in a jar and leave at room temperature for 1 week, stirring daily. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Ginger Syrup",
+   "description": "",
+   "recipe": "- ½ cup (120 mL) fresh ginger juice, from about 24 oz ginger\n- 1 cup (200 g) superfine sugar\n\nJuice the ginger, or grate it finely and squeeze it through a clean towel. Blend with the sugar until dissolved. Keeps 1 to 2 weeks refrigerated.\n\nMAKES about 1 cup\nSource: Death & Co."
+  },
+  {
+   "name": "Granny Smith Apple-Infused Rhum Barbancourt",
+   "description": "",
+   "recipe": "- 2 Granny Smith apples, chopped, with cores and peels\n- 375 mL Barbancourt white rum\n\nCombine in a jar and leave at room temperature for 1 week, stirring daily. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Grapefruit-Infused Punt e Mes",
+   "description": "",
+   "recipe": "- Zest of 1 ruby red grapefruit\n- 375 mL Punt e Mes\n\nCombine in a jar, cover and refrigerate for 24 hours. Strain through a fine sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Hibiscus Syrup",
+   "description": "",
+   "recipe": "- 50 g dried hibiscus flowers\n- 1 cup water\n- 1 cup superfine sugar\n\nBoil the water, take it off the heat, add the flowers and cover for 20 minutes. Strain through a cheesecloth-lined sieve. Stir in the sugar over low heat until dissolved; do not boil. Keeps 1 to 2 weeks refrigerated.\n\nMAKES about 1½ cups (half batch)\nSource: Death & Co."
+  },
+  {
+   "name": "Honey Nut Cheerio-Infused Cream",
+   "description": "",
+   "recipe": "- 1 cup heavy cream\n- 1 cup Honey Nut Cheerios\n\nStir gently, cover and refrigerate for 1 hour. Strain through a cheesecloth-lined sieve, pressing lightly. Keeps up to 2 days refrigerated.\n\nSource: Death & Co., half batch"
+  },
+  {
+   "name": "Hot Chocolate Base",
+   "description": "",
+   "recipe": "- 360 g cream\n- 40 g water\n- 0.4 g salt\n- 1 vanilla bean, split\n- 30 g sugar\n- 40 g 55% chocolate\n- 52 g 72% chocolate\n\nWarm the cream and water to just below a simmer and take off the heat. Whisk in everything else until smooth. Let cool. Keeps up to 1 week refrigerated (the book says 1 month, but warmed cream doesn't keep that long).\n\nMAKES ~520 g (scaled from 2.6 kg batch)\nSource: NoMad"
+  },
+  {
+   "name": "Jasmine Pearl Syrup",
+   "description": "",
+   "recipe": "- 5 g jasmine pearl green tea\n- 130 g hot water\n- 115 g sugar\n\nSteep the tea in the water for 3 minutes. Strain, then stir in the sugar until dissolved. Let cool. Keeps up to 1 month refrigerated.\n\nMAKES ~245 g (scaled from 1.7 kg batch)\nSource: NoMad"
+  },
+  {
+   "name": "Kumquat Cordial",
+   "description": "",
+   "recipe": "- 1 cup sugar\n- ½ cup kumquats, thinly sliced\n- ¼ cup water\n- 2 tbsp lime juice\n- 1½ tbsp lemon juice\n\nPulse in a blender until the kumquats are finely chopped. Cover and refrigerate for 24 hours, then strain through a fine sieve. Keeps up to 1 week refrigerated.\n\nSource: Death & Co."
+  },
+  {
+   "name": "Lapsang Souchong-Infused Blanco Tequila",
+   "description": "",
+   "recipe": "- 1½ heaping tbsp loose Lapsang Souchong tea\n- 375 mL Siembra Azul blanco tequila\n\nCombine in a jar and leave at room temperature for 5 hours, stirring now and then. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Lavender-Infused Bernheim Original Wheat Whiskey",
+   "description": "",
+   "recipe": "- 1½ tsp dried lavender\n- 375 mL Bernheim Original wheat whiskey\n\nCombine in a jar and leave at room temperature for 30 minutes. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Mustard Seed-Infused Japanese Whisky",
+   "description": "",
+   "recipe": "- 20 g horseradish, washed, peeled and chopped\n- 50 g ground mustard seeds\n- 375 mL Kikori whiskey\n\nCombine in a 500 mL iSi. Charge the iSi twice with N2O (cream) chargers, shaking after each. Rest 5 minutes, then vent quickly with the iSi upright. When the bubbling stops, strain through a coffee filter. Keeps up to 8 weeks refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL batch)\nSource: NoMad"
+  },
+  {
+   "name": "Olive Oil-Washed Blanco Tequila",
+   "description": "",
+   "recipe": "- 15 g extra-virgin olive oil\n- 375 mL Excellia Blanco tequila\n\nCombine in a jar and shake for 15 seconds every 30 minutes. After 3 hours, freeze for 8 hours. Skim off the solid oil and strain through a coffee filter. Keeps up to 2 months refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL batch)\nSource: NoMad"
+  },
+  {
+   "name": "Oolong Syrup",
+   "description": "",
+   "recipe": "- 4 g oolong tea, such as Wood Dragon\n- 135 g hot water\n- 115 g sugar\n\nSteep the tea in the water for 12 minutes, tasting as you go. Strain without pressing, or it turns tannic. Stir in the sugar until dissolved. Keeps up to 1 month refrigerated.\n\nSource: NoMad, scaled from 950 g water"
+  },
+  {
+   "name": "Pandan-Infused Blended Scotch",
+   "description": "",
+   "recipe": "- 1 pandan leaf\n- 375 mL Johnnie Walker Black Label\n\nVacuum seal together and cook sous vide for 30 minutes at 70°C/160°F. Strain through a fine sieve. Keeps indefinitely refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL batch)\nSource: NoMad"
+  },
+  {
+   "name": "Pecan-Infused Bourbon",
+   "description": "",
+   "recipe": "- 1 cup pecan halves\n- Salt, black pepper and cayenne\n- 375 mL Buffalo Trace bourbon\n\nSoak the pecans in cold water for 20 minutes and drain well. Season, then bake at 300°F for 20 minutes, stirring now and then so they do not burn. Let cool. Combine with the bourbon and leave at room temperature for 1 week, stirring daily. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Pendennis Mix",
+   "description": "",
+   "recipe": "- 2 oz Simple Syrup\n- 1 oz apricot liqueur (Marie Brizard)\n- 2 tsp peach liqueur (Marie Brizard)\n\nStir together. Keep refrigerated.\n\nMAKES about 3¼ oz\nSource: Death & Co."
+  },
+  {
+   "name": "Pineapple-Infused Flor de Caña Extra-Dry White Rum",
+   "description": "",
+   "recipe": "- 1½ cups cubed pineapple\n- 375 mL Flor de Caña Extra-Dry White rum\n\nCombine in a jar, cover and refrigerate for 5 days, stirring daily. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Queen of Earl Tea-Infused Reposado Tequila",
+   "description": "",
+   "recipe": "- ½ tsp loose Queen of Earl tea\n- 375 mL Siembra Azul reposado tequila\n\nCombine in a jar and leave at room temperature for 10 minutes. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Raisin-Infused Barbancourt Blanc Rhum",
+   "description": "",
+   "recipe": "- 38 g raisins\n- 375 mL Barbancourt Blanc rhum\n\nVacuum seal together and cook sous vide for 15 minutes at 60°C/140°F. Strain through a fine sieve. Keeps indefinitely refrigerated.\n\nMAKES ~375 mL (scaled from 1 L batch)\nSource: NoMad"
+  },
+  {
+   "name": "Red Bell Pepper and Thai Bird Chile-Infused Barolo Chinato",
+   "description": "",
+   "recipe": "- 1½ Thai bird chiles, chopped\n- ¾ red bell pepper, seeded and chopped\n- 375 mL Cocchi Barolo Chinato\n\nCombine in an iSi, staying below its fill line. Charge the iSi twice with N2O (cream) chargers, shaking after each. Rest 5 minutes, then vent quickly with the iSi upright. When the bubbling stops, strain through a coffee filter. Keeps up to 1 month refrigerated.\n\nMAKES ~375 mL (scaled from 1 L batch)\nSource: NoMad"
+  },
+  {
+   "name": "Red Bell Pepper Purée",
+   "description": "",
+   "recipe": "- 1 red bell pepper, seeded and chopped\n- A splash of water\n\nBlend until smooth, then strain through a fine sieve. Keeps up to 3 days refrigerated.\n\nSource: Death & Co."
+  },
+  {
+   "name": "Red Pepper Agave Syrup",
+   "description": "",
+   "recipe": "- 65 mL red bell pepper juice\n- 130 mL Agave Syrup\n\nStir together until even. Keeps up to 2 weeks refrigerated.\n\nMAKES ~195 mL (scaled from 1.4 L batch)\nSource: NoMad"
+  },
+  {
+   "name": "Red Pepper Honey Syrup",
+   "description": "",
+   "recipe": "- 40 mL red bell pepper juice\n- 225 g clover honey\n\nStir together until even. Keeps up to 2 weeks refrigerated.\n\nMAKES ~200 mL\nSource: NoMad, scaled from 2.7 kg honey"
+  },
+  {
+   "name": "Red Thai Chile-Infused Rittenhouse Rye",
+   "description": "",
+   "recipe": "- 5 dried red Thai chiles, crumbled\n- 375 mL Rittenhouse rye\n\nCombine in a jar and leave at room temperature for 15 minutes, tasting often, until it is as hot as you like. Strain through a fine sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Rhubarb Syrup",
+   "description": "",
+   "recipe": "- 125 g rhubarb juice, strained\n- 125 g turbinado sugar\n\nWarm the juice to just under a simmer, then stir in the sugar until dissolved. Let cool. Juice only the stalks; the leaves are poisonous. Keeps up to 2 weeks refrigerated.\n\nMAKES ~250 g (scaled from 500 g batch)\nSource: NoMad"
+  },
+  {
+   "name": "Roasted Poblano Pepper Syrup",
+   "description": "",
+   "recipe": "- 2 large poblano peppers, or enough for 125 g roasted\n- Olive oil\n- 63 g water\n- 75 g sugar\n\nRub the peppers with oil and broil for about 8 minutes, turning, until charred all over. Let cool, then peel and seed. Blend 125 g with the water until smooth, pass through a fine sieve, and stir in the sugar. Keeps up to 2 weeks refrigerated.\n\nMAKES ~125 mL (scaled from 500 mL batch)\nSource: NoMad"
+  },
+  {
+   "name": "Rose-Infused Lillet Rose",
+   "description": "",
+   "recipe": "- 2 heaping tbsp dried rosebuds\n- 375 mL Lillet Rosé\n\nCombine in a jar and leave at room temperature for 1½ hours, stirring now and then. Strain through a fine sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Sage-Infused Blanc Vermouth",
+   "description": "",
+   "recipe": "- ¼ oz (7 g) dried whole-leaf sage\n- 375 mL Dolin Blanc vermouth\n\nCombine in a jar and leave at room temperature for 1¼ hours, stirring now and then. Strain through a fine sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Scarlet Glow Syrup",
+   "description": "",
+   "recipe": "- 2 heaping tsp Scarlet Glow herbal tea\n- 1 cup water\n- 1 cup superfine sugar\n\nBoil the water, take it off the heat, add the tea and cover for 6 hours. Strain through a cheesecloth-lined sieve, then stir in the sugar until dissolved. Keeps 1 to 2 weeks refrigerated.\n\nMAKES about 1½ cups (half batch)\nSource: Death & Co."
+  },
+  {
+   "name": "Scarlet Glow Tea-Infused Pisco",
+   "description": "",
+   "recipe": "- 2 heaping tbsp Scarlet Glow herbal tea\n- 375 mL Macchu pisco\n\nCombine in a jar and leave at room temperature for 1½ hours, stirring now and then. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Sorrel-Infused Blanc Vermouth",
+   "description": "",
+   "recipe": "- 50 g sorrel\n- 375 mL Dolin Blanc vermouth\n\nBlend until smooth and strain. Vacuum seal and cook sous vide for 30 minutes at 60°C/140°F. Cool the bag in water, then strain through a coffee filter. Keeps up to 2 months refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL batch)\nSource: NoMad"
+  },
+  {
+   "name": "Spiced Pear-Infused Blanco Tequila",
+   "description": "",
+   "recipe": "- 1½ red Anjou pears, chopped\n- ½ Granny Smith apple, chopped, with core and peel\n- 1 clove\n- ½ cinnamon stick\n- 375 mL Siembra Azul blanco tequila\n\nCombine in a jar and leave at room temperature for 1 week, covered, stirring daily. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Strawberry Pickling Liquid",
+   "description": "",
+   "recipe": "- 125 g white balsamic vinegar\n- 25 g sugar\n- 5 g salt\n- 128 g water\n- 2–3 strawberries, hulled\n\nBoil everything except the strawberries, then pour it over them in a heatproof bowl. Let cool. Keeps up to 1 month refrigerated.\n\nSource: NoMad, quarter batch"
+  },
+  {
+   "name": "Strawberry- and Pineapple-Infused Pisco",
+   "description": "",
+   "recipe": "- 2 cups cubed pineapple\n- 2 cups halved strawberries\n- 375 mL Macchu pisco\n\nCombine in a jar, cover and refrigerate for 5 days, stirring daily. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Sugar Snap Pea-Infused Gin",
+   "description": "",
+   "recipe": "- 1 cup sugar snap peas, coarsely chopped\n- 375 mL Plymouth gin\n\nCombine in a jar and leave at room temperature for 1 hour, stirring now and then. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Summer Royale Tea-Infused Flor de Caña White Rum",
+   "description": "",
+   "recipe": "- 1½ heaping tbsp loose Summer Royale tea\n- 375 mL Flor de Caña Extra-Dry White rum\n\nCombine in a jar and leave at room temperature for 1 hour, stirring now and then. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Sunset Oolong Cold Brew",
+   "description": "",
+   "recipe": "- 2 g Sunset Oolong tea\n- 250 mL cold water\n\nStir, cover loosely and refrigerate for 12 hours. Strain. Keeps up to 2 weeks refrigerated.\n\nMAKES ~250 mL (scaled from 1 L batch)\nSource: NoMad"
+  },
+  {
+   "name": "Szechuan Peppercorn-Infused Gin",
+   "description": "",
+   "recipe": "- 11 g Szechuan peppercorns\n- 375 mL Plymouth gin\n\nCombine in a jar and leave at room temperature for 35 minutes, stirring now and then. Strain through a fine sieve. That is the Death & Co. version. NoMad's is much stronger: 38 g for 30 minutes, tasting as you go. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 1 L)\nSource: Death & Co. and NoMad"
+  },
+  {
+   "name": "Toby's Sour Cherry Shrub",
+   "description": "",
+   "recipe": "- 2 quarts sour cherries, rinsed, with any rot cut away\n- Apple cider vinegar, enough to cover\n- ½ cup raw sugar, plus more to taste\n\nMash the unpitted cherries in a nonreactive pot and cover them with the vinegar. Cover and leave at room temperature for 1 week, stirring daily; a strong smell is normal. Stir in the sugar and boil gently for 1 hour. Let cool a little and strain through a cheesecloth-lined sieve. Taste a few tablespoons, chilled, over ice with soda. If it is too tart, stir in more sugar while it is warm. Keeps indefinitely refrigerated.\n\nSource: Death & Co."
+  },
+  {
+   "name": "Watermelon-Infused Dry Vermouth",
+   "description": "",
+   "recipe": "- 5 cubes watermelon, 1 inch each\n- 375 mL Dolin Dry vermouth\n\nBlend until smooth and leave at room temperature for 1 hour. Strain through a cheesecloth-lined sieve. Keep refrigerated.\n\nMAKES ~375 mL (scaled from 750 mL)\nSource: Death & Co."
+  },
+  {
+   "name": "Whey Syrup",
+   "description": "",
+   "recipe": "- 225 mL yogurt whey\n- 200 g sugar\n\nBlend until the sugar dissolves, then strain through a fine sieve. Keeps up to 2 weeks refrigerated.\n\nSource: NoMad, quarter batch"
+  }
  ]
 }

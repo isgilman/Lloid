@@ -41,3 +41,13 @@ def test_duplicates_go_only_when_nothing_is_lost(tmp_path):
     new = p['files']['pantry.json']
     assert {c['id'] for c in new['specialty']} == {'used', 'Grenadine', 'Lime'}
     assert twice == ['grenadine'] and new['standard'] == ['lime', 'salt']
+
+
+def test_new_cards_start_out_of_stock_and_never_replace_one(tmp_path):
+    conn = setup(tmp_path, [card('mine', 'my way', name='Ginger Syrup', stock=True)])
+    new = [{'name': n, 'description': '', 'recipe': 'book way'} for n in ('Ginger Syrup', 'Cumin Syrup')]
+    p, _, _ = F.plan(conn, tmp_path, {**fixes(), 'new': new})
+    got = {c['name']: (c['recipe'], c['in_stock']) for c in p['files']['pantry.json']['specialty']}
+    assert got == {'Ginger Syrup': ('my way', True), 'Cumin Syrup': ('book way', False)}
+    C.apply(conn, tmp_path, p, F.NOTE)
+    assert not F.plan(conn, tmp_path, {**fixes(), 'new': new})[0]['files']
