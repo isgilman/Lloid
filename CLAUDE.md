@@ -42,6 +42,7 @@ Data/
   lloid.db            SQLite DB (gitignored — personal data)
 reorder_ingredients.py  One-shot script: reorder recipe ingredients by build tier
 harmonize.py    Bulk-normalizes cocktails.json
+tools/fix_bottle_details.py  Corrects bottle details from the checked list in bottle_details.json (dry run unless --apply; has --undo)
 prune_history.py        Drops no-change rows from version history (report only unless --apply)
 tests/test_app.py       `python -m pytest tests` (runs on a temporary copy of the data)
 ```
