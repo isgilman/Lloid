@@ -231,3 +231,11 @@ def test_guest_recipe_waits_for_the_host(lloid, client):
 
 def test_secret_key_is_not_the_public_default(lloid):
     assert len(lloid.app.secret_key) >= 32 and 'dev-key' not in lloid.app.secret_key
+
+
+def test_adjusted_juice_does_not_cover_the_plain_juice(lloid):
+    pantry = {'standard': [], 'specialty': [
+        {'id': 'x', 'name': 'Pineapple Juice Adjusted to Lime', 'in_stock': True}]}
+    stock = lloid.BarStock([], pantry)
+    assert stock('Pineapple Juice')[0] == 0
+    assert stock('Pineapple Juice Adjusted to Lime')[0] == 2

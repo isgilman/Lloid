@@ -820,6 +820,9 @@ class BarStock:
         # "Chai-Infused Sweet Vermouth" must not stand in for plain sweet vermouth.
         for item in self.specialty:
             p = clean(item.get('name', ''))
+            # "Pineapple Juice Adjusted to Lime" is as sour as lime, so it is not pineapple juice.
+            if word_in('adjusted', p) and not word_in('adjusted', ing):
+                continue
             if item.get('in_stock') and p and (word_in(ing, p) or word_in(p, ing)):
                 return EXACT, item['name']
         return (level, bottle['Name']) if bottle else (NONE, None)
