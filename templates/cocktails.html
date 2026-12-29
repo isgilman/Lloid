@@ -156,7 +156,7 @@
        data-method="{{ c.get('method_norm', '') | lower }}"
        data-tags="{{ c.get('tags', []) | join('|') | lower }}"
        data-creator="{{ c.get('creator_tokens', []) | join('|') }}"
-       data-ingredients="{{ (c.get('ingredients', []) | map(attribute='name') | list + c.get('ingredients', []) | map(attribute='notes') | list) | join(' ') | lower }}">
+       data-ingredients="{{ (c.get('ingredients', []) | map(attribute='name') | list + c.get('ingredients', []) | map(attribute='notes') | list) | join(' ') | lower }}{% if c.get('ingredients', []) | selectattr('name', 'equalto', 'Egg White') | list %} vegan foamer{% endif %}">
       {{ glass(c) }}
       <div class="cocktail-card-body">
         <h3 class="cocktail-card-name">{{ c.name }}{% if c.get('premium') %} <span class="premium-dot" title="Premium cocktail">✦</span>{% endif %}{% if c.has_pro %} <span class="pro-tag" title="Has a pro version">Pro</span>{% endif %}</h3>

@@ -110,6 +110,10 @@ DEFAULT_PANTRY_STANDARD = [
     'thyme', 'tonic water', 'turbinado sugar', 'turbinado syrup', 'water',
 ]
 
+# Any recipe that lists the first also takes the second, a pantry card: {name: (card name, amount per drink)}.
+# Kept as a rule so that recipes stay as their source wrote them and new ones get it too.
+EITHER = {'egg white': ('Vegan Foamer', '½–¾ oz')}
+
 # Ingredient name → shelf styles. Used for typical strengths and shelf search links;
 # what a recipe can be made with is decided in matching.py.
 CATEGORY_MAP = {
@@ -826,7 +830,16 @@ class BarStock:
                 continue
             if item.get('in_stock') and p and (word_in(ing, p) or word_in(p, ing)):
                 return EXACT, item['name']
+        other = self.either(name)
+        if other and other[0].get('in_stock'):
+            return EXACT, other[0]['name']
         return (level, bottle['Name']) if bottle else (NONE, None)
+
+    def either(self, name):
+        """(pantry card, amount) that serves just as well as this ingredient, or None."""
+        want, amount = EITHER.get(clean(name), ('', ''))
+        card = next((s for s in self.specialty if s.get('name') == want), None) if want else None
+        return card and (card, amount)
 
     def resolve(self, ing, premium=False):
         """(level, source, linked specialty item) for a recipe's ingredient row."""
@@ -2413,7 +2426,7 @@ def pantry():
                 ing_clean = clean(ing.get('name', ''))
                 if not item_clean:
                     break
-                if item_clean == ing_clean or word_in(item_clean, ing_clean):
+                if item_clean == ing_clean or word_in(item_clean, ing_clean) or EITHER.get(ing_clean, ('',))[0] == item['name']:
                     matched_specific = True
                     break
                 if word_in(ing_clean, item_clean):
@@ -2690,6 +2703,9 @@ def cocktail_detail(cocktail_id):
         level, source, item = stock.resolve(ing, is_premium)
         ing['level'], ing['available'], ing['source'] = level, level > NONE, source
         ing['pantry_item'] = item
+        ing['either'] = stock.either(ing['name'])
+        if ing['either'] and level:
+            ing['source'] = source = 'pantry'
         if level and source and source != 'pantry' and not item:
             # The source may be a house-made item rather than a bottle; link it so its
             # stock can be switched from here.

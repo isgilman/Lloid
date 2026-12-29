@@ -120,6 +120,8 @@ When `blend_components` is present (sourced blends, collaborative series), omit 
 - `CLOSE`: a different bottle that keeps the drink recognisable. Always shown by name, never silently
 - `NONE`
 
+`EITHER` in app.py lists ingredients that a pantry card replaces outright: a recipe with Egg White also offers Vegan Foamer, and either one in stock is enough. Recipes keep saying "Egg White"; don't rewrite them.
+
 `matching.py` turns every ingredient name and every bottle into a class (rums also get origin, cane, age, funk and proof) and compares those, never the wording. "Smith & Cross", "Aged Jamaican Rum" and "Aged Rum" must stay consistent with each other. To change what may stand in for what, edit `CLOSE_TO` (or `_rum_level` for rum); a class not listed there has no substitute. New products need a line in `_RULES`, specific before general.
 
 `get_makeable_status()` returns `(ok, missing, subs)`. A premium bottle only counts in recipes marked premium. Reclassify premium bottles one at a time through `/premium`, never in bulk.

@@ -115,6 +115,7 @@
               {{ ing.name }}
             {% endif %}
             {% if ing.notes %}<span class="ingredient-notes">{{ ing.notes }}</span>{% endif %}
+            {% if ing.either %}<span class="ingredient-sub">or {{ ing.either[1] }} <a href="{{ url_for('pantry') }}#card-{{ ing.either[0].id }}" class="ing-pantry-link">{{ ing.either[0].name }}</a> per drink</span>{% endif %}
             {% if ing.level == 1 %}<span class="ingredient-sub">Close substitute: {{ ing.source }}</span>
             {% elif ing.premium_option %}<span class="ingredient-sub ingredient-sub-dim">You have {{ ing.premium_option }}, kept for premium drinks</span>{% endif %}
           </div>

@@ -239,3 +239,22 @@ def test_adjusted_juice_does_not_cover_the_plain_juice(lloid):
     stock = lloid.BarStock([], pantry)
     assert stock('Pineapple Juice')[0] == 0
     assert stock('Pineapple Juice Adjusted to Lime')[0] == 2
+
+
+def test_egg_white_or_vegan_foamer(lloid, client):
+    foamer = {'id': 'vegan-foamer', 'name': 'Vegan Foamer', 'recipe': '', 'in_stock': True}
+    def level(name, eggs, foam):
+        return lloid.BarStock([], {'standard': ['egg white'] if eggs else [], 'specialty': [{**foamer, 'in_stock': foam}]})(name)[0]
+    assert level('Egg White', True, False) and level('Egg White', False, True)
+    assert not level('Egg White', False, False)
+    assert not level('Egg Yolk', False, True) and not level('Egg', False, True)
+
+    before = lloid.load_pantry()
+    drink = next(c for c in lloid._db.get_cocktails() if any(i['name'].lower() == 'egg white' for i in c['ingredients']))
+    try:
+        lloid.save_pantry({**before, 'specialty': [s for s in before['specialty'] if s['id'] != 'vegan-foamer'] + [foamer]})
+        page = client.get(f"/cocktails/{drink['id']}").text
+        assert '#card-vegan-foamer' in page and '½–¾ oz' in page
+        assert f"/cocktails/{drink['id']}" in client.get('/pantry').text.split('card-vegan-foamer')[1]
+    finally:
+        lloid.save_pantry(before)
