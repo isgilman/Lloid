@@ -248,6 +248,17 @@ def _version_static(endpoint, values):
             values['v'] = int(path.stat().st_mtime)
 
 
+# Going back to one of these must not show the stock or details from before a change.
+FRESH_PAGES = {'inventory', 'bottle_page', 'bottle_edit', 'taste_page', 'leagues_index'}
+
+
+@app.after_request
+def _keep_fresh(response):
+    if request.endpoint in FRESH_PAGES:
+        response.headers['Cache-Control'] = 'no-store'
+    return response
+
+
 @app.after_request
 def _compress(response):
     """Gzip pages, CSS and JS. The cocktail and shelf pages are ~1 MB uncompressed,
@@ -1188,7 +1199,7 @@ def classify_cocktail_spirit(cocktail):
 
 GUEST_ACTIONS = {'ask_stream', 'ask_save', 'cocktail_order', 'host_login'}
 HOST_PAGES = {'settings_page', 'import_page', 'cocktail_new', 'cocktail_edit', 'cocktails_deleted',
-              'suggestions_page', 'premium_review', 'taste_page', 'tidy_page'}
+              'suggestions_page', 'premium_review', 'taste_page', 'tidy_page', 'bottle_edit'}
 _wrong_pins = {}     # address → times of recent wrong PINs
 
 
@@ -1469,29 +1480,23 @@ def index():
 def inventory():
     bottles = sorted(load_inventory_with_notes(), key=lambda b: b.get('Name', '').lower())
     cats    = sorted(set(b.get('Category', '') for b in bottles if b.get('Category')))
-    custom_flavor_tags = json.loads(_db.get_setting('custom_flavor_tags', '{}'))
-    custom_spirit_options = json.loads(_db.get_setting('custom_spirit_options', '{}'))
-    orders, lists = _tastings.orders(), _tastings.lists(bottles)
-    places = {n: (i + 1, len(names)) for names in orders.values() for i, n in enumerate(names)}
+    places = {n: (i + 1, len(names)) for names in _tastings.orders().values() for i, n in enumerate(names)}
     for b in bottles:
         b['rank'] = places.get(b['Name'])
-        b['ranks'] = []
-        if b['rank']:
-            order = orders[next(c for c, names in orders.items() if b['Name'] in names)]
-            b['ranks'] = [(b.get('Category', ''), *b['rank'])]
-            for l in lists:
-                if b['Name'] in l['members']:
-                    ranked = [n for n in order if n in l['members']]
-                    b['ranks'].append((l['name'], ranked.index(b['Name']) + 1, len(ranked)))
-    all_distilleries = load_distilleries()
-    distillery_map = {d['id']: d for d in all_distilleries}
-    for b in bottles:
-        dids = (b.get('spirit_details') or {}).get('distilleries') or []
-        b['distillery_list'] = [distillery_map[did] for did in dids if did in distillery_map]
-    return render_template('inventory.html', bottles=bottles, categories=cats,
-                           custom_flavor_tags=custom_flavor_tags,
-                           custom_spirit_options=custom_spirit_options,
-                           all_distilleries=all_distilleries)
+    return render_template('inventory.html', bottles=bottles, categories=cats, all_distilleries=load_distilleries())
+
+
+@app.route('/bottles/edit')
+def bottle_edit():
+    bottles = load_inventory_with_notes()
+    idx = find_bottle(bottles, request.args.get('name', ''))
+    if idx is None:
+        flash('That bottle is not on the shelf.', 'error')
+        return redirect(url_for('inventory'))
+    return render_template('bottle_edit.html', bottle=bottles[idx], all_distilleries=load_distilleries(),
+                           categories=sorted({b['Category'] for b in bottles if b.get('Category')}),
+                           custom_flavor_tags=json.loads(_db.get_setting('custom_flavor_tags', '{}')),
+                           custom_spirit_options=json.loads(_db.get_setting('custom_spirit_options', '{}')))
 
 
 @app.route('/inventory/flavor-tags/add', methods=['POST'])
@@ -2188,7 +2193,8 @@ def _taste_page(view):
         'bottles': [{'n': b['Name'], 'c': b.get('Category') or 'Other Spirit', 's': b.get('Style', ''),
                      'o': b.get('Country', ''), 'g': b.get('Region', ''), 'a': b.get('Age', ''),
                      'v': b.get('ABV', ''), 'p': b.get('Producer', ''), 'own': b['on_shelf'], 'dis': distillery(b),
-                     'sd': made(b) if is_host() else {k: v for k, v in made(b).items() if k != 'notes'},
+                     'sd': made(b) if is_host() or b['on_shelf'] else {k: v for k, v in made(b).items() if k != 'notes'},
+                     'use': b.get('Use', ''), 'st': (notes.get(b['Name']) or {}).get('in_stock', True),
                      'src': b.get('sources') or {}} for b in bottles],
         'opts': {o['value']: o['label'] for group in json.loads(_db.get_setting('custom_spirit_options', '{}')).values()
                  for o in group},
@@ -2196,27 +2202,37 @@ def _taste_page(view):
         'verdicts': _tastings.verdicts() if is_host() else {}, 'tastings': [], 'axes': {}, 'tags': {}, 'words': [],
         'tree': json.loads((Path(app.root_path) / 'static' / 'flavor-tree.json').read_text(encoding='utf-8')),
     }
+    # Guests see what the shelf says about its bottles: tags and the old written notes.
+    # Tastings, verdicts and anything about other bottles are Ian's own.
+    names = {b['Name'] for b in bottles if b['on_shelf'] or is_host()}
+    notes = {n: note for n, note in notes.items() if n in names}
+    data['tags'] = {n: words for n, note in notes.items() if (words := _tastings.tag_words(note['flavor_tags']))}
+    saved = _tastings.everything() if is_host() else []
+    tasted = {t['b'] for t in saved}
+    old = [{'id': 'note:' + n, 'b': n, 'd': note['updated_at'][:10], 'w': '', 'v': '', 'c': '', 'old': True,
+            'x': [_stage_words(note[s]) for s in _tastings.STAGES]}
+           for n, note in notes.items()
+           if any(note[s] for s in _tastings.STAGES) or (n in data['tags'] and n not in tasted)]
+    data['tastings'] = saved + sorted(old, key=lambda t: t['d'], reverse=True)
     if is_host():
-        # Tasting notes are Ian's own; guests only see the rankings.
         data['axes'] = json.loads(_db.get_setting('tasting_sliders', '{}'))
-        names = {b['Name'] for b in bottles}
-        notes = {n: note for n, note in notes.items() if n in names}
-        data['tags'] = {n: words for n, note in notes.items() if (words := _tastings.tag_words(note['flavor_tags']))}
         data['words'] = _tastings.tag_words(
             t['value'] for tags in json.loads(_db.get_setting('custom_flavor_tags', '{}')).values() for t in tags)
-        saved = _tastings.everything()
-        tasted = {t['b'] for t in saved}
-        old = [{'id': 'note:' + n, 'b': n, 'd': note['updated_at'][:10], 'w': '', 'v': '', 'c': '', 'old': True,
-                'x': [_stage_words(note[s]) for s in _tastings.STAGES]}
-               for n, note in notes.items()
-               if any(note[s] for s in _tastings.STAGES) or (n in data['tags'] and n not in tasted)]
-        data['tastings'] = saved + sorted(old, key=lambda t: t['d'], reverse=True)
     return render_template('taste.html', data=data)
 
 
 @app.route('/taste')
 def taste_page():
     return _taste_page('log')
+
+
+@app.route('/bottle')
+def bottle_page():
+    """Everything about one bottle, on the shelf or not. The Shelf, Taste and Rankings all open this."""
+    if not any(b['Name'] == request.args.get('name') for b in all_bottles()):
+        flash('Lloid does not know that bottle.', 'error')
+        return redirect(url_for('inventory'))
+    return _taste_page('bottle')
 
 
 @app.route('/leagues')

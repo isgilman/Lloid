@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ 'Bottle Rankings' if data.view == 'ranks' else 'Taste' }} — Lloid{% endblock %}
+{% block title %}{{ request.args.get('name') if data.view == 'bottle' else 'Bottle Rankings' if data.view == 'ranks' else 'Taste' }} — Lloid{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='tasting.css') }}">{% endblock %}
 {% block content %}
 <div id="t"><header id="t-top"></header><div id="t-main"></div><footer id="t-foot"></footer></div>

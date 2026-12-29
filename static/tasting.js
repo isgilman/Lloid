@@ -140,7 +140,7 @@ const labels = l => `<div class="t-wrap t-tags">${[...l].sort((a, b) => famAt(a)
 const tagsOf = t => [...new Set(t.old && D.tags[t.b] ? D.tags[t.b] : t.x.flatMap(x => x.f))];
 const bottleTags = n => D.tags[n] || [...new Set(T.filter(t => t.b === n).flatMap(t => t.x.flatMap(x => x.f)))];
 const some = (l, n) => l.length > n ? labels(l.slice(0, n)).replace(/<\/div>$/, `<span>+${l.length - n}</span></div>`) : labels(l);
-const when = t => `${t.old ? 'From your bottle notes, last edited ' : ''}${nice(t.d)}${t.w ? ' at ' + esc(t.w) : ''}`;
+const when = t => `${t.old ? `From ${HOST ? 'your' : 'the'} bottle notes, last edited ` : ''}${nice(t.d)}${t.w ? ' at ' + esc(t.w) : ''}`;
 const sl = (a, n) => `<div class="t-sl ${n ? 'on' : ''}" role="slider" tabindex="0" data-k="${a}" aria-label="${a}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${n}" aria-valuetext="${n || 'Not rated'}" style="--c:${AX[a] || '#80553a'}"><i style="width:${n * 20}%"></i><span>${a}</span><div class="t-nums" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<b class="${k === n ? 'on' : ''}">${k}</b>`).join('')}</div></div>`;
 // The bottle's details as a small table: value first in size, label above it
 function facts(b) {
@@ -158,11 +158,13 @@ function made(b) {
   if (!rows.length && !d.notes) return '';
   return `<h2>How it’s made</h2>${rows.length ? `<dl class="t-made">${rows.map(([l, v, sub]) => `<div><dt>${l}</dt><dd>${esc(v)}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}${d.notes ? `<p class="t-sm" style="white-space:pre-line">${esc(d.notes)}</p>` : ''}`;
 }
+const USES = {'Neat Only': 'For drinking neat', 'Premium Cocktail': 'For premium cocktails'};
+const shelf = b => `<div class="t-row t-stock">${HOST ? `<button class="stock-toggle ${b.st ? 'stock-toggle-on' : ''}" role="switch" aria-checked="${b.st}" aria-label="In stock" data-a="stock" data-v="${esc(b.n)}"><span class="stock-toggle-knob"></span></button>` : ''}<b>${b.st ? 'In stock' : 'Out of stock'}</b><span class="t-dim">${USES[b.use] || 'For cocktails'}</span></div>`;
 function about(b, big) {
   const guesses = Object.keys(F).filter(f => (b.src || {})[f] === 'inferred' && b[F[f]]).map(f => f.toLowerCase());
   return (big ? `<h1>${esc(b.n)}</h1>` : `<b class="t-name">${esc(b.n)}</b>`) +
     facts(b) +
-    `<p class="t-sm" style="margin-top:6px">${b.own ? 'On your shelf' : 'Not on your shelf'}${guesses.length ? `. <span class="t-guess">Lloid guessed the ${guesses.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</span>` : ''}</p>`;
+    `${big && b.own ? shelf(b) : ''}<p class="t-sm" style="margin-top:6px">${b.own ? (big ? '' : 'On your shelf') : HOST ? 'Not on your shelf' : 'Not on the shelf'}${guesses.length ? `. <span class="t-guess">Lloid guessed the ${guesses.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</span>` : ''}</p>`;
 }
 function tcard(t) {
   const parts = t.x.map((x, i) => {
@@ -266,9 +268,9 @@ const V = {
   bottle() {
     const b = bot(S.b), pl = places(b), ts = T.filter(t => t.b === b.n && !(t.old && t.x.every(x => !x.f.length && !x.r))), tags = bottleTags(b.n), mine = D.lists.filter(l => !l.auto);
     return [back(''), about(b, 1) + (HOST ? `<div class="t-stack" style="margin:16px 0"><div class="t-row"><button class="btn btn-primary t-grow" data-a="start" data-v="${esc(b.n)}">${ts.length ? 'Taste again' : 'Taste'}</button><button class="btn t-grow" data-a="rank" data-v="${esc(b.n)}">${pl.length ? 'Rank again' : 'Rank it'}</button></div>
-      ${b.own ? `<a class="btn" href="/inventory?open=${encodeURIComponent(b.n)}">Open on the shelf</a>` : `<div class="t-row"><button class="btn t-grow" data-a="own" data-v="${esc(b.n)}">Add to my shelf</button><button class="btn t-grow" data-a="details" data-v="${esc(b.n)}">Edit details</button></div>`}</div>` : '') +
+      ${b.own ? `<button class="btn" data-a="editown" data-v="${esc(b.n)}">Edit details</button>` : `<div class="t-row"><button class="btn t-grow" data-a="own" data-v="${esc(b.n)}">Add to my shelf</button><button class="btn t-grow" data-a="details" data-v="${esc(b.n)}">Edit details</button></div>`}</div>` : '') +
       made(b) +
-      (HOST ? `${tags.length ? `<h2>Tags</h2>${labels(tags)}` : ''}<h2>Tastings</h2>${ts.map(tcard).join('') || '<p class="t-dim">No tastings yet.</p>'}` : '') +
+      (tags.length ? `<h2>Tags</h2>${labels(tags)}` : '') + (HOST || ts.length ? `<h2>${HOST ? 'Tastings' : 'Tasting notes'}</h2>${ts.map(tcard).join('') || '<p class="t-dim">No tastings yet.</p>'}` : '') +
       (pl.length ? `<h2>Where it ranks</h2>${pchips(pl)}` : '') +
       (HOST && pl.length ? `${!mine.length ? '' : S.lists === b.n ? `<h2>Your lists</h2><p class="t-sm t-dim" style="margin-bottom:10px">Tap a list to put this bottle on it or take it off.</p><div class="t-wrap">${mine.map(l => { const on = l.members.includes(b.n); return `<button class="t-chip" data-a="member" data-v="${esc(l.id)}" aria-pressed="${on}">${on ? '✓' : PLUS} ${esc(l.name)}</button>`; }).join('')}</div>` : `<button class="t-link" style="margin-top:8px;display:block" data-a="lists">Change which of your lists it’s on</button>`}<button class="t-link" style="margin-top:8px" data-a="unrank">${S.sure === 'unrank' ? 'Tap again to take it out of the rankings' : 'Take out of the rankings'}</button>` : ''), ''];
   },
@@ -463,7 +465,7 @@ camera.onchange = () => { const f = camera.files[0]; camera.value = ''; if (f) {
 
 const A = {
   home(v) { S.st = []; S.v = v; S.sure = ''; },
-  back() { history.back(); return false; },
+  back() { if (history.length > 1) history.back(); else location.href = '/inventory'; return false; },
   photo() { camera.click(); return false; },
   typed() { const n = S.q.trim(); S.q = ''; begin(''); nameIt(n); lookUp({name: n}); },
   start(n) { S.q = ''; begin(n); },
@@ -519,8 +521,10 @@ const A = {
   },
   edit(id) { const t = T.find(x => x.id === id); S.cur = {...JSON.parse(JSON.stringify(t)), p: 0, near: [], say: '', look: '', full: ''}; delete S.cur.old; S.fam = S.sub = S.fq = ''; go('taste'); },
   async del(id) { if (sure(id) && await api('/tastings/delete', {id})) T.splice(T.findIndex(t => t.id === id), 1); },
-  async own(n) { const data = await api('/bottles/tried/shelve', {name: n}); if (data) { bot(n).own = true; if (data.tags.length) D.tags[n] = data.tags; showToast('Added to your shelf'); } },
+  async own(n) { const data = await api('/bottles/tried/shelve', {name: n}); if (data) { Object.assign(bot(n), {own: true, st: true}); if (data.tags.length) D.tags[n] = data.tags; showToast('Added to your shelf'); } },
   bottle(n) { S.b = n; S.lists = ''; go('bottle'); },
+  editown(n) { location.replace('/bottles/edit?name=' + encodeURIComponent(n)); return false; },
+  async stock(n) { const fd = new FormData(); fd.append('name', n); const data = await api('/inventory/toggle', fd); if (data) bot(n).st = data.in_stock; },
   details(n) { S.b = n; go('details'); },
   async fix() {
     const was = S.b, b = {...bot(was)}, src = {...b.src};
@@ -531,7 +535,7 @@ const A = {
     B.delete(was); B.set(b.n, b); S.b = b.n;
     T.forEach(t => { if (t.b === was) t.b = b.n; });
     if (D.verdicts[was]) D.verdicts[b.n] = D.verdicts[was];
-    if (was !== b.n || Object.keys(R).some(c => c !== b.c && R[c].includes(was))) { location.href = '/taste?bottle=' + encodeURIComponent(b.n); return false; }
+    if (was !== b.n || Object.keys(R).some(c => c !== b.c && R[c].includes(was))) { location.replace('/bottle?name=' + encodeURIComponent(b.n)); return false; }
     return A.back();
   },
   async more() {
@@ -625,11 +629,11 @@ document.addEventListener('keydown', e => {
   if (k != null) { e.preventDefault(); setS(el, Math.max(0, Math.min(5, k))); }
 });
 
-// ── Start: links from the shelf open a bottle, a tasting or a ranking ────────
+// ── Start: /bottle shows one bottle; other links open a bottle, a tasting or a ranking ────────
 {
   const p = new URLSearchParams(location.search), l = D.lists.find(x => x.id === p.get('list'));
   if (l) { S.list = l.id; S.cat = Object.keys(R).find(c => R[c].some(n => l.members.includes(n))) || S.cat; }
-  if (p.size) history.replaceState({}, '', location.pathname);
+  if (D.view === 'bottle') { S.b = p.get('name'); S.v = 'bottle'; } else if (p.size) history.replaceState({}, '', location.pathname);
   const [what] = ['start', 'rank', 'bottle'].filter(k => B.has(p.get(k)));
   if (what && (HOST || what === 'bottle')) A[what](p.get(what));
   draw();

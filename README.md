@@ -5,7 +5,7 @@ A local home bar management platform built with Python + Flask. Tracks your bott
 ## Features
 
 ### Bottle Shelf
-Browse your bar as a card grid. Each bottle shows category, style, origin, ABV, and availability. Click any card to open a detail drawer with:
+Browse your bar as a card grid. Each bottle shows category, style, origin, ABV, and availability. Tap a card to open the bottle's page, the same page Taste and Rankings open, with its tastings and rank. The page and its **Edit details** form have:
 - **Availability toggle** — mark a bottle in or out of stock (affects "Can Make" across the app)
 - **Editable details** — name, category, style, country/region of origin, age, ABV, producer, use (Cocktail / Premium / Neat Only)
 - **Tasting notes** — freetext nose, palate, and finish fields

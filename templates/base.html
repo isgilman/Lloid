@@ -29,7 +29,7 @@
           Mood
         </a>
         <a href="{{ url_for('inventory') }}"
-           class="nav-link {% if request.endpoint == 'inventory' %}active{% endif %}">
+           class="nav-link {% if request.endpoint in ['inventory', 'bottle_page', 'bottle_edit'] %}active{% endif %}">
           Bottle Shelf
         </a>
         {% if is_host %}
@@ -108,7 +108,7 @@
     <a href="{{ url_for('taste_page') }}" class="tab tab-taste {% if ep in ['taste_page', 'leagues_index'] %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M7 3h10l-1 9a4 4 0 0 1-8 0zM12 16v5M8 21h8M7.5 8h9"/></svg>Taste</a>
     {% endif %}
-    <a href="{{ url_for('inventory') }}" class="tab {% if ep == 'inventory' %}active{% endif %}">
+    <a href="{{ url_for('inventory') }}" class="tab {% if ep in ['inventory', 'bottle_page', 'bottle_edit'] %}active{% endif %}">
       <svg viewBox="0 0 24 24"><path d="M10 3h4v5l2 3v10H8V11l2-3zM8 14h8"/></svg>Shelf</a>
     {% if not is_host %}
     <a href="{{ url_for('leagues_index') }}" class="tab {% if ep == 'leagues_index' %}active{% endif %}">

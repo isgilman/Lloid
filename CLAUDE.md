@@ -34,6 +34,7 @@ flavors.py      Flavor words for the Mood page, worked out from ingredients, amo
 reset_pin.py    Clears a forgotten host PIN (run on the Mac)
 static/
   style.css     All styles (dark theme, CSS custom properties)
+  flavor-groups.js  The shelf's flavor tags by group, with colors
   app.js        Client-side filtering, sorting, feedback, toasts
 templates/      Jinja2 templates (base.html + one per page)
 Data/
@@ -142,6 +143,8 @@ Pantry staples go through `pantry_staple_matches()`: a staple covers a cut of it
 
 ## Tastings and rankings
 
+`/bottle?name=` is the one page for every bottle, on the shelf or not, tasted or not. Shelf, Taste and Rankings all open it (`V.bottle` in `tasting.js`, data from `_taste_page()`), so a new bottle detail is added there and in the form, `/bottles/edit` (`bottle_edit.html`, shelf bottles only, host only). Shelf stays a separate list because it answers "what's in the bar" and guests use it. Guests see a shelf bottle's details, tags and old written notes there, never tastings, verdicts or comments. These pages are sent `no-store` (`FRESH_PAGES`) so going back never shows old stock.
+
 `/taste` (host) and `/leagues` (everyone, rankings only) are one page: `templates/taste.html` + `static/tasting.js` + `static/tasting.css`. Tables and logic are in `tastings.py`.
 
 - `tastings`: any number per bottle. Up to 5 sliders each for nose, palate and finish, flavors, verdict, comment, place. The phone makes the id, so a repeated save can't create a double. An unsaved tasting is kept in the phone's `localStorage`
@@ -213,7 +216,7 @@ A pro version (clarified, acid-adjusted, carbonated...) is a separate recipe who
 
 ## Key patterns to maintain
 
-- Address a bottle by name, not row number: `find_bottle()` on the server, `bottleForCard()` in `inventory.html`. Row numbers go stale when another device edits the shelf, and `BOTTLES` is sorted while the CSV is not
+- Address a bottle by name, not row number: `find_bottle()` on the server, `bottleForCard()` in `inventory.html` and `/bottle?name=` in links. Row numbers go stale when another device edits the shelf, and `BOTTLES` is sorted while the CSV is not
 - Write CSV/JSON data only through `_atomic_write()` / `_dump_json()`, and put `@with_file_lock` on routes that load, change and save
 - Never put a name inside inline JS quotes ("Ti' Punch" breaks it). Use `data-confirm="..."` on forms, or `onclick='fn({{ value | tojson }})'`
 - `getSpiritDetails()` starts from the stored object so fields the form doesn't show (e.g. `blend_components`) survive an edit
@@ -224,4 +227,3 @@ A pro version (clarified, acid-adjusted, carbonated...) is a separate recipe who
 - Bottles always sorted alphabetically (`key=lambda b: b.get('Name', '').lower()`)
 - `Use` field values: `Cocktail`, `Premium Cocktail`, `Neat Only`
 - Curly apostrophes and quotes appear in some bottle names in the CSV (e.g. `Uncle John’s Apple Brandy`, `Eastern Kille Genepy L’epicca`, `The Rums of México – "Caldo"`) — match with the exact Unicode character when writing `set_bottle_note()` calls or any DB update keyed by bottle name
-- `.drawer-view-field-label { width: 90px }` — keep this wide enough for "Fermentation" to not overflow

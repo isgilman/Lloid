@@ -2021,6 +2021,10 @@ details[open] .history-toggle::before { transform: rotate(90deg); }
   border-color: var(--border-light);
   box-shadow: 0 4px 16px rgba(0,0,0,.18);
 }
+.bottle-card { position: relative; }
+.bottle-card-name a { color: inherit; text-decoration: none; }
+.bottle-card-name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }   /* the whole card opens the bottle */
+.bottle-card .bottle-stock-pill { position: relative; z-index: 1; }
 .bottle-card-oos {
   opacity: 0.55;
 }
@@ -2122,80 +2126,16 @@ details[open] .history-toggle::before { transform: rotate(90deg); }
   background: transparent;
 }
 
-/* ── Bottle drawer ───────────────────────────────────────────────────────────── */
+/* ── Bottle edit page ────────────────────────────────────────────────────────── */
 
-.bottle-drawer-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.45);
-  z-index: 200;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s ease;
-}
-.bottle-drawer-overlay.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.bottle-drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 420px;
-  max-width: 100vw;
-  height: 100dvh;
-  background: var(--bg-card);
-  border-left: 1px solid var(--border);
-  z-index: 201;
-  display: flex;
-  flex-direction: column;
-  transform: translateX(100%);
-  transition: transform .28s cubic-bezier(.4,0,.2,1);
-  overflow: hidden;
-}
-.bottle-drawer.open {
-  transform: translateX(0);
-}
-
-.bottle-drawer-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 20px 20px 16px;
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.bottle-drawer-title-wrap { flex: 1; min-width: 0; }
-.bottle-drawer-title {
-  font-family: var(--font-head);
-  font-size: 24px;
-  font-weight: 560;
-  line-height: 1.2;
-  margin: 0;
-  word-break: break-word;
-}
-.bottle-drawer-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.bottle-drawer-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0 20px 20px;
-}
-
-.bottle-drawer-section {
+.bottle-edit { max-width: 720px; }
+.edit-section {
   padding: 18px 0;
   border-bottom: 1px solid var(--border);
 }
-.bottle-drawer-section:last-child { border-bottom: none; }
+.edit-section:last-child { border-bottom: none; }
 
-.bottle-drawer-section-title {
+.edit-section-title {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: .08em;
@@ -2204,75 +2144,18 @@ details[open] .history-toggle::before { transform: rotate(90deg); }
   margin: 0 0 14px;
 }
 
-.bottle-drawer-avail-row {
+.bottle-edit-foot {
+  position: sticky;
+  bottom: var(--tabbar, 0px);
+  z-index: 20;
   display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.bottle-drawer-avail-label {
-  font-size: 14px;
-  color: var(--text-sec);
-  flex: 1;
-}
-
-.bottle-drawer-footer {
-  padding: 14px 20px;
-  border-top: 1px solid var(--border);
-  flex-shrink: 0;
-  background: var(--bg-card);
-}
-
-/* ── Drawer view-panel elements ──────────────────────────────────────────────── */
-
-.drawer-view-meta {
-  font-size: 13px;
-  color: var(--text-sec);
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-
-.drawer-view-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.drawer-view-field {
-  display: flex;
-  align-items: baseline;
+  justify-content: flex-end;
   gap: 10px;
+  padding: 12px 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
 }
-
-.drawer-view-field-label {
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: .07em;
-  color: var(--text-dim);
-  font-weight: 600;
-  flex-shrink: 0;
-  width: 90px;
-}
-
-.drawer-view-field-value {
-  font-size: 13.5px;
-  color: var(--text);
-}
-
-.drawer-view-note-label {
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: .07em;
-  color: var(--text-dim);
-  font-weight: 600;
-  margin-bottom: 5px;
-}
-
-.drawer-view-note-text {
-  font-size: 13.5px;
-  color: var(--text-sec);
-  line-height: 1.6;
-  margin-bottom: 12px;
-}
+.bottle-edit-delete { padding: 24px 0 8px; }
 
 /* ── Flavor tag groups ───────────────────────────────────────────────────────── */
 
@@ -2312,7 +2195,7 @@ details[open] .history-toggle::before { transform: rotate(90deg); }
   gap: 5px;
 }
 
-/* Smaller chips inside the drawer for density */
+/* Smaller chips on the edit page for density */
 .flavor-chip-row .form-chip {
   font-size: 11.5px;
   padding: 3px 9px;
@@ -2601,28 +2484,8 @@ details[open] .history-toggle::before { transform: rotate(90deg); }
   white-space: nowrap;
 }
 
-/* ── ELO drawer section ──────────────────────────────────────────────────────── */
-.elo-drawer-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border);
-}
-.elo-drawer-row:last-child { border-bottom: none; }
-.elo-drawer-league {
-  flex: 1;
-  font-size: 13px;
-  color: var(--text);
-}
-.elo-drawer-matches {
-  font-size: 11.5px;
-  color: var(--text-dim);
-}
-
 @media (max-width: 600px) {
   .bottle-grid { grid-template-columns: 1fr; }
-  .bottle-drawer { width: 100vw; border-left: none; }
   .lists-grid { grid-template-columns: 1fr; }
 }
 
@@ -2874,15 +2737,6 @@ details[open] .history-toggle::before { transform: rotate(90deg); }
   letter-spacing: 0.06em;
 }
 
-/* Spirit details notes paragraph in view panel */
-.sd-view-notes {
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--text-sec);
-  line-height: 1.55;
-  white-space: pre-wrap;
-}
-
 .sd-add-chip-btn {
   padding: 3px 9px;
   font-size: 15px;
@@ -2974,22 +2828,6 @@ details[open] .history-toggle::before { transform: rotate(90deg); }
 .distillery-create-form .form-input {
   width: 100%;
   box-sizing: border-box;
-}
-
-.distillery-view-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 6px 0 2px;
-}
-.distillery-view-chip {
-  display: inline-block;
-  padding: 3px 10px;
-  background: var(--accent-dim, rgba(231,154,75,.12));
-  border: 1px solid var(--accent, #e79a4b);
-  border-radius: 20px;
-  font-size: 12px;
-  color: var(--text);
 }
 
 /* Bottle scan */
@@ -3469,12 +3307,6 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent-light) !i
 
   /* Rankings */
 
-  /* Bottle drawer: buttons on the first line, the name gets the full width below */
-  .bottle-drawer-header { flex-direction: column-reverse; gap: 6px; padding: 12px 16px; }
-  .bottle-drawer-title-wrap { width: 100%; }
-  .bottle-drawer-header-actions { width: 100%; }
-  .bottle-drawer-header-actions .modal-close { margin-left: auto; }
-
   /* Pantry */
   .pantry-section { padding: 16px; }
   .pantry-section-header { flex-direction: column; gap: 12px; }
@@ -3514,7 +3346,6 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent-light) !i
     border-radius: 14px 14px 0 0;
     padding-bottom: env(safe-area-inset-bottom);
   }
-  .bottle-drawer-footer { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
 }
 
 /* ── Pro versions ─────────────────────────────────────────────────────────── */

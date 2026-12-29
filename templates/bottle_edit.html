@@ -1,0 +1,942 @@
+{% extends 'base.html' %}
+{% block title %}Edit {{ bottle.Name }} — Lloid{% endblock %}
+
+{% block content %}
+<div class="page-container bottle-edit">
+  <a class="back-link" href="{{ url_for('bottle_page', name=bottle.Name) }}" onclick="location.replace(this.href); return false">&larr; {{ bottle.Name }}</a>
+  <h1 class="page-title">Edit bottle</h1>
+
+  <!-- Details (editable) -->
+  <div class="edit-section">
+    <h3 class="edit-section-title">Details</h3>
+    <div class="form-grid-2" style="gap:10px">
+      <div class="form-group form-col-span-2" style="margin-bottom:0">
+        <label class="form-label">Name *</label>
+        <input type="text" id="dr-name" class="form-input" required>
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Category</label>
+        <input type="text" id="dr-category" class="form-input" list="cat-list">
+        <datalist id="cat-list">
+          {% for cat in categories %}
+          <option value="{{ cat }}">
+          {% endfor %}
+        </datalist>
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Style</label>
+        <input type="text" id="dr-style" class="form-input">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Country</label>
+        <input type="text" id="dr-country" class="form-input" placeholder="e.g. Jamaica">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Region / State</label>
+        <input type="text" id="dr-region" class="form-input" placeholder="e.g. Trelawny">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Age</label>
+        <input type="text" id="dr-age" class="form-input" placeholder="NAS, 12yr…"
+               title="Leave empty for unaged. Use NAS for no-age-statement aged bottles, a number for a labeled age (12, 18…), or a description (~2yr blend). Anything other than empty or 'Unaged' tells Lloid this bottle is aged.">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">ABV</label>
+        <input type="text" id="dr-abv" class="form-input" placeholder="44%">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Producer</label>
+        <input type="text" id="dr-producer" class="form-input">
+      </div>
+      <div class="form-group form-col-span-2" style="margin-bottom:0">
+        <label class="form-label">Distilleries</label>
+        <div id="dr-distillery-chips" class="distillery-edit-chips"></div>
+        <div style="position:relative">
+          <input type="text" id="dr-distillery-input" class="form-input"
+                 placeholder="Search distilleries…" autocomplete="off"
+                 oninput="distilleryTypeahead(this.value)"
+                 onfocus="if(this.value) distilleryTypeahead(this.value)">
+          <div id="dr-distillery-dropdown" class="distillery-dropdown" style="display:none"></div>
+        </div>
+      </div>
+      <div class="form-group form-col-span-2" style="margin-bottom:0">
+        <label class="form-label">Use</label>
+        <select id="dr-use" class="form-input">
+          <option>Cocktail</option>
+          <option>Premium Cocktail</option>
+          <option>Neat Only</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spirit Details (editable) -->
+  <div class="edit-section">
+    <h3 class="edit-section-title">Spirit Details</h3>
+
+    <!-- Still Type (all spirits) -->
+    <div style="margin-bottom:14px">
+      <label class="form-label">Still Type</label>
+      <div class="flavor-chip-row" style="flex-wrap:wrap;gap:6px;margin-top:6px" id="sd-st-chips">
+        <label class="form-chip"><input type="checkbox" value="pot"> Pot</label>
+        <label class="form-chip"><input type="checkbox" value="column"> Column</label>
+        <button type="button" class="sd-add-chip-btn" onclick="sdAddChip('sd-st-chips', this)">+</button>
+      </div>
+    </div>
+
+    <!-- Rum: Fermentation Materials -->
+    <div id="sd-rum-section" style="display:none;margin-bottom:14px">
+      <label class="form-label">Fermentation Materials</label>
+      <div class="flavor-chip-row" style="flex-wrap:wrap;gap:6px;margin-top:6px" id="sd-fm-chips">
+        <label class="form-chip"><input type="checkbox" value="molasses"> Molasses</label>
+        <label class="form-chip"><input type="checkbox" value="cane-juice"> Cane Juice</label>
+        <label class="form-chip"><input type="checkbox" value="cane-syrup"> Cane Syrup</label>
+        <label class="form-chip"><input type="checkbox" value="turbinado"> Turbinado</label>
+        <label class="form-chip"><input type="checkbox" value="piloncillo"> Piloncillo</label>
+        <label class="form-chip"><input type="checkbox" value="dunder"> Dunder</label>
+        <label class="form-chip"><input type="checkbox" value="muck"> Muck</label>
+        <button type="button" class="sd-add-chip-btn" onclick="sdAddChip('sd-fm-chips', this)">+</button>
+      </div>
+    </div>
+
+    <!-- Agave: Species -->
+    <div id="sd-agave-section" style="display:none;margin-bottom:14px">
+      <label class="form-label">Agave Species</label>
+      <div class="flavor-chip-row" style="flex-wrap:wrap;gap:6px;margin-top:6px" id="sd-agave-chips">
+        <label class="form-chip"><input type="checkbox" value="espadin"> Espadín</label>
+        <label class="form-chip"><input type="checkbox" value="blue-weber"> Blue Weber</label>
+        <label class="form-chip"><input type="checkbox" value="tobala"> Tobalá</label>
+        <label class="form-chip"><input type="checkbox" value="tepeztate"> Tepeztate</label>
+        <label class="form-chip"><input type="checkbox" value="arroqueno"> Arroqueño</label>
+        <label class="form-chip"><input type="checkbox" value="madrecuixe"> Madrecuixe</label>
+        <label class="form-chip"><input type="checkbox" value="cuishe"> Cuishe</label>
+        <label class="form-chip"><input type="checkbox" value="tobaziche"> Tobaziche</label>
+        <label class="form-chip"><input type="checkbox" value="jabali"> Jabalí</label>
+        <label class="form-chip"><input type="checkbox" value="mexicano"> Mexicano</label>
+        <label class="form-chip"><input type="checkbox" value="cenizo"> Cenizo</label>
+        <label class="form-chip"><input type="checkbox" value="salmiana"> Salmiana</label>
+        <button type="button" class="sd-add-chip-btn" onclick="sdAddChip('sd-agave-chips', this)">+</button>
+      </div>
+    </div>
+
+    <!-- Whiskey: Mash Bill -->
+    <div id="sd-whiskey-section" style="display:none;margin-bottom:14px">
+      <label class="form-label">Mash Bill</label>
+      <div id="sd-mashbill-rows" class="sd-mashbill-rows" style="margin-top:6px"></div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="addMashBillRow()" style="margin-top:6px">+ Add Grain</button>
+    </div>
+
+    <!-- Notes -->
+    <div class="form-group" style="margin-bottom:14px">
+      <label class="form-label">Notes</label>
+      <textarea id="sd-notes" class="form-input form-textarea" rows="3"
+                placeholder="Production notes, distillery info, personal observations…"></textarea>
+    </div>
+
+    <!-- Barrel Info -->
+    <div class="sd-barrel-section">
+      <label class="form-label" style="margin-bottom:8px">Barrel</label>
+      <div class="form-grid-2" style="gap:10px">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label form-label-sm">Type</label>
+          <input type="text" id="sd-barrel-type" class="form-input"
+                 placeholder="e.g. Ex-Bourbon, French Oak">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label form-label-sm">Fill</label>
+          <select id="sd-barrel-fill" class="form-input">
+            <option value="">—</option>
+            <option>First Fill</option>
+            <option>Second Fill</option>
+            <option>Third Fill</option>
+            <option>Refill</option>
+            <option>New Oak</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label form-label-sm">Duration</label>
+          <input type="text" id="sd-barrel-duration" class="form-input"
+                 placeholder="e.g. 18 months, 5 years">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label form-label-sm">Climate</label>
+          <div class="sd-climate-toggle" id="sd-climate-toggle">
+            <label class="sd-climate-btn">
+              <input type="radio" name="sd-barrel-climate" value="temperate"> Temperate
+            </label>
+            <label class="sd-climate-btn">
+              <input type="radio" name="sd-barrel-climate" value="tropical"> Tropical
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tasting notes (editable) -->
+  <div class="edit-section">
+    <h3 class="edit-section-title">Tasting Notes</h3>
+    <div class="form-group" style="margin-bottom:12px">
+      <label class="form-label">Nose</label>
+      <textarea id="dr-nose" class="form-input form-textarea" rows="2"
+                placeholder="Aromas on the nose…"></textarea>
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <label class="form-label">Palate</label>
+      <textarea id="dr-palate" class="form-input form-textarea" rows="2"
+                placeholder="Flavors on the palate…"></textarea>
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <label class="form-label">Finish</label>
+      <textarea id="dr-finish" class="form-input form-textarea" rows="2"
+                placeholder="Length and character of the finish…"></textarea>
+    </div>
+    <div class="form-group" style="margin-bottom:0">
+      <label class="form-label">Flavor Notes</label>
+      <div class="flavor-tag-groups" id="flavor-tag-groups">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <div class="bottle-edit-foot">
+    <a class="btn btn-ghost" href="{{ url_for('bottle_page', name=bottle.Name) }}" onclick="location.replace(this.href); return false">Cancel</a>
+    <button type="button" class="btn btn-primary" id="save-btn" onclick="saveBottle()">Save changes</button>
+  </div>
+  <form method="post" action="{{ url_for('inventory_delete') }}" class="bottle-edit-delete"
+        data-confirm="Take {{ bottle.Name }} off the shelf? Its tastings and ranking are kept.">
+    <input type="hidden" name="index" value="{{ bottle._index }}">
+    <input type="hidden" name="Name" value="{{ bottle.Name }}">
+    <button class="btn btn-ghost btn-danger">Take off the shelf</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='flavor-groups.js') }}"></script>
+<script>
+const BOTTLE = {{ bottle | tojson }};
+const ALL_DISTILLERIES = {{ all_distilleries | tojson }};
+// Custom flavor tags saved globally: { "Group Label": [{value, label}, ...] }
+const CUSTOM_FLAVOR_TAGS = {{ custom_flavor_tags | tojson }};
+// Globally-registered custom spirit options: { still_type:[{value,label}], fermentation_materials:[...], agave_species:[...] }
+const CUSTOM_SPIRIT_OPTIONS = {{ custom_spirit_options | tojson }};
+
+function populateEditPanel(b) {
+  document.getElementById('dr-name').value     = b.Name     || '';
+  document.getElementById('dr-category').value = b.Category || '';
+  document.getElementById('dr-style').value    = b.Style    || '';
+  document.getElementById('dr-country').value  = b.Country  || '';
+  document.getElementById('dr-region').value   = b.Region   || '';
+  document.getElementById('dr-age').value      = b.Age      || '';
+  document.getElementById('dr-abv').value      = b.ABV      || '';
+  document.getElementById('dr-producer').value = b.Producer || '';
+  document.getElementById('dr-use').value      = b.Use      || 'Cocktail';
+  document.getElementById('dr-nose').value     = b.nose     || '';
+  document.getElementById('dr-palate').value   = b.palate   || '';
+  document.getElementById('dr-finish').value   = b.finish   || '';
+  buildFlavorChips(b.flavor_tags || []);
+  populateSpiritDetails(b.Category || '', b.spirit_details || {});
+}
+
+// ── Flavor chips ──────────────────────────────────────────────────────────────
+
+// Build a single checkbox chip element.
+function _makeChip(value, label, checked) {
+  const lbl = document.createElement('label');
+  lbl.className = 'form-chip' + (checked ? ' active' : '');
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.value = value;
+  cb.checked = checked;
+  cb.onchange = function() { lbl.classList.toggle('active', cb.checked); };
+  lbl.appendChild(cb);
+  lbl.appendChild(document.createTextNode(label));
+  return lbl;
+}
+
+/** Show an inline text input inside chipRow for adding a new tag to groupLabel. */
+function _showAddInput(chipRow, groupLabel, addBtn) {
+  addBtn.style.display = 'none';
+
+  const wrap = document.createElement('span');
+  wrap.className = 'flavor-inline-add';
+
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'flavor-inline-input';
+  input.placeholder = 'new tag…';
+  input.maxLength = 40;
+
+  const confirmBtn = document.createElement('button');
+  confirmBtn.type = 'button';
+  confirmBtn.className = 'flavor-inline-confirm';
+  confirmBtn.textContent = '✓';
+
+  let submitted = false;
+
+  function cancel() {
+    wrap.remove();
+    addBtn.style.display = '';
+  }
+
+  async function submit() {
+    if (submitted) return;
+    submitted = true;
+    const rawValue = input.value.trim();
+    if (!rawValue) { submitted = false; cancel(); return; }
+    const value = rawValue.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    if (!value) { submitted = false; cancel(); return; }
+    const label = rawValue.replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+
+    // If the tag already exists anywhere, just check it
+    const existing = document.querySelector(
+      '#flavor-tag-groups input[type=checkbox][value="' + value + '"]'
+    );
+    if (existing) {
+      existing.checked = true;
+      existing.closest('label').classList.add('active');
+      cancel();
+      return;
+    }
+
+    // Insert new chip before the inline-add span
+    const newChip = _makeChip(value, label, true);
+    chipRow.insertBefore(newChip, wrap);
+    cancel();
+
+    // Persist globally
+    try {
+      const fd = new FormData();
+      fd.append('group', groupLabel);
+      fd.append('value', value);
+      fd.append('label', label);
+      const res = await fetch('/inventory/flavor-tags/add', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!data.success) showToast('Error saving tag', 'error');
+    } catch(e) {
+      showToast('Error saving tag', 'error');
+    }
+  }
+
+  confirmBtn.onclick = submit;
+  input.onkeydown = function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); submit(); }
+    if (e.key === 'Escape') { cancel(); }
+  };
+  // Cancel on blur unless confirm button was clicked
+  input.onblur = function() { setTimeout(function() { if (!submitted) cancel(); }, 160); };
+
+  wrap.appendChild(input);
+  wrap.appendChild(confirmBtn);
+  chipRow.insertBefore(wrap, addBtn);
+  // Slightly delay focus so the click that opened this doesn't immediately blur
+  requestAnimationFrame(function() { input.focus(); });
+}
+
+/** Build a tag-group element.
+ *  predefined = [{value, label}] from FLAVOR_GROUPS
+ *  customTags = [{value, label}] from CUSTOM_FLAVOR_TAGS[groupLabel] (may be undefined)
+ *  selSet     = Set of currently-selected tag values
+ */
+function _makeTagGroup(groupLabel, predefined, selSet, customTags, accent) {
+  const groupEl = document.createElement('div');
+  groupEl.className = 'flavor-tag-group';
+  groupEl.dataset.groupLabel = groupLabel;
+  if (accent) groupEl.style.setProperty('--group-accent', accent);
+
+  const labelEl = document.createElement('div');
+  labelEl.className = 'flavor-tag-group-label';
+  labelEl.textContent = groupLabel;
+  groupEl.appendChild(labelEl);
+
+  const chips = document.createElement('div');
+  chips.className = 'flavor-chip-row';
+
+  // Predefined tags for this group
+  predefined.forEach(function(t) {
+    chips.appendChild(_makeChip(t.value, t.label, selSet.has(t.value)));
+  });
+
+  // Custom tags saved globally for this group (not already in predefined)
+  const predefinedValues = new Set(predefined.map(function(t) { return t.value; }));
+  (customTags || []).forEach(function(t) {
+    if (!predefinedValues.has(t.value)) {
+      chips.appendChild(_makeChip(t.value, t.label, selSet.has(t.value)));
+    }
+  });
+
+  // Per-group "+" add button
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.className = 'flavor-add-chip-btn';
+  addBtn.title = 'Add a tag to ' + groupLabel;
+  addBtn.textContent = '+';
+  addBtn.onclick = function() { _showAddInput(chips, groupLabel, addBtn); };
+  chips.appendChild(addBtn);
+
+  groupEl.appendChild(chips);
+  return groupEl;
+}
+
+function buildFlavorChips(selected) {
+  const container = document.getElementById('flavor-tag-groups');
+  container.innerHTML = '';
+  const selSet = new Set(selected);
+
+  // Collect all known tag values (predefined + custom) to detect orphans
+  const knownValues = new Set();
+  FLAVOR_GROUPS.forEach(function(grp) {
+    grp.tags.forEach(function(t) { knownValues.add(t.value); });
+  });
+  Object.values(CUSTOM_FLAVOR_TAGS).forEach(function(tags) {
+    tags.forEach(function(t) { knownValues.add(t.value); });
+  });
+
+  // Orphan tags: already on this bottle but belong to no known group
+  // (created by the old global "Add a note" system before categorization)
+  const orphans = selected.filter(function(v) { return !knownValues.has(v); });
+  if (orphans.length) {
+    const orphanGroup = document.createElement('div');
+    orphanGroup.className = 'flavor-tag-group';
+    const orphanLabel = document.createElement('div');
+    orphanLabel.className = 'flavor-tag-group-label';
+    orphanLabel.textContent = 'Custom';
+    orphanGroup.appendChild(orphanLabel);
+    const orphanChips = document.createElement('div');
+    orphanChips.className = 'flavor-chip-row';
+    orphans.forEach(function(v) {
+      const lbl = v.replace(/-/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+      orphanChips.appendChild(_makeChip(v, lbl, true));
+    });
+    orphanGroup.appendChild(orphanChips);
+    container.appendChild(orphanGroup);
+  }
+
+  // Predefined groups, each with their saved custom tags and a "+" button
+  FLAVOR_GROUPS.forEach(function(grp, i) {
+    container.appendChild(
+      _makeTagGroup(grp.label, grp.tags, selSet, CUSTOM_FLAVOR_TAGS[grp.label],
+                    FLAVOR_GROUP_COLORS[i] || FLAVOR_NEUTRAL_COLOR)
+    );
+  });
+}
+
+function getSelectedFlavors() {
+  // A tag can sit in two groups, so count it once
+  return [...new Set(Array.from(document.querySelectorAll('#flavor-tag-groups input[type=checkbox]:checked'))
+    .map(function(cb) { return cb.value; }))];
+}
+
+// ── Spirit Details ────────────────────────────────────────────────────────────
+
+const RUM_CATEGORIES     = new Set(['Rum']);
+const WHISKEY_CATEGORIES = new Set(['Whiskey']);
+const AGAVE_CATEGORIES   = new Set(['Agave Spirit']);
+
+// Built-in chip values per group (mirror the static chips in the markup)
+const DEFAULT_STILL_TYPES   = ['pot', 'column'];
+const DEFAULT_FERMENTATION  = ['molasses', 'cane-juice', 'cane-syrup', 'turbinado', 'piloncillo', 'dunder', 'muck'];
+const DEFAULT_AGAVE_SPECIES = ['espadin', 'blue-weber', 'tobala', 'tepeztate', 'arroqueno', 'madrecuixe', 'cuishe', 'tobaziche', 'jabali', 'mexicano', 'cenizo', 'salmiana'];
+
+// Map chip container → custom-options group key
+const CHIP_GROUP_BY_CONTAINER = {
+  'sd-st-chips':    'still_type',
+  'sd-fm-chips':    'fermentation_materials',
+  'sd-agave-chips': 'agave_species',
+};
+
+/** Custom options registered globally for a group, as [{value,label}]. */
+function _customOptionsFor(group) {
+  return (CUSTOM_SPIRIT_OPTIONS && CUSTOM_SPIRIT_OPTIONS[group]) || [];
+}
+
+/** Show/hide and populate the spirit-details edit section. */
+function populateSpiritDetails(category, sd) {
+  sd = sd || {};
+
+  // Distilleries
+  setDistilleries(sd.distilleries || []);
+
+  // Notes
+  document.getElementById('sd-notes').value = sd.notes || '';
+
+  // Category-specific visibility
+  const isRum     = RUM_CATEGORIES.has(category);
+  const isWhiskey = WHISKEY_CATEGORIES.has(category);
+  const isAgave   = AGAVE_CATEGORIES.has(category);
+  document.getElementById('sd-rum-section').style.display     = isRum     ? '' : 'none';
+  document.getElementById('sd-whiskey-section').style.display = isWhiskey ? '' : 'none';
+  document.getElementById('sd-agave-section').style.display   = isAgave   ? '' : 'none';
+
+  // Still type (all spirits)
+  _setChipGroup('sd-st-chips', DEFAULT_STILL_TYPES, sd.still_type,
+                _customOptionsFor('still_type'));
+
+  // Rum: fermentation materials
+  if (isRum) {
+    _setChipGroup('sd-fm-chips', DEFAULT_FERMENTATION, sd.fermentation_materials,
+                  _customOptionsFor('fermentation_materials'));
+  }
+
+  // Agave: species
+  if (isAgave) {
+    _setChipGroup('sd-agave-chips', DEFAULT_AGAVE_SPECIES, sd.agave_species,
+                  _customOptionsFor('agave_species'));
+  }
+
+  // Whiskey: mash bill
+  if (isWhiskey) {
+    buildMashBillRows(sd.mash_bill || []);
+  }
+
+  // Barrel
+  document.getElementById('sd-barrel-type').value     = sd.barrel_type     || '';
+  // Stored values like "first-fill" aren't in the list; add them so that saving
+  // the form doesn't silently blank the field.
+  const fillEl = document.getElementById('sd-barrel-fill');
+  fillEl.querySelectorAll('.stored').forEach(function(o) { o.remove(); });
+  const fill = sd.barrel_fill || '';
+  if (![...fillEl.options].some(function(o) { return o.value === fill; })) {
+    const opt = new Option(fill.replace(/-/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); }), fill);
+    opt.className = 'stored';
+    fillEl.add(opt);
+  }
+  fillEl.value = fill;
+  document.getElementById('sd-barrel-duration').value = sd.barrel_duration || '';
+  document.querySelectorAll('input[name="sd-barrel-climate"]').forEach(function(r) {
+    r.checked = (r.value === (sd.barrel_climate || ''));
+  });
+}
+
+/** Wire up chip checkbox active-class toggling for static chips (idempotent — call once). */
+(function() {
+  ['#sd-fm-chips', '#sd-st-chips', '#sd-agave-chips'].forEach(function(sel) {
+    document.querySelectorAll(sel + ' input[type=checkbox]').forEach(function(cb) {
+      cb.onchange = function() { cb.closest('label').classList.toggle('active', cb.checked); };
+    });
+  });
+}());
+
+/**
+ * Set checked state + custom chips for a chip group.
+ * knownValues: string[] of built-in chip values (never removed)
+ * selectedValues: string[] of values to check (may include custom ones)
+ */
+function _setChipGroup(containerId, knownValues, selectedValues, customOptions) {
+  const container = document.getElementById(containerId);
+  const selected  = new Set(selectedValues || []);
+  const known     = new Set(knownValues);
+  const addBtn    = container.querySelector('.sd-add-chip-btn');
+
+  // Remove previously injected custom chips
+  container.querySelectorAll('label.form-chip').forEach(function(lbl) {
+    const v = lbl.querySelector('input[type=checkbox]') && lbl.querySelector('input[type=checkbox]').value;
+    if (v != null && !known.has(v)) lbl.remove();
+  });
+
+  // Set standard chips — also apply any custom label overrides for built-in values
+  const customByValue = {};
+  (customOptions || []).forEach(function(o) { if (o.value) customByValue[o.value] = o.label; });
+  container.querySelectorAll('input[type=checkbox]').forEach(function(cb) {
+    cb.checked = selected.has(cb.value);
+    cb.closest('label').classList.toggle('active', cb.checked);
+    if (customByValue[cb.value]) {
+      const lbl = cb.closest('label');
+      const tn = lbl.lastChild;
+      if (tn && tn.nodeType === Node.TEXT_NODE) tn.textContent = ' ' + customByValue[cb.value];
+    }
+  });
+
+  function titleize(v) {
+    return v.replace(/-/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+  }
+  function injectChip(value, labelText) {
+    const checked = selected.has(value);
+    const label = document.createElement('label');
+    label.className = 'form-chip' + (checked ? ' active' : '');
+    const cb = document.createElement('input');
+    cb.type    = 'checkbox';
+    cb.value   = value;
+    cb.checked = checked;
+    cb.onchange = function() { label.classList.toggle('active', cb.checked); };
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode(' ' + labelText));
+    if (addBtn) container.insertBefore(label, addBtn);
+    else container.appendChild(label);
+  }
+
+  // Inject globally-registered custom options (always visible for this category)
+  const injected = new Set();
+  (customOptions || []).forEach(function(opt) {
+    if (opt && opt.value && !known.has(opt.value) && !injected.has(opt.value)) {
+      injectChip(opt.value, opt.label || titleize(opt.value));
+      injected.add(opt.value);
+    }
+  });
+
+  // Inject any per-bottle selected customs not already covered
+  selected.forEach(function(v) {
+    if (v && !known.has(v) && !injected.has(v)) {
+      injectChip(v, titleize(v));
+      injected.add(v);
+    }
+  });
+}
+
+
+/** Inline "+" chip: expand to text input, commit as a new checked chip on Enter/blur. */
+function sdAddChip(containerId, btn) {
+  const container = document.getElementById(containerId);
+  const input = document.createElement('input');
+  input.type        = 'text';
+  input.className   = 'sd-add-chip-input';
+  input.placeholder = 'custom…';
+  btn.style.display = 'none';
+  container.insertBefore(input, btn);
+  input.focus();
+
+  function commit() {
+    const raw = input.value.trim();
+    if (raw) {
+      const slug = raw.toLowerCase().replace(/\s+/g, '-');
+      const existing = container.querySelector('input[value="' + slug + '"]');
+      if (existing) {
+        existing.checked = true;
+        existing.closest('label').classList.add('active');
+      } else {
+        const label = document.createElement('label');
+        label.className = 'form-chip active';
+        const cb = document.createElement('input');
+        cb.type    = 'checkbox';
+        cb.value   = slug;
+        cb.checked = true;
+        cb.onchange = function() { label.classList.toggle('active', cb.checked); };
+        label.appendChild(cb);
+        label.appendChild(document.createTextNode(' ' + raw));
+        container.insertBefore(label, input);
+      }
+      // Remember this custom option in-session so it stays available across bottles.
+      // It is persisted server-side on save (see _register_custom_spirit_options).
+      const group = CHIP_GROUP_BY_CONTAINER[containerId];
+      if (group) {
+        if (!CUSTOM_SPIRIT_OPTIONS[group]) CUSTOM_SPIRIT_OPTIONS[group] = [];
+        if (!CUSTOM_SPIRIT_OPTIONS[group].some(function(o) { return o.value === slug; })) {
+          CUSTOM_SPIRIT_OPTIONS[group].push({value: slug, label: raw});
+        }
+      }
+    }
+    input.remove();
+    btn.style.display = '';
+  }
+
+  input.addEventListener('blur', commit);
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter')  { e.preventDefault(); commit(); }
+    if (e.key === 'Escape') { e.stopPropagation(); input.remove(); btn.style.display = ''; }
+  });
+}
+
+// ── Distillery picker ─────────────────────────────────────────────────────────
+let _selectedDistilleryIds = [];
+
+function setDistilleries(ids) {
+  _selectedDistilleryIds = [];
+  document.getElementById('dr-distillery-chips').innerHTML = '';
+  (ids || []).forEach(function(id) {
+    const d = ALL_DISTILLERIES.find(function(x) { return x.id === id; });
+    if (d) _addDistilleryEditChip(d);
+  });
+}
+
+function getSelectedDistilleryIds() {
+  return _selectedDistilleryIds.slice();
+}
+
+function _addDistilleryEditChip(d) {
+  if (_selectedDistilleryIds.includes(d.id)) return;
+  _selectedDistilleryIds.push(d.id);
+  const container = document.getElementById('dr-distillery-chips');
+  const chip = document.createElement('div');
+  chip.className = 'distillery-edit-chip';
+  chip.dataset.id = d.id;
+  const label = [d.name, d.region, d.country].filter(Boolean).join(', ');
+  const span = document.createElement('span');
+  span.textContent = label;
+  const rm = document.createElement('button');
+  rm.type = 'button';
+  rm.className = 'distillery-chip-remove';
+  rm.textContent = '×';
+  rm.onclick = function() { _removeDistilleryEditChip(d.id); };
+  chip.appendChild(span);
+  chip.appendChild(rm);
+  container.appendChild(chip);
+}
+
+function _removeDistilleryEditChip(id) {
+  _selectedDistilleryIds = _selectedDistilleryIds.filter(function(x) { return x !== id; });
+  const chip = document.querySelector('#dr-distillery-chips [data-id="' + CSS.escape(id) + '"]');
+  if (chip) chip.remove();
+}
+
+let _dtDebounce = null;
+function distilleryTypeahead(q) {
+  clearTimeout(_dtDebounce);
+  const dd = document.getElementById('dr-distillery-dropdown');
+  if (!q.trim()) { dd.style.display = 'none'; return; }
+  _dtDebounce = setTimeout(async function() {
+    try {
+      const res     = await fetch('/api/distilleries?q=' + encodeURIComponent(q));
+      const results = await res.json();
+      dd.innerHTML  = '';
+      const filtered = results.filter(function(d) { return !_selectedDistilleryIds.includes(d.id); });
+      filtered.slice(0, 8).forEach(function(d) {
+        const item = document.createElement('div');
+        item.className   = 'distillery-dd-item';
+        item.textContent = [d.name, d.region, d.country].filter(Boolean).join(', ');
+        item.onmousedown = function(e) {
+          e.preventDefault();
+          _addDistilleryEditChip(d);
+          document.getElementById('dr-distillery-input').value = '';
+          dd.style.display = 'none';
+        };
+        dd.appendChild(item);
+      });
+      // Always offer create option
+      const createItem = document.createElement('div');
+      createItem.className   = 'distillery-dd-item distillery-dd-create';
+      createItem.textContent = '+ Create "' + q + '"';
+      createItem.onmousedown = function(e) { e.preventDefault(); _openCreateDistilleryForm(q); };
+      dd.appendChild(createItem);
+      dd.style.display = '';
+    } catch(err) { dd.style.display = 'none'; }
+  }, 180);
+}
+
+function _openCreateDistilleryForm(initialName) {
+  const dd = document.getElementById('dr-distillery-dropdown');
+  dd.innerHTML = '';
+  dd.style.display = '';
+  dd.innerHTML = '<div class="distillery-create-form">'
+    + '<input id="dc-name"    class="form-input" placeholder="Name*" style="margin-bottom:6px">'
+    + '<input id="dc-region"  class="form-input" placeholder="Region" style="margin-bottom:6px">'
+    + '<input id="dc-country" class="form-input" placeholder="Country" style="margin-bottom:8px">'
+    + '<div style="display:flex;gap:6px;justify-content:flex-end">'
+    +   '<button type="button" class="btn btn-ghost btn-sm" id="dc-cancel">Cancel</button>'
+    +   '<button type="button" class="btn btn-primary btn-sm" id="dc-submit">Add</button>'
+    + '</div></div>';
+  document.getElementById('dc-name').value = initialName || '';
+  document.getElementById('dc-cancel').onclick = function() { dd.style.display = 'none'; };
+  document.getElementById('dc-submit').onclick  = _submitCreateDistillery;
+  document.getElementById('dc-name').focus();
+}
+
+async function _submitCreateDistillery() {
+  const name    = (document.getElementById('dc-name')?.value    || '').trim();
+  const region  = (document.getElementById('dc-region')?.value  || '').trim();
+  const country = (document.getElementById('dc-country')?.value || '').trim();
+  if (!name) return;
+  try {
+    const res = await fetch('/api/distilleries', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name, region, country})
+    });
+    if (res.ok) {
+      const d = await res.json();
+      // Insert into local list and keep sorted
+      ALL_DISTILLERIES.push(d);
+      ALL_DISTILLERIES.sort(function(a, b) { return a.name.localeCompare(b.name); });
+      _addDistilleryEditChip(d);
+      document.getElementById('dr-distillery-input').value = '';
+      document.getElementById('dr-distillery-dropdown').style.display = 'none';
+    }
+  } catch(e) { console.error('Create distillery failed', e); }
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(e) {
+  const dd    = document.getElementById('dr-distillery-dropdown');
+  const input = document.getElementById('dr-distillery-input');
+  if (dd && input && !dd.contains(e.target) && e.target !== input) {
+    dd.style.display = 'none';
+  }
+});
+
+/** Build mash-bill row elements. rows = [{grain, pct}] */
+function buildMashBillRows(rows) {
+  const container = document.getElementById('sd-mashbill-rows');
+  container.innerHTML = '';
+  (rows || []).forEach(function(r) {
+    container.appendChild(_makeMashRow(r.grain || '', r.pct != null ? r.pct : ''));
+  });
+}
+
+function _makeMashRow(grain, pct) {
+  const row = document.createElement('div');
+  row.className = 'sd-mashbill-row';
+  const grainInput = document.createElement('input');
+  grainInput.type = 'text';
+  grainInput.className = 'form-input sd-mashbill-grain';
+  grainInput.placeholder = 'Grain (e.g. Corn)';
+  grainInput.value = grain;
+  const pctInput = document.createElement('input');
+  pctInput.type = 'number';
+  pctInput.className = 'form-input sd-mashbill-pct';
+  pctInput.placeholder = '%';
+  pctInput.min = 0;
+  pctInput.max = 100;
+  pctInput.value = pct;
+  const removeBtn = document.createElement('button');
+  removeBtn.type = 'button';
+  removeBtn.className = 'sd-mashbill-remove';
+  removeBtn.textContent = '×';
+  removeBtn.onclick = function() { row.remove(); };
+  row.appendChild(grainInput);
+  row.appendChild(pctInput);
+  row.appendChild(removeBtn);
+  return row;
+}
+
+function addMashBillRow() {
+  document.getElementById('sd-mashbill-rows').appendChild(_makeMashRow('', ''));
+}
+
+/** Collect all spirit detail fields into a plain object. */
+function getSpiritDetails() {
+  // Start from what is stored, so fields this form doesn't show (blend components,
+  // or a section hidden for this category) survive an edit.
+  const sd = Object.assign({}, BOTTLE.spirit_details);
+  ['notes', 'still_type', 'barrel_type', 'barrel_fill', 'barrel_duration',
+   'barrel_climate', 'distilleries'].forEach(function(k) { delete sd[k]; });
+
+  // Notes
+  const notes = document.getElementById('sd-notes').value.trim();
+  if (notes) sd.notes = notes;
+
+  // Still type (all spirits)
+  const stillTypes = Array.from(
+    document.querySelectorAll('#sd-st-chips input[type=checkbox]:checked')
+  ).map(function(cb) { return cb.value; });
+  if (stillTypes.length) sd.still_type = stillTypes;
+
+  // Rum: fermentation materials
+  if (document.getElementById('sd-rum-section').style.display !== 'none') {
+    delete sd.fermentation_materials;
+    const mats = Array.from(
+      document.querySelectorAll('#sd-fm-chips input[type=checkbox]:checked')
+    ).map(function(cb) { return cb.value; });
+    if (mats.length) sd.fermentation_materials = mats;
+  }
+
+  // Agave: species
+  if (document.getElementById('sd-agave-section').style.display !== 'none') {
+    delete sd.agave_species;
+    const species = Array.from(
+      document.querySelectorAll('#sd-agave-chips input[type=checkbox]:checked')
+    ).map(function(cb) { return cb.value; });
+    if (species.length) sd.agave_species = species;
+  }
+
+  // Whiskey: mash bill
+  if (document.getElementById('sd-whiskey-section').style.display !== 'none') {
+    delete sd.mash_bill;
+    const rows = [];
+    document.querySelectorAll('#sd-mashbill-rows .sd-mashbill-row').forEach(function(row) {
+      const grain = row.querySelector('.sd-mashbill-grain').value.trim();
+      const pctStr = row.querySelector('.sd-mashbill-pct').value.trim();
+      if (grain) {
+        const pct = pctStr !== '' ? parseFloat(pctStr) : null;
+        rows.push({grain: grain, pct: pct});
+      }
+    });
+    if (rows.length) sd.mash_bill = rows;
+  }
+
+  // Barrel
+  const barrelType     = document.getElementById('sd-barrel-type').value.trim();
+  const barrelFill     = document.getElementById('sd-barrel-fill').value;
+  const barrelDuration = document.getElementById('sd-barrel-duration').value.trim();
+  const barrelClimate  = (document.querySelector('input[name="sd-barrel-climate"]:checked') || {}).value
+    || (BOTTLE.spirit_details || {}).barrel_climate || '';   // a stored one without a button, such as subtropical
+  if (barrelType)     sd.barrel_type     = barrelType;
+  if (barrelFill)     sd.barrel_fill     = barrelFill;
+  if (barrelDuration) sd.barrel_duration = barrelDuration;
+  if (barrelClimate)  sd.barrel_climate  = barrelClimate;
+
+  const distIds = getSelectedDistilleryIds();
+  if (distIds.length) sd.distilleries = distIds;
+
+  return sd;
+}
+
+/** When the category changes, show the sections that belong to it. */
+const catInput = document.getElementById('dr-category');
+if (catInput) {
+  catInput.addEventListener('input', function() {
+    const cat       = catInput.value.trim();
+    const isRum     = RUM_CATEGORIES.has(cat);
+    const isWhiskey = WHISKEY_CATEGORIES.has(cat);
+    const isAgave   = AGAVE_CATEGORIES.has(cat);
+    document.getElementById('sd-rum-section').style.display     = isRum     ? '' : 'none';
+    document.getElementById('sd-whiskey-section').style.display = isWhiskey ? '' : 'none';
+    document.getElementById('sd-agave-section').style.display   = isAgave   ? '' : 'none';
+    // Populate the now-visible group's chips (defaults + registered customs)
+    if (isRum) {
+      _setChipGroup('sd-fm-chips', DEFAULT_FERMENTATION, [], _customOptionsFor('fermentation_materials'));
+    }
+    if (isAgave) {
+      _setChipGroup('sd-agave-chips', DEFAULT_AGAVE_SPECIES, [], _customOptionsFor('agave_species'));
+    }
+  });
+}
+
+// ── Save ─────────────────────────────────────────────────────────────────────
+async function saveBottle() {
+  const newName = document.getElementById('dr-name').value.trim();
+  if (!newName) { showToast('Name is required', 'error'); return; }
+  const btn = document.getElementById('save-btn');
+
+  // Save bottle details
+  const detailFd = new FormData();
+  detailFd.append('index',    BOTTLE._index);
+  detailFd.append('original_name', BOTTLE.Name);
+  detailFd.append('Name',     newName);
+  detailFd.append('Category', document.getElementById('dr-category').value.trim());
+  detailFd.append('Style',    document.getElementById('dr-style').value.trim());
+  detailFd.append('Country',  document.getElementById('dr-country').value.trim());
+  detailFd.append('Region',   document.getElementById('dr-region').value.trim());
+  detailFd.append('Age',      document.getElementById('dr-age').value.trim());
+  detailFd.append('ABV',      document.getElementById('dr-abv').value.trim());
+  detailFd.append('Producer', document.getElementById('dr-producer').value.trim());
+  detailFd.append('Use',      document.getElementById('dr-use').value);
+
+  // Save tasting notes + spirit details
+  const noteFd = new FormData();
+  noteFd.append('name',           newName);
+  noteFd.append('nose',           document.getElementById('dr-nose').value.trim());
+  noteFd.append('palate',         document.getElementById('dr-palate').value.trim());
+  noteFd.append('finish',         document.getElementById('dr-finish').value.trim());
+  getSelectedFlavors().forEach(function(v) { noteFd.append('flavor_tags', v); });
+  noteFd.append('spirit_details', JSON.stringify(getSpiritDetails()));
+
+  btn.disabled = true;
+  try {
+    // Sequential, not parallel: the note is keyed by the (possibly renamed) bottle
+    // name, so the rename must be saved before the note is written.
+    const d1 = await (await fetch('/inventory/update', { method: 'POST', body: detailFd })).json();
+    if (!d1.success) { showToast(d1.error || 'Error saving details', 'error'); return; }
+    BOTTLE.Name = newName;            // a second try after a failed note must find the new name
+    const d2 = await (await fetch('/inventory/note', { method: 'POST', body: noteFd })).json();
+    if (!d2.success) { showToast('The details were saved, but the notes were not. Try again.', 'error'); return; }
+    location.replace('/bottle?name=' + encodeURIComponent(newName));
+  } catch (e) {
+    showToast('Could not save. Check your connection and try again.', 'error');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+populateEditPanel(BOTTLE);
+</script>
+{% endblock %}

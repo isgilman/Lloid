@@ -154,3 +154,44 @@ def test_taste_page_carries_spirit_details(lloid, client):
     page = client.get('/taste').get_data(as_text=True)
     data = json.JSONDecoder().raw_decode(page[page.index('const TASTE = ') + 14:])[0]
     assert next(b for b in data['bottles'] if b['n'] == name)['sd'] == {'still_type': ['pot'], 'notes': 'Made in a shed'}
+
+
+def bottle_data(c, name):
+    page = c.get('/bottle', query_string={'name': name})
+    assert page.status_code == 200
+    text = page.get_data(as_text=True)
+    return json.JSONDecoder().raw_decode(text[text.index('const TASTE = ') + 14:])[0]
+
+
+def test_one_page_for_every_bottle(lloid, client):
+    taste(client, 'Page Rum', tid='page-rum-1', comment='only for Ian')
+    shelf = lloid.load_inventory()[3]['Name']
+    lloid._db.set_bottle_note(shelf, in_stock=False, nose='Shelf nose', flavor_tags=['briny'])
+    data = bottle_data(client, shelf)
+    mine = next(b for b in data['bottles'] if b['n'] == shelf)
+    assert mine['st'] is False and mine['use'] and data['view'] == 'bottle'
+    assert not next(b for b in bottle_data(client, 'Page Rum')['bottles'] if b['n'] == 'Page Rum')['own']
+    assert client.get('/bottle?name=Nope').status_code == 302
+    edit = client.get('/bottles/edit', query_string={'name': shelf})
+    assert edit.status_code == 200 and 'Shelf nose' in edit.get_data(as_text=True)
+    assert client.get('/bottles/edit?name=Page+Rum').status_code == 302      # not on the shelf
+
+
+def test_guests_see_the_shelf_side_of_a_bottle(lloid, client):
+    from werkzeug.security import generate_password_hash
+    name = lloid.load_inventory()[4]['Name']
+    lloid._db.set_bottle_note(name, nose='Shelf nose', flavor_tags=['briny'])
+    taste(client, name, tid='guest-page-1', comment='only for Ian', verdict='love')
+    taste(client, 'Page Rum', tid='guest-page-2', comment='only for Ian')
+    lloid._db.set_bottle_note('Page Rum', nose='private words')
+    lloid._db.set_setting('host_pin_hash', generate_password_hash('1234'))
+    try:
+        guest = lloid.app.test_client()
+        data = bottle_data(guest, name)
+        assert data['tags'][name][0] == 'brine' and data['verdicts'] == {}
+        assert [t['x'][0]['f'] for t in data['tastings'] if t['b'] == name] == [['shelf nose']]
+        assert all(t['old'] for t in data['tastings'])
+        assert 'only for Ian' not in json.dumps(data) and 'private words' not in json.dumps(data)
+        assert guest.get('/bottles/edit', query_string={'name': name}).status_code == 302
+    finally:
+        lloid._db.set_setting('host_pin_hash', '')
