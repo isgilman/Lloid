@@ -116,6 +116,7 @@ def test_shelf_tags_show_on_the_tasting_page(lloid, client, T):
     data = json.JSONDecoder().raw_decode(page[page.index('const TASTE = ') + 14:])[0]
     assert data['tags'][name] == ['spicy', 'dark chocolate', 'brine']
     assert next(b for b in data['bottles'] if b['n'] == name)['dis'] == 'Hampden Estate'
+    assert next(b for b in data['bottles'] if b['n'] == name)['ds'] == ['Hampden Estate']         # for the distillery filter
     assert any(t['b'] == name for t in data['tastings'])          # listed even without written notes
     assert lloid._db.get_all_bottle_notes()[name]['flavor_tags'][0] == 'spicy-heat'    # stored tags untouched
 

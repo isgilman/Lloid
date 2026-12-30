@@ -41,7 +41,7 @@ const newId = () => 't' + Date.now().toString(36) + Math.random().toString(36).s
 
 // ── State ────────────────────────────────────────────────────────────────────
 const B = new Map(D.bottles.map(b => [b.n, b])), R = D.rank, T = D.tastings;
-const S = {v: D.view === 'ranks' ? 'ranks' : 'pick', st: [], cur: null, q: '', cat: '', list: '', fl: {}, busy: false};
+const S = {v: D.view === 'ranks' ? 'ranks' : 'pick', st: [], cur: null, q: '', cat: '', list: '', fl: {}, lq: '', lf: {}, busy: false};
 const found = {};                    // lookup results still open to a closer look, by bottle name
 const DRAFT = 'lloid-tasting-draft'; // a tasting survives a locked phone or a lost connection
 try { S.cur = HOST ? JSON.parse(localStorage.getItem(DRAFT)) : null; } catch (e) { /* no storage */ }
@@ -248,6 +248,24 @@ function news() {
     (c.askKind ? `<div class="t-note">What kind of spirit is it?<div class="t-wrap">${KINDS.map(k => `<button class="t-chip" data-a="kind" data-v="${k}">${k}</button>`).join('')}</div></div>` : '');
 }
 
+// ── Searching the tastings ───────────────────────────────────────────────────
+// The Shelf's filters, offering only what was tasted. Search reads the bottle's details, how it was
+// made, the flavors, the verdict, the notes and the place; every word typed has to be there.
+const LOGF = {cat: ['All categories', b => [b.c]], country: ['All countries', FILT.country[1]], dis: ['All distilleries', b => b.ds || []]};
+const texts = v => v && typeof v === 'object' ? Object.values(v).map(texts).join(' ') : String(v ?? '');
+const hay = t => { const b = bot(t.b), {distilleries, ...sd} = b.sd || {}; return norm([b.n, b.c, b.s, b.o, b.g, b.p, b.dis, texts(sd), tagsOf(t).join(' '), t.v && vname(t.v), t.w, t.c, ...t.x.map(x => x.r)].join(' ')); };
+const pick = ([k, [all, get]]) => {
+  const opts = [...new Set(T.flatMap(t => get(bot(t.b))))].filter(Boolean).sort((a, b) => a.localeCompare(b)), on = S.lf[k] || '';
+  return opts.length < 2 && !on ? '' : `<select class="filter-select" id="lf-${k}" aria-label="${all}"><option value="">${all}</option>${opts.map(o => `<option ${o === on ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+};
+function logged() {
+  const w = norm(S.lq).split(/\s+/).filter(Boolean), on = Object.entries(LOGF).filter(([k]) => S.lf[k]);
+  const l = T.filter(t => on.every(([k, [, get]]) => get(bot(t.b)).includes(S.lf[k])) && (!w.length || (h => w.every(x => h.includes(x)))(hay(t))));
+  const narrowed = w.length || on.length;
+  return `<div class="t-row" style="min-height:44px"><p class="t-sm t-dim t-grow" role="status">${narrowed ? `${l.length} of ${T.length}` : T.length} ${T.length === 1 ? 'tasting' : 'tastings'}</p>${narrowed ? '<button class="t-link" data-a="clearlog">Clear</button>' : ''}</div>` +
+    (l.map(t => `<button class="t-card" data-a="bottle" data-v="${esc(t.b)}"><b class="t-name">${esc(t.b)}</b><span class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</span>${tagsOf(t).length ? some(tagsOf(t), 8) : '<span class="t-sm t-dim" style="display:block;margin-top:8px">No tags</span>'}</button>`).join('') || '<p style="margin-top:10px">No tastings match your search.</p>');
+}
+
 // ── Views: each returns [top, main, foot] ────────────────────────────────────
 const V = {
   pick: () => [home(), `<h1 style="margin:14px 0 12px">What are you drinking?</h1>
@@ -300,7 +318,8 @@ const V = {
       `<button class="btn t-full" style="margin-top:18px" data-a="more" ${S.busy ? 'disabled' : ''}>${S.busy ? 'Searching the web…' : 'Search the web for what’s missing'}</button>`,
       `<button class="btn btn-primary t-full" data-a="fix" ${S.busy ? 'disabled' : ''}>Save details</button>`];
   },
-  log: () => [home(), T.length ? '<div style="height:10px"></div>' + T.map(t => `<button class="t-card" data-a="bottle" data-v="${esc(t.b)}"><b class="t-name">${esc(t.b)}</b><span class="t-sm t-dim">${when(t)}${t.v ? ', ' + vname(t.v).toLowerCase() : ''}</span>${tagsOf(t).length ? some(tagsOf(t), 8) : '<span class="t-sm t-dim" style="display:block;margin-top:8px">No tags</span>'}</button>`).join('') : '<p class="t-dim" style="margin-top:20px">Nothing tasted yet. What’ll it be?</p>', ''],
+  log: () => [home() + (T.length ? `<input type="search" id="lq" placeholder="Search tastings…" aria-label="Search tastings" autocomplete="off" enterkeyhint="search" style="margin-top:10px" value="${esc(S.lq)}">
+    <div class="t-scroll" style="margin-top:7px">${Object.entries(LOGF).map(pick).join('')}</div>` : ''), T.length ? `<div id="lres">${logged()}</div>` : '<p class="t-dim" style="margin-top:20px">Nothing tasted yet. What’ll it be?</p>', ''],
   ranks() {
     const cats = Object.keys(R).filter(c => R[c].length).sort((a, b) => R[b].length - R[a].length), r = R[S.cat] || [], f = inList(), on = picked(), l = filtered(), some = f || on.length;
     const off = (g, o, t) => `<button class="t-chip" aria-pressed="true" data-a="unfilt" data-v="${esc(g + '|' + o)}" aria-label="Remove ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`;
@@ -350,6 +369,7 @@ function named() {
 // ── Drawing and history ──────────────────────────────────────────────────────
 const HOMES = {pick: 1, log: 1, ranks: 1};
 let last = '', lastV = '';
+const leftAt = {};                   // how far down each list was, for coming back to it
 function draw(fromPop) {
   const [t, m, f] = V[S.v](), id = [S.v, S.cur?.p, S.v === 'duel' ? '' : S.b, S.cat, S.list].join('|'), y = scrollY;
   const sx = [...document.querySelectorAll('#t .t-scroll')].map(e => e.scrollLeft);
@@ -361,7 +381,8 @@ function draw(fromPop) {
     scrollTo({top: y, behavior: 'instant'});
     if (sel) $(sel)?.focus({preventScroll: true});
   } else {
-    scrollTo({top: 0, behavior: 'instant'});
+    if (lastV) leftAt[lastV] = y;
+    scrollTo({top: fromPop && HOMES[S.v] && leftAt[S.v] || 0, behavior: 'instant'});
     document.querySelectorAll('#t .t-scroll:not(.t-tray) [aria-pressed=true]').forEach(e => { e.parentNode.scrollLeft = e.offsetLeft - e.parentNode.offsetLeft - 60; });
   }
   if (lastV && lastV !== S.v && !fromPop) history.pushState({}, '');
@@ -574,6 +595,7 @@ const A = {
   filt(v) { const k = v.indexOf('|'), g = v.slice(0, k), o = v.slice(k + 1), l = S.fl[g] || []; S.fl[g] = l.includes(o) ? l.filter(x => x !== o) : [...l, o]; },
   unfilt(v) { if (v.startsWith('list|')) A.list(S.list); else A.filt(v); },
   clear() { S.fl = {}; S.list = ''; S.sure = ''; },
+  clearlog() { S.lq = ''; S.lf = {}; },
   morefilt(g) { S.more = g; },
   newlist() { go('newlist'); },
   async makelist() {
@@ -613,6 +635,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('input', e => {
   const {id, value: v} = e.target;
   if (id === 'q') { S.q = v; $('#res').innerHTML = results(); }
+  if (id === 'lq' || id.startsWith('lf-')) { id === 'lq' ? S.lq = v : S.lf[id.slice(3)] = v; $('#lres').innerHTML = logged(); scrollTo({top: 0, behavior: 'instant'}); }
   if (id === 'fq') { S.fq = v; $('#fres').innerHTML = flavors(); }
   if (id === 'nm') { S.nm = v; $('#nres').innerHTML = named(); }
   if (id === 'cm') S.cur.c = v;

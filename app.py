@@ -2186,13 +2186,13 @@ def _taste_page(view):
     def made(b):
         return ((notes.get(b['Name']) if b['on_shelf'] else b) or {}).get('spirit_details') or {}
 
-    def distillery(b):
-        return ', '.join(houses.get(d, d) for d in made(b).get('distilleries') or [])
+    def distilleries(b):
+        return [houses.get(d, d) for d in made(b).get('distilleries') or []]
     data = {
         'view': view, 'host': is_host(),
         'bottles': [{'n': b['Name'], 'c': b.get('Category') or 'Other Spirit', 's': b.get('Style', ''),
                      'o': b.get('Country', ''), 'g': b.get('Region', ''), 'a': b.get('Age', ''),
-                     'v': b.get('ABV', ''), 'p': b.get('Producer', ''), 'own': b['on_shelf'], 'dis': distillery(b),
+                     'v': b.get('ABV', ''), 'p': b.get('Producer', ''), 'own': b['on_shelf'], 'ds': distilleries(b), 'dis': ', '.join(distilleries(b)),
                      'sd': made(b) if is_host() or b['on_shelf'] else {k: v for k, v in made(b).items() if k != 'notes'},
                      'use': b.get('Use', ''), 'st': (notes.get(b['Name']) or {}).get('in_stock', True),
                      'src': b.get('sources') or {}} for b in bottles],

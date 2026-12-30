@@ -152,6 +152,7 @@ Pantry staples go through `pantry_staple_matches()`: a staple covers a cut of it
 - `tastings`: any number per bottle. Up to 5 sliders each for nose, palate and finish, flavors, verdict, comment, place. The phone makes the id, so a repeated save can't create a double. An unsaved tasting is kept in the phone's `localStorage`
 - `tried_bottles`: tasted or ranked but not on the shelf. Never put these in `bar_inventory.csv`: every row there counts toward Can Make. `all_bottles()` returns both kinds
 - `rankings`: ONE order per spirit category. Named lists (`leagues`, `is_default=0`) are views of it, so a match-up counts in every list. Lists in `tastings.RULES` fill themselves
+- The Tastings list has the Shelf's search and filters, without In Stock (`LOGF`, `logged()` in `tasting.js`)
 - A ranking can be filtered by country, style, aging, age, ABV, region, producer or own list. `FILT` in `tasting.js` reads the options from the bottle's details, so a corrected detail corrects the filter
 - Cocktails is the most prominent button in the menus (raised, in the middle of the phone's bar); Taste is the clear second. Ian asked for both. Tasting must be easy to start from anywhere without adding a bottle first: keep that bar on bottle pages, and keep the "without adding" links on the Shelf
 - Sliders show plain numbers, 1 to 5. Ian asked for no words such as "huge"
