@@ -90,7 +90,7 @@ def rename(conn, tables, old, new):
             conn.execute(f'UPDATE {table} SET {col}=? WHERE {col}=?', (new, old))
 
 
-def merge(conn, tables, keep, gone, note):
+def merge(conn, tables, keep, gone, note, tried=False):
     """Fold `gone` into `keep`. Nothing Ian wrote is dropped: differing notes are joined."""
     cols = ['in_stock', 'nose', 'palate', 'finish', 'flavor_tags', 'spirit_details']
     get = lambda n: conn.execute(f"SELECT {','.join(cols)} FROM bottle_notes WHERE bottle_name=?", (n,)).fetchone()
@@ -104,13 +104,17 @@ def merge(conn, tables, keep, gone, note):
                      'WHERE bottle_name=?', (max(a[0], b[0]), *texts, json.dumps(tags, ensure_ascii=False),
                                              json.dumps(details, ensure_ascii=False), keep))
         conn.execute('DELETE FROM bottle_notes WHERE bottle_name=?', (gone,))
+    faced = lambda n: conn.execute('SELECT COUNT(*) FROM elo_matches WHERE ? IN (bottle_a, bottle_b)', (n,)).fetchone()[0]
+    better = tried and faced(gone) > faced(keep)
     # In a ranking that has both, the better-tested score stays (as in the app's own merge).
     for league, n in conn.execute('SELECT league_id, match_count FROM league_members WHERE bottle_name=?', (gone,)).fetchall():
         kept = conn.execute('SELECT match_count FROM league_members WHERE league_id=? AND bottle_name=?', (league, keep)).fetchone()
         if kept:
             conn.execute('DELETE FROM league_members WHERE league_id=? AND bottle_name=?', (league, gone if kept[0] >= n else keep))
-    if 'rankings' in tables and conn.execute('SELECT 1 FROM rankings WHERE bottle_name=?', (keep,)).fetchone():
-        conn.execute('DELETE FROM rankings WHERE bottle_name=?', (gone,))
+    if 'tried_bottles' in tables:
+        conn.execute('DELETE FROM tried_bottles WHERE name=?', (gone,))
+    if 'rankings' in tables and conn.execute('SELECT COUNT(*) FROM rankings WHERE bottle_name IN (?,?)', (keep, gone)).fetchone()[0] == 2:
+        conn.execute('DELETE FROM rankings WHERE bottle_name=?', (keep if better else gone,))
     rename(conn, tables, gone, keep)
     conn.execute('DELETE FROM elo_matches WHERE bottle_a = bottle_b')
 
@@ -138,7 +142,7 @@ def run(data, changes, apply):
             for row in rows:
                 if row['Name'] == r['new']:
                     row['Name'] = r['old']
-        for m in restore['merges']:
+        for m in (m for m in restore['merges'] if 'row' in m):
             rows.insert(min(m['at'], len(rows)), m['row'])
     # On a later run the bottles already have their new names.
     here = {r['Name'] for r in rows}
@@ -248,6 +252,10 @@ def run(data, changes, apply):
         for m in changes.get('merges', []):
             if shelf_names.count(m['keep']) == 1 and shelf_names.count(m['gone']) == 1:
                 moves['merges'].append(m)
+            elif (shelf_names.count(m['keep']) == 1 and m['gone'] not in shelf_names
+                  and conn.execute("SELECT 1 FROM sqlite_master WHERE name='tried_bottles'").fetchone()
+                  and conn.execute('SELECT 1 FROM tried_bottles WHERE name=?', (m['gone'],)).fetchone()):
+                moves['merges'].append({**m, 'tried': True})        # tasted or ranked, never on the shelf
             else:
                 left.append((m['gone'], 'merge', m['keep'], m['keep'] in shelf_names and m['gone'] not in shelf_names))
 
@@ -278,6 +286,10 @@ def run(data, changes, apply):
                 before = named_rows(conn, names)
                 gone = []
                 for m in reversed(moves['merges']):
+                    if m.get('tried'):
+                        gone.insert(0, m)
+                        merge(conn, before, m['keep'], m['gone'], m.get('note', ''), True)
+                        continue
                     at = [r['Name'] for r in rows].index(m['gone'])
                     gone.insert(0, {**m, 'at': at, 'row': rows.pop(at)})
                     merge(conn, before, m['keep'], m['gone'], m.get('note', ''))

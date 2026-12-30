@@ -6915,5 +6915,12 @@
    }
   ],
   "add": []
- }
+ },
+ "merges": [
+  {
+   "keep": "Novo Fogo Silver Cachaça Bar Strength",
+   "gone": "Avofogo Cachaça Bar Strength",
+   "why": "A mistyped name, says Ian"
+  }
+ ]
 }

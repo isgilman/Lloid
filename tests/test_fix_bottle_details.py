@@ -151,3 +151,28 @@ def test_facts_keep_ians_words_and_undo(data):
     conn.commit()
     _, left, _, _ = fix.run(data, changes, False)
     assert ('C', 'notes', '', False) in left                       # edited since: left alone
+
+
+def test_merge_a_mistyped_tried_bottle(data):
+    conn = sqlite3.connect(data / 'lloid.db')
+    conn.executescript("""DROP TABLE bottle_notes;
+        CREATE TABLE bottle_notes (bottle_name TEXT PRIMARY KEY, in_stock INT, nose TEXT, palate TEXT, finish TEXT,
+                                   flavor_tags TEXT, spirit_details TEXT);
+        INSERT INTO bottle_notes VALUES ('C', 1, 'fig', '', '', '[]', '{}');
+        CREATE TABLE league_members (league_id TEXT, bottle_name TEXT, elo_score INT, match_count INT, verdict TEXT,
+                                     PRIMARY KEY (league_id, bottle_name));
+        CREATE TABLE elo_matches (id INTEGER PRIMARY KEY, league_id TEXT, bottle_a TEXT, bottle_b TEXT, winner TEXT, played_at TEXT);
+        CREATE TABLE rankings (bottle_name TEXT PRIMARY KEY, category TEXT, position INT, verdict TEXT, updated_at TEXT);
+        CREATE TABLE tried_bottles (name TEXT PRIMARY KEY, data TEXT, created_at TEXT);
+        INSERT INTO rankings VALUES ('C', 'Rum', 9, '', ''), ('Typo C', 'Rum', 4, '', '');
+        INSERT INTO tried_bottles VALUES ('Typo C', '{}', '');
+        INSERT INTO elo_matches VALUES (1, 'l', 'Typo C', 'X', 'X', '');""")
+    look = lambda: [conn.execute(f'SELECT * FROM {t} ORDER BY 1').fetchall() for t in ('rankings', 'tried_bottles', 'elo_matches', 'bottle_notes')]
+    before = look()
+    changes = {'csv': [], 'details': [], 'notes': [], 'distilleries': {'edit': [], 'add': []}, 'merges': [{'keep': 'C', 'gone': 'Typo C'}]}
+    folder = fix.run(data, changes, True)[3]
+    ranks, tried, matches, _ = look()
+    assert [r[:3] for r in ranks] == [('C', 'Rum', 4)] and tried == [] and matches[0][2] == 'C'     # the better-tested place stays
+    assert fix.run(data, changes, True)[2] == 0
+    fix.run(data, fix.reverse(json.loads((folder / 'changes.json').read_text())), True)
+    assert look() == before
