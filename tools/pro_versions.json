@@ -3100,6 +3100,53 @@
      "notes": ""
     }
    ]
+  },
+  {
+   "id": "drunken-punch",
+   "was": [
+    [
+     "5",
+     "drops",
+     "Saline Solution"
+    ],
+    [
+     "6",
+     "dashes",
+     "Peychaud's Bitters"
+    ],
+    [
+     "12",
+     "",
+     "Turbinado Sugar Cube"
+    ],
+    [
+     "3",
+     "oz",
+     "Lemon Juice"
+    ],
+    [
+     "4½",
+     "oz",
+     "Fuji Apple Juice"
+    ],
+    [
+     "1½",
+     "oz",
+     "Allspice Dram"
+    ],
+    [
+     "6",
+     "oz",
+     "Fuji Apple-Infused Blended Scotch"
+    ],
+    [
+     "7½",
+     "oz",
+     "Club Soda"
+    ]
+   ],
+   "was_instructions": "In a pitcher, muddle the sugar cubes with 3 ounces of the club soda until the sugar is fully broken up. Add everything except the remaining club soda and fill the pitcher three-quarters full with ice cubes. Stir until cold. Strain into a punch bowl over 1 large block of ice. Top with the remaining 4% ounces of club soda. Garnish with the apple slices and serve with a ladle and punch glasses.",
+   "instructions": "In a pitcher, muddle the sugar cubes with 3 ounces of the club soda until the sugar is fully broken up. Add everything except the remaining club soda and fill the pitcher three-quarters full with ice cubes. Stir until cold. Strain into a punch bowl over 1 large block of ice. Top with the remaining 4½ ounces of club soda. Garnish with the apple slices and serve with a ladle and punch glasses."
   }
  ]
 }

@@ -3371,6 +3371,16 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent-light) !i
 .version-switch { display: inline-flex; margin: 0 0 18px; padding: 4px; gap: 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
 .version-switch a { min-width: 92px; padding: 9px 20px; border-radius: 999px; text-align: center; font-weight: 700; font-size: 15px; color: var(--text-sec); text-decoration: none; }
 .version-switch a.active { background: var(--accent); color: var(--on-accent); }
+/* Punch size: a sliding thumb behind two buttons */
+.size-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 18px; }
+.size-row .version-switch { margin: 0; }
+.size-switch { position: relative; }
+.size-switch::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px); border-radius: 999px; background: var(--accent); transition: transform .2s ease; }
+.size-switch[data-size-now="batch"]::before { transform: translateX(calc(100% + 4px)); }
+.size-switch button { position: relative; min-width: 92px; min-height: 40px; padding: 9px 20px; border: 0; border-radius: 999px; background: none; color: var(--text-sec); font: 700 15px var(--font-body); cursor: pointer; transition: color .2s; }
+.size-switch button[aria-pressed="true"] { color: var(--on-accent); }
+.size-about { margin: 0; font-size: 14px; color: var(--text-sec); }
+@media (prefers-reduced-motion: reduce) { .size-switch::before { transition: none; } }
 .untested-note { margin: 0 0 18px; padding: 10px 14px; border-radius: var(--radius); background: var(--accent-bg); color: var(--text-sec); font-size: 14px; }
 .untested-note strong { color: var(--accent-light); }
 .detail-prep { white-space: pre-line; }

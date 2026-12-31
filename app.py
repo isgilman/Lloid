@@ -21,12 +21,14 @@ import db as _db
 import flavors
 import house_style
 import matching
+import punches
 import tastings as _tastings
 from tools import clean_recipes
 from matching import CLOSE, EXACT, NONE, clean
 from flask import (Flask, render_template, request, jsonify, redirect,
                    url_for, Response, stream_with_context, flash, session, g)
 from werkzeug.security import check_password_hash, generate_password_hash
+from markupsafe import Markup
 from dotenv import load_dotenv
 import anthropic
 
@@ -237,6 +239,20 @@ def format_amount(value):
         if abs(frac - val) < 0.005:
             return f'{whole or ""}{sym}'
     return str(whole) if frac < 0.005 else text
+
+
+@app.template_filter('step_amounts')
+def step_amounts(text):
+    """Mark measures inside the steps so that the 1x / 2x buttons change them too."""
+    parts = re.split(r'([\d½¼¾⅓⅔⅛⅜⅝⅞]+(?: ounces?| oz)\b)', str(text or ''))
+    out = Markup()
+    for i, part in enumerate(parts):
+        if i % 2:
+            n, unit = part.split(' ')
+            out += Markup('<span data-amount="{0}"><span class="amount-display">{0}</span> {1}</span>').format(n, unit)
+        else:
+            out += part
+    return out
 
 
 @app.url_defaults
@@ -2803,6 +2819,10 @@ def cocktail_detail(cocktail_id):
     comments = _db.get_comments(cocktail_id)
     all_lists = _db.get_lists()
     cocktail_lists = _db.get_cocktail_lists(cocktail_id)
+    punch = punches.sizes(cocktail)
+    size = request.args.get('size') if punch else None
+    if punch and size not in ('single', 'batch'):
+        size = punch['written']
     regular = _db.get_cocktail(cocktail['pro_of']) if cocktail.get('pro_of') else cocktail
     pro = cocktail if cocktail.get('pro_of') else split_pro(_db.get_cocktails())[1].get(cocktail_id)
     return render_template('cocktail_detail.html',
@@ -2810,7 +2830,7 @@ def cocktail_detail(cocktail_id):
                            style_tag_values=STYLE_TAG_VALUES, history=history,
                            feedback=feedback, comments=comments,
                            all_lists=all_lists, cocktail_lists=cocktail_lists,
-                           regular=regular, pro=pro,
+                           regular=regular, pro=pro, punch=punch, size=size,
                            abv_pct=abv_pct, abv_basis=abv_basis)
 
 

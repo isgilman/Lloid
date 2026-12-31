@@ -31,6 +31,7 @@ matching.py     What each ingredient or bottle *is*, and which kinds can stand i
 bottle_lookup.py Works out what a bottle is from a photo, barcode or name
 tastings.py     Tastings, rankings, and bottles tried but not owned
 flavors.py      Flavor words for the Mood page, worked out from ingredients, amounts and ABV
+punches.py      Single and batch sizes for punches
 reset_pin.py    Clears a forgotten host PIN (run on the Mac)
 static/
   style.css     All styles (dark theme, CSS custom properties)
@@ -217,6 +218,10 @@ Always end bulk DB scripts with those three lines. `conn.commit()` + `conn.close
 ## Pro versions
 
 A pro version (clarified, acid-adjusted, carbonated...) is a separate recipe whose `pro_of` holds the regular recipe's id. Only drinks that gain from it get one. Lists, counts, Mood and Surprise use `regular_cocktails()`, which leaves pro versions out; the recipe page switches between the two. `prep` holds make-ahead steps as plain lines. Clarified and acid-adjusted juices are plain ingredients linked (`pantry_id`) to their own house-made pantry card; acids, enzymes and spinning live only on that card. `tools/pro_versions.json` (cards and recipes) is added once each at startup; raising a recipe's `rev` there corrects an installed one, unless Ian has edited it. Pro drinks should be clear when possible: clarified juices, stirred, never shaken.
+
+## Punches: one drink or a bowl
+
+`punches.py` gives every punch (name, `punch` tag or Punch Bowl glass) a Single / Batch switch on its recipe page. Only the size the source wrote is stored; the other is worked out on each page load, so never store a second recipe for it. A bowl is four full-size drinks (Death & Co. says 4 to 6 people), and saline stays at 5 drops a drink. Its steps rewrite the house wording ("In a pitcher", "Strain into a punch bowl over 1 large block of ice"), so if `house_style.py` changes that wording, change `_single_steps()` too. `?size=single` opens that size. Pro versions and clarified milk punch have no switch.
 
 ## Key patterns to maintain
 
